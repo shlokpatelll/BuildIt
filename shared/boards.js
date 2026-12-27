@@ -22,10 +22,12 @@ export function validDetail(p) {
   if (p.shape === 'profile') return Array.isArray(p.outline) && p.outline.length >= 3 && p.outline.length <= 48 &&
     p.outline.every(point => Array.isArray(point) && point.length === 2 && point.every(n => Number.isFinite(n) && Math.abs(n) <= .5));
   if (p.shape === 'breadboard' || p.shape === 'headerBoard') {
-    return typeof p.id === 'string' && /^[\w-]{1,32}$/.test(p.id) &&
-      Number.isInteger(p.rows) && p.rows >= 2 && p.rows <= 64 &&
-      (p.pinLabels === undefined || (p.pinLabels && typeof p.pinLabels === 'object' &&
-       Object.entries(p.pinLabels).every(([k,v]) => contacts(p).has(k) && typeof v === 'string' && v.length <= 16)));
+    if (typeof p.id !== 'string' || !/^[\w-]{1,32}$/.test(p.id) ||
+        !Number.isInteger(p.rows) || p.rows < 2 || p.rows > 64) return false;
+    if (p.pinLabels === undefined) return true;
+    if (!p.pinLabels || typeof p.pinLabels !== 'object') return false;
+    const available = contacts(p);
+    return Object.entries(p.pinLabels).every(([k,v]) => available.has(k) && typeof v === 'string' && v.length <= 16);
   }
   return true;
 }

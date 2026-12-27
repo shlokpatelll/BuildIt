@@ -1,8 +1,10 @@
+import BuildControls from './BuildControls.jsx';
+import { buildSteps } from '../shared/buildSteps.js';
 import { Card } from './ui/neobrutalism/card';
 import { Button } from './ui/neobrutalism/button';
 import { Badge } from './ui/neobrutalism/badge';
 import WorkspaceHeader from './WorkspaceHeader.jsx';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Preview from './Preview.jsx';
 import OutlinePreview from './OutlinePreview.jsx';
 import { reconstruct } from './reconstruct.js';
@@ -18,6 +20,30 @@ export default function CameraWorkspace({ onManual, onImportInventory }) {
   const [image, setImage] = useState('');
   const [project, setProject] = useState(null);
   const [outline, setOutline] = useState(null);
+  const [editing, setEditing] = useState(false);
+  const [command, setCommand] = useState('');
+  const [stepIndex, setStepIndex] = useState(null);
+  const [replay, setReplay] = useState(0);
+  const approved = stepIndex !== null;
+  const steps = useMemo(() => project ? buildSteps(project) : [], [project]);
+  const workspace = useRef(null);
+  const sourceFrame = useRef('');
+  function approve() {
+    setEditing(false); setStepIndex(0); setError('');
+    workspace.current?.requestFullscreen?.().catch(() => {});
+  }
+  function exitBuild() {
+    setStepIndex(null);
+    if (document.fullscreenElement === workspace.current) document.exitFullscreen().catch(() => {});
+  }
+  useEffect(() => {
+    if (!approved) return;
+    function key(e) { if (e.key === 'Escape') exitBuild(); }
+    function changed() { if (!document.fullscreenElement) setStepIndex(null); }
+    document.addEventListener('fullscreenchange',changed);
+    window.addEventListener('keydown',key);
+    return () => { document.removeEventListener('fullscreenchange',changed); window.removeEventListener('keydown',key); };
+  },[approved]);
   const cameraRequest = useRef(0);
   const [error, setError] = useState('');
   useEffect(() => () => { cameraRequest.current += 1; stream.current?.getTracks().forEach(track => track.stop()); }, []);
@@ -38,7 +64,7 @@ export default function CameraWorkspace({ onManual, onImportInventory }) {
       video.current.srcObject = stream.current;
       await video.current.play();
       if (request !== cameraRequest.current) return;
-      setImage(''); setProject(null); setOutline(null); setLive(true);
+      setEditing(false); setCommand(''); setImage(''); setProject(null); setOutline(null); setLive(true);
     } catch { if (request === cameraRequest.current) { stop(); setError('Camera unavailable. Allow camera access or open a photo.'); } }
     finally { setStarting(false); }
   }
@@ -61,17 +87,17 @@ export default function CameraWorkspace({ onManual, onImportInventory }) {
       setError('');
     } catch (failure) { setError(failure.message); }
   }
-  async function capture() {
+  async function capture(revise = false) {
     setBusy(true); setError('');
     try {
-      const canvas = frame(2048);
+      const jpeg = revise ? sourceFrame.current : frame(2048).toDataURL('image/jpeg', 0.9);
       const response = await fetch('/api/reconstruct', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ image: canvas.toDataURL('image/jpeg', 0.94) }),
+        body: JSON.stringify({ image: jpeg, ...(revise && { revision: { command, project } }) }),
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error);
-      setProject(result); setOutline(null);
+      sourceFrame.current = jpeg; setProject(result); setOutline(null); setEditing(false); setCommand('');
     } catch (e) { setError(e.message); } finally { setBusy(false); }
   }
   function describeContact(endpoint) {
@@ -80,7 +106,7 @@ export default function CameraWorkspace({ onManual, onImportInventory }) {
     const marking = board?.pinLabels?.[key];
     return [board?.source || id, key, marking].filter(Boolean).join(' ');
   }
-  return <main className="camera-workspace">
+  return <main ref={workspace} className={"camera-workspace" + (approved ? " approved" : "")}>
     <WorkspaceHeader onSwitch={onManual} disabled={busy || starting} />
     <section className="panes">
       <Card><h2>Camera feed <Badge>{live ? 'Live' : image ? 'Photo' : 'Offline'}</Badge></h2>
@@ -90,12 +116,32 @@ export default function CameraWorkspace({ onManual, onImportInventory }) {
         </div>
         <footer><Button variant="neutral" onClick={camera} disabled={starting || busy}>{starting ? 'Starting…' : live ? 'Stop camera' : 'Start camera'}</Button>
           <Button variant="neutral" disabled={starting || busy} onClick={() => file.current.click()}>Open photo</Button>
-          <input hidden type="file" accept="image/*" ref={file} onChange={e => { const f = e.target.files[0]; if (f) { stop(); setImage(URL.createObjectURL(f)); setProject(null); setOutline(null); setError(''); } e.target.value = ''; }} /></footer>
+          <input hidden type="file" accept="image/*" ref={file} onChange={e => { const f = e.target.files[0]; if (f) { stop(); setEditing(false); setCommand(''); setImage(URL.createObjectURL(f)); setProject(null); setOutline(null); setError(''); } e.target.value = ''; }} /></footer>
       </Card>
-      <Card className="design"><h2>{outline ? 'Local outline' : project?.title || 'Assembled project'} <Badge>{outline ? 'Estimated depth' : 'Claude Opus 5.6'}</Badge></h2><div className="stage output">
-        {outline ? <OutlinePreview pixels={outline} onError={setError} /> : <Preview parts={project?.parts} wires={project?.wires} onError={setError} />}
+      <Card className="design"><h2>{outline ? 'Local outline' : project?.title || 'Assembled project'} {approved ? <Button variant="neutral" size="sm" onClick={exitBuild}>Exit build</Button> : <Badge>{outline ? 'Estimated depth' : 'Claude Opus 5.6'}</Badge>}</h2><div className="stage output">
+        {outline ? <OutlinePreview pixels={outline} onError={setError} /> : <Preview parts={project?.parts} wires={project?.wires} steps={approved ? steps : null} stepIndex={stepIndex} replay={replay} onError={setError} />}
         {!project && !outline && <div className="placeholder"><b>{busy ? 'Building your model…' : 'Model preview'}</b><p>{busy ? 'Identifying parts and arranging the assembly.' : 'Your assembled design will appear here.'}</p></div>}
-      </div>{project && !outline && <div className="brief"><p>{project.summary}</p><Button variant="neutral" popoverTarget="inventory-list">Inventory ({project.inventory.length})</Button><div popover="auto" id="inventory-list"><h3>Parts inventory</h3><ul>{project.inventory.map(i => <li key={i.name}><span>{i.name}</span><strong>× {i.quantity}</strong></li>)}</ul><Button variant="neutral" popoverTarget="inventory-list" popoverTargetAction="hide">Close</Button></div>{project.wires?.length > 0 && <select aria-label="Proposed pin connections" defaultValue=""><option value="">Inspect pin connections ({project.wires.length})</option>{project.wires.map((w,i) => <option key={i} value={i}>{describeContact(w.from)} → {describeContact(w.to)} · {w.note}</option>)}</select>}<Button variant="neutral" onClick={() => onImportInventory(project.inventory, project.title)} disabled={busy || starting}>Plan this inventory</Button></div>}{outline && <div className="brief"><p>Local silhouette estimate only. Depth and part identity are not measured.</p>{project && <Button variant="neutral" onClick={() => setOutline(null)}>Show finished project</Button>}</div>}<footer><Button variant="default" disabled={busy || starting || (!live && !image)} onClick={capture}>{busy ? 'Modeling…' : 'Design project'}</Button><Button variant="neutral" disabled={busy || starting || (!live && !image)} onClick={estimateOutline}>Estimate outline</Button>{(project || outline) && <small>Drag to rotate</small>}</footer></Card>
+      </div>
+      {approved && <BuildControls steps={steps} index={stepIndex} setIndex={setStepIndex} onReplay={() => setReplay(v=>v+1)} onExit={exitBuild} />}
+      {project && !outline && !approved && <>
+        <div popover="auto" id="inventory-list"><h3>{project.title}</h3><p>{project.summary}</p>
+          <ul>{project.inventory.map(i => <li key={i.name}><span>{i.name}</span><strong>× {i.quantity}</strong></li>)}</ul>
+          {!!project.wires?.length && <select aria-label="Proposed pin connections" defaultValue=""><option value="">Inspect pin connections</option>{project.wires.map((w,i)=><option key={i} value={i}>{describeContact(w.from)} → {describeContact(w.to)} · {w.note}</option>)}</select>}
+          <Button variant="neutral" disabled={busy || (!live && !image)} popoverTarget="inventory-list" popoverTargetAction="hide" onClick={()=>capture(false)}>Generate another design</Button>
+          <Button variant="neutral" disabled={busy || (!live && !image)} popoverTarget="inventory-list" popoverTargetAction="hide" onClick={estimateOutline}>Estimate outline</Button>
+          <Button variant="neutral" disabled={busy} onClick={() => onImportInventory(project.inventory,project.title)}>Plan this inventory</Button>
+          <Button variant="neutral" popoverTarget="inventory-list" popoverTargetAction="hide">Close</Button>
+        </div>
+        {editing && <form className="revision" onSubmit={e=>{e.preventDefault();capture(true);}}>
+          <input autoFocus aria-label="Design change" maxLength={2000} placeholder="What would you like to change?" value={command} onChange={e=>setCommand(e.target.value)} />
+          <Button type="submit" disabled={busy || !command.trim()}>{busy?'Updating…':'Apply change'}</Button>
+        </form>}
+        <footer><Button disabled={busy} onClick={approve}>Approve Design</Button>
+          <Button variant="neutral" disabled={busy} onClick={()=>setEditing(v=>!v)}>{editing?'Cancel edit':'Edit design'}</Button>
+          <Button variant="neutral" popoverTarget="inventory-list">Details</Button>
+        </footer>
+      </>}
+      {outline && <div className="brief"><p>Local silhouette estimate only. Depth and part identity are not measured.</p>{project && <Button variant="neutral" onClick={() => setOutline(null)}>Show finished project</Button>}</div>}{(!project || outline) && <footer><Button variant="default" disabled={busy || starting || (!live && !image)} onClick={()=>capture(false)}>{busy ? 'Modeling…' : 'Design project'}</Button><Button variant="neutral" disabled={busy || starting || (!live && !image)} onClick={estimateOutline}>Estimate outline</Button>{(project || outline) && <small>Drag to rotate</small>}</footer>}</Card>
     </section>{error && <div role="alert">{error}</div>}
   </main>;
 }

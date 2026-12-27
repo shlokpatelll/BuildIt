@@ -9,8 +9,9 @@ import { contacts } from '../shared/boards.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
-export default function Preview({ parts, wires, onError }) {
+export default function Preview({ parts, wires, onError, steps, stepIndex, replay }) {
   const host = useRef(null);
+  const animate = useRef(null);
   useEffect(() => {
     if (!parts) return;
     const element = host.current;
@@ -29,6 +30,9 @@ export default function Preview({ parts, wires, onError }) {
     const sourceCounts = new Map();
     for (const p of parts) sourceCounts.set(p.source, (sourceCounts.get(p.source) || 0) + 1);
     const wired = new Set((wires || []).flatMap(w => [w.from.split(':')[0], w.to.split(':')[0]]));
+    const materials = new Map();
+    const actors = [];
+    const leads = [];
     for (const part of parts) {
       let geometry;
       switch (part.shape) {
@@ -47,7 +51,9 @@ export default function Preview({ parts, wires, onError }) {
           geometry.rotateX(Math.PI / 2); geometry.scale(1, 5, 1); break;
         default: geometry = new THREE.BoxGeometry();
       }
-      const mesh = new THREE.Mesh(geometry, surface(part));
+      const finishKey = part.finish + part.color;
+      if (!materials.has(finishKey)) materials.set(finishKey, surface(part));
+      const mesh = new THREE.Mesh(geometry, materials.get(finishKey));
       mesh.scale.set(...part.size);
       mesh.castShadow = mesh.receiveShadow = true;
       const component = new THREE.Group();
@@ -62,6 +68,7 @@ export default function Preview({ parts, wires, onError }) {
           terminals.set(part.id + ':' + key, component.localToWorld(new THREE.Vector3(...pos)));
         }
       }
+      actors.push({ object: component, y:component.position.y });
       group.add(component);
       const spec = findBobModel(part.source, part.modelId);
       const isBoard = part.shape === 'breadboard' || part.shape === 'headerBoard';
@@ -72,14 +79,14 @@ export default function Preview({ parts, wires, onError }) {
       const start = terminals.get(wire.from), end = terminals.get(wire.to);
       if (!start || !end) continue;
       const distance = start.distanceTo(end);
-      if (distance < .001) continue;
+      if (distance < .001) { leads.push(null); continue; }
       const rise = Math.max(1, distance*.3);
       const via = wire.via?.length ? wire.via.map(v => new THREE.Vector3(...v)) :
         [.2,.8].map(t => start.clone().lerp(end,t).add(new THREE.Vector3(0,rise,0)));
       const path = new THREE.CatmullRomCurve3([start,...via,end]);
       const lead = new THREE.Mesh(new THREE.TubeGeometry(path,64,Math.min(.45, distance*.03),12,false),
         new THREE.MeshStandardMaterial({color:wire.color,roughness:.54}));
-      lead.castShadow = true; group.add(lead);
+      leads.push(lead); lead.castShadow = true; group.add(lead);
     }
     const bounds = new THREE.Box3().setFromObject(group);
     group.position.sub(bounds.getCenter(new THREE.Vector3()));
@@ -94,6 +101,36 @@ export default function Preview({ parts, wires, onError }) {
     controls.update();
     const render = () => studio.render();
     controls.addEventListener('change', render);
+    let frame;
+    animate.current = (sequence, index) => {
+      cancelAnimationFrame(frame);
+      const current = sequence?.[index];
+      const previous = current ? sequence.slice(0,index) : [];
+      const placed = new Set(previous.flatMap(s => s.parts));
+      const connected = new Set(previous.flatMap(s => s.wires));
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const startTime = performance.now();
+      function update(now) {
+        const t = current && !reduced ? Math.min(1, (now-startTime)/800) : 1;
+        const ease = 1 - (1-t)**3;
+        actors.forEach(({object,y},i) => {
+          const incoming = current?.parts.includes(i);
+          object.visible = !current || placed.has(i) || incoming;
+          object.position.y = y + (incoming ? (1-ease)*span*.16 : 0);
+        });
+        leads.forEach((lead,i) => {
+          if (!lead) return;
+          const incoming = current?.wires.includes(i);
+          lead.visible = !current || connected.has(i) || incoming;
+          const count = lead.geometry.index.count;
+          lead.geometry.setDrawRange(0, incoming ? Math.floor(count*ease/3)*3 : count);
+        });
+        renderer.shadowMap.needsUpdate = true;
+        render();
+        if(t < 1) frame=requestAnimationFrame(update);
+      }
+      update(startTime);
+    };
     const resize = new ResizeObserver(() => {
       studio.resize(element.clientWidth, element.clientHeight);
       render();
@@ -113,10 +150,12 @@ export default function Preview({ parts, wires, onError }) {
     }
     studio.resize(element.clientWidth, element.clientHeight); render();
     return () => {
+      cancelAnimationFrame(frame); animate.current=null;
       cancelled = true;
       resize.disconnect(); controls.dispose(); disposeRenderObject(group);
       studio.dispose(); renderer.dispose(); renderer.domElement.remove();
     };
   }, [parts, wires, onError]);
+  useEffect(() => { animate.current?.(steps, stepIndex); }, [steps, stepIndex, replay, parts, wires]);
   return <div className="canvas" ref={host} aria-label="Interactive reconstructed model" />;
 }
