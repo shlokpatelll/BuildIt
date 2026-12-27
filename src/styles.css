@@ -45,3 +45,42 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 @media(max-height:420px){.camera-workspace header{padding:5px 12px}.camera-workspace article{padding:6px}.camera-workspace h2{margin-bottom:4px}.camera-workspace footer{padding-top:4px}.camera-workspace button{padding:5px 10px}}
 
 .camera-workspace .brief select{max-width:100%;display:block;margin-top:4px;color:inherit}
+
+/* A continuous work surface with a shared mode switch and aligned toolbars. */
+:root { color:#212832; background:#f8f9fa; font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+.camera-workspace { height:100dvh; margin:0; min-height:0; border:0; border-radius:0; background:#fafbfc; }
+.workbar,.camera-workspace .workbar { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:13px clamp(14px,2.4vw,36px); background:white; color:#222831; border-bottom:1px solid #d7dce1; }
+.wordmark { display:inline-flex; align-items:center; gap:11px; font-size:16px; letter-spacing:-.55px; }
+.wordmark i { height:22px; width:21px; display:inline-block; background:linear-gradient(90deg,#315e87 34%,transparent 34% 46%,#7395ac 46% 78%,transparent 78%) left top/100% 100%,linear-gradient(#315e87,#315e87) left center/100% 5px no-repeat; }
+.bar-tools,.mode-switch { display:flex; align-items:center; gap:12px; }
+.workbar .mode-switch { background:#eef0f2; padding:3px; gap:0; border-radius:6px; }
+.workbar .mode-switch button,.workbar .mode-switch span { display:block; margin:0; padding:7px 11px; font:550 12px/1.2 inherit; font-family:inherit; font-size:12px; font-weight:550; line-height:1.2; color:#53606d; background:none; border:0; border-radius:4px; white-space:nowrap; }
+.workbar .mode-switch span { background:#fff; color:#202d39; box-shadow:0 1px 3px #1a253222; }
+.camera-workspace .panes { grid-template-columns:minmax(0, .88fr) minmax(0,1.12fr); }
+.camera-workspace article { padding:clamp(12px,2.2vw,34px); }
+.camera-workspace article+article { border-color:#d8dde2; }
+.camera-workspace h2 { font-size:clamp(17px,1.4vw,23px); font-weight:600; letter-spacing:-.6px; margin-bottom:15px; }
+.camera-workspace h2 small { color:#697581; font:500 11px/1.4 ui-monospace,monospace; letter-spacing:0; }
+.camera-workspace .stage { border:1px solid #d5dbe0; border-radius:5px; }
+.camera-workspace .input { background:#242a2e; color:#f6f7f9; border-color:#242a2e; }
+.camera-workspace .output { background-color:#f2f4f6; background-image:radial-gradient(#c9d0d8 .75px,transparent .85px); background-size:18px 18px; }
+.camera-workspace .placeholder b { font-size:16px; font-weight:550; letter-spacing:-.35px; }
+.camera-workspace .placeholder p { color:#647180; line-height:1.45; }
+.camera-workspace .input .placeholder p { color:#b8c1c7; }
+.camera-workspace footer { gap:8px; padding-top:14px; }
+.camera-workspace footer button,.camera-workspace .brief button { background:white; border:1px solid #cad1d7; color:#263541; border-radius:5px; font-weight:550; }
+.camera-workspace button:hover:enabled { filter:brightness(.96); }
+.camera-workspace footer .primary { background:#315e87; border-color:#315e87; color:white; }
+.camera-workspace .brief { padding-top:10px; }
+.camera-workspace .brief p { line-height:1.45; }
+.camera-workspace .brief button { margin:5px 6px 0 0; }
+#inventory-list { color:#263541; width:min(420px,90vw); max-height:75dvh; padding:20px; border:1px solid #cbd3da; border-radius:8px; }
+#inventory-list::backdrop { background:#17232f40; }
+#inventory-list h3 { margin:0; } #inventory-list ul { padding:0; }
+#inventory-list li { display:flex; justify-content:space-between; gap:12px; padding:7px 0; border-bottom:1px solid #e2e6e9; font-size:13px; }
+.manual-status { color:#627180; }
+@media(max-width:600px) and (orientation:portrait) {
+ .camera-workspace .panes {grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1.2fr);}
+ .wordmark{font-size:14px}.workbar,.camera-workspace .workbar{padding:9px 12px;flex-wrap:wrap;gap:7px}
+ .camera-workspace h2{margin-bottom:6px}.camera-workspace footer{padding-top:6px}.camera-workspace article{padding:8px 12px}
+}

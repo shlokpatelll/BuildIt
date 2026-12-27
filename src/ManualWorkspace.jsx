@@ -1,3 +1,4 @@
+import WorkspaceHeader from './WorkspaceHeader.jsx';
 import { useEffect, useState } from 'react';
 import DeskPanel from './features/desk/DeskPanel.jsx';
 import ModelPanel from './features/model/ModelPanel.jsx';
@@ -65,14 +66,9 @@ export default function ManualWorkspace({ state, setState, onCamera }) {
     update({ goal: 'Build a compact motor mounting prototype' });
   }
   return <div className="app-shell">
-    <header className="app-header">
-      <div><strong>Hardware Project Builder</strong><span className="manual-subtitle">Manual workspace</span></div>
-      <div className="header-info">
-        <span className="part-count">{total} parts available</span>
-        <span className={'connection ' + (status?.ai ? 'online' : '')}>{!status ? 'Connecting' : status.offline ? 'Server offline' : status.ai ? 'AI connected' : 'Local mode'}</span>
-        <button className="workspace-switch" onClick={onCamera} disabled={busy}>Camera design</button>
-      </div>
-    </header>
+    <WorkspaceHeader manual onSwitch={onCamera} disabled={busy}>
+      <small className="manual-status">{total} parts · {!status ? 'Connecting' : status.offline ? 'Server offline' : status.ai ? 'AI connected' : 'Local mode'}</small>
+    </WorkspaceHeader>
     <main className="workspace">
       <aside className="desk-column">
         <DeskPanel parts={parts} onPartsChange={onPartsChange} />

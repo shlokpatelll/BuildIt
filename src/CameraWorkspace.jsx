@@ -1,3 +1,4 @@
+import WorkspaceHeader from './WorkspaceHeader.jsx';
 import { useEffect, useRef, useState } from 'react';
 import Preview from './Preview.jsx';
 import OutlinePreview from './OutlinePreview.jsx';
@@ -77,12 +78,12 @@ export default function CameraWorkspace({ onManual, onImportInventory }) {
     return [board?.source || id, key, marking].filter(Boolean).join(' ');
   }
   return <main className="camera-workspace">
-    <header><strong>Hardware Project Builder</strong><nav aria-label="Workspace"><span>Camera design</span><button className="workspace-switch" onClick={onManual} disabled={busy || starting}>Manual workspace</button></nav></header>
+    <WorkspaceHeader onSwitch={onManual} disabled={busy || starting} />
     <section className="panes">
       <article><h2>Camera feed <small>{live ? 'Live' : image ? 'Photo' : 'Offline'}</small></h2>
         <div className="stage input"><video hidden={!live} ref={video} muted playsInline />
           {image && <img src={image} ref={photo} alt="Source for reconstruction" onError={() => setError('Choose a readable image file.')} />}
-          {!image && !live && <div className="placeholder"><b>Show your available parts</b><p>Use a plain, contrasting background.</p></div>}
+          {!image && !live && <div className="placeholder"><b>Add your hardware</b><p>Start the camera or open a photo of your parts.</p></div>}
         </div>
         <footer><button onClick={camera} disabled={starting || busy}>{starting ? 'Starting…' : live ? 'Stop camera' : 'Start camera'}</button>
           <button disabled={starting || busy} onClick={() => file.current.click()}>Open photo</button>
@@ -90,8 +91,8 @@ export default function CameraWorkspace({ onManual, onImportInventory }) {
       </article>
       <article className="design"><h2>{outline ? 'Local outline' : project?.title || 'Assembled project'} <small>{outline ? 'Estimated depth' : 'Claude Opus 5.6'}</small></h2><div className="stage output">
         {outline ? <OutlinePreview pixels={outline} onError={setError} /> : <Preview parts={project?.parts} wires={project?.wires} onError={setError} />}
-        {!project && !outline && <div className="placeholder"><b>Model preview</b><p>Generate a project to see how your parts fit together.</p></div>}
-      </div>{project && !outline && <div className="brief"><p>{project.summary}</p><small>{project.inventory.map(i => i.quantity + ' × ' + i.name).join(' · ')}</small>{project.wires?.length > 0 && <select aria-label="Proposed pin connections" defaultValue=""><option value="">Inspect pin connections ({project.wires.length})</option>{project.wires.map((w,i) => <option key={i} value={i}>{describeContact(w.from)} → {describeContact(w.to)} · {w.note}</option>)}</select>}<button onClick={() => onImportInventory(project.inventory, project.title)} disabled={busy || starting}>Plan this inventory</button></div>}{outline && <div className="brief"><p>Local silhouette estimate only. Depth and part identity are not measured.</p>{project && <button onClick={() => setOutline(null)}>Show finished project</button>}</div>}<footer><button className="primary" disabled={busy || starting || (!live && !image)} onClick={capture}>{busy ? 'Modeling…' : 'Design project'}</button><button disabled={busy || starting || (!live && !image)} onClick={estimateOutline}>Estimate outline</button>{(project || outline) && <small>Drag to rotate</small>}</footer></article>
+        {!project && !outline && <div className="placeholder"><b>{busy ? 'Building your model…' : 'Model preview'}</b><p>{busy ? 'Identifying parts and arranging the assembly.' : 'Your assembled design will appear here.'}</p></div>}
+      </div>{project && !outline && <div className="brief"><p>{project.summary}</p><button popoverTarget="inventory-list">Inventory ({project.inventory.length})</button><div popover="auto" id="inventory-list"><h3>Parts inventory</h3><ul>{project.inventory.map(i => <li key={i.name}><span>{i.name}</span><strong>× {i.quantity}</strong></li>)}</ul><button popoverTarget="inventory-list" popoverTargetAction="hide">Close</button></div>{project.wires?.length > 0 && <select aria-label="Proposed pin connections" defaultValue=""><option value="">Inspect pin connections ({project.wires.length})</option>{project.wires.map((w,i) => <option key={i} value={i}>{describeContact(w.from)} → {describeContact(w.to)} · {w.note}</option>)}</select>}<button onClick={() => onImportInventory(project.inventory, project.title)} disabled={busy || starting}>Plan this inventory</button></div>}{outline && <div className="brief"><p>Local silhouette estimate only. Depth and part identity are not measured.</p>{project && <button onClick={() => setOutline(null)}>Show finished project</button>}</div>}<footer><button className="primary" disabled={busy || starting || (!live && !image)} onClick={capture}>{busy ? 'Modeling…' : 'Design project'}</button><button disabled={busy || starting || (!live && !image)} onClick={estimateOutline}>Estimate outline</button>{(project || outline) && <small>Drag to rotate</small>}</footer></article>
     </section>{error && <div role="alert">{error}</div>}
   </main>;
 }
