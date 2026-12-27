@@ -90,7 +90,7 @@ export default function CameraWorkspace({ onManual, onImportInventory }) {
   async function capture(revise = false) {
     setBusy(true); setError('');
     try {
-      const jpeg = revise ? sourceFrame.current : frame(2048).toDataURL('image/jpeg', 0.9);
+      const jpeg = revise ? sourceFrame.current : frame(1568).toDataURL('image/jpeg', 0.9);
       const response = await fetch('/api/reconstruct', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ image: jpeg, ...(revise && { revision: { command, project } }) }),

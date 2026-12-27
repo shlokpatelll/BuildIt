@@ -53,6 +53,7 @@ test('valid provider geometry is returned and request uses JPEG and configured m
   assert.equal(url, 'https://api.anthropic.com/v1/messages');
   const sent = JSON.parse(options.body);
   assert.equal(sent.model, 'claude-opus-5-6');
+  assert.equal(sent.output_config.effort, 'low');
   assert.equal(sent.messages[0].content[0].source.media_type, 'image/jpeg');
   assert.equal(sent.messages[0].content[0].source.data, 'YWJj');
 });
@@ -93,7 +94,9 @@ test('recovers from truncated JSON and accepts a complete design at the limit', 
   useKey(t, 'test-placeholder');
   const budgets = [];
   t.mock.method(globalThis, 'fetch', async (_, options) => {
-    budgets.push(JSON.parse(options.body).max_tokens);
+    const request = JSON.parse(options.body);
+    budgets.push(request.max_tokens);
+    assert.equal(request.output_config.effort, budgets.length === 1 ? 'low' : 'medium');
     const text = budgets.length === 1 ? '{"parts":' : JSON.stringify({...project, parts:[part]});
     return Response.json({stop_reason:'max_tokens', content:[{type:'text',text}]});
   });

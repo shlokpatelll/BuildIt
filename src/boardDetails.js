@@ -25,8 +25,8 @@ export function boardDetails(part, group) {
     group.add(mesh);
   }
   if (bread) {
-    batch(socketGeometry(),part.color,0,[pitch,pitch,pitch],y+.012*pitch);
-    batch(new T.BoxGeometry(), '#302e2a',.28,[pitch*.63,pitch*.01,pitch*.63],y+.008*pitch);
+    batch(socketGeometry(),part.color,0,[pitch,pitch,pitch],y+.12*pitch);
+    batch(new T.BoxGeometry(), '#302e2a',.28,[pitch*.66,pitch*.045,pitch*.66],y+.07*pitch);
   } else {
     batch(new T.CylinderGeometry(.5,.5,1,16),'#d1a25d',.58,[pitch*.82,h*.12,pitch*.82],y+h*.05);
     batch(new T.BoxGeometry(),'#252729',0,[pitch*.82,pitch*.55,pitch*.82],-y-pitch*.275);
@@ -56,6 +56,6 @@ export function boardDetails(part, group) {
     }
   }
   const tex=new T.CanvasTexture(canvas);tex.colorSpace=T.SRGBColorSpace;
-  const silk=new T.Mesh(new T.PlaneGeometry(w,d),new T.MeshStandardMaterial({map:tex,transparent:true,depthWrite:false}));
-  silk.rotation.x=-Math.PI/2; silk.position.y=y+.003*pitch;group.add(silk);
+  const silk=new T.Mesh(new T.PlaneGeometry(w,d),new T.MeshStandardMaterial({map:tex,transparent:true,alphaTest:0.45,depthWrite:false}));
+  silk.rotation.x=-Math.PI/2; silk.position.y=y+.03*pitch;group.add(silk);
 }

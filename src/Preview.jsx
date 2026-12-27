@@ -73,11 +73,11 @@ export default function Preview({ parts, wires, onError, steps, stepIndex, repla
       const spec = findBobModel(part.source, part.modelId);
       const isBoard = part.shape === 'breadboard' || part.shape === 'headerBoard';
       if (spec && (part.modelId === spec.id || sourceCounts.get(part.source) === 1) &&
-          !(isBoard && wired.has(part.id))) candidates.push({ part, spec, component });
+          part.shape !== 'breadboard' && !(isBoard && wired.has(part.id))) candidates.push({ part, spec, component });
     }
     for (const wire of wires || []) {
       const start = terminals.get(wire.from), end = terminals.get(wire.to);
-      if (!start || !end) continue;
+      if (!start || !end) { leads.push(null); continue; }
       const distance = start.distanceTo(end);
       if (distance < .001) { leads.push(null); continue; }
       const rise = Math.max(1, distance*.3);
@@ -92,12 +92,14 @@ export default function Preview({ parts, wires, onError, steps, stepIndex, repla
     group.position.sub(bounds.getCenter(new THREE.Vector3()));
     const size = bounds.getSize(new THREE.Vector3());
     scene.add(group);
-    const camera = new THREE.PerspectiveCamera(38, 1, 0.01, 5000);
     const span = Math.max(size.length(), 4);
+    const camera = new THREE.PerspectiveCamera(38, 1, span * .015, span * 20);
     camera.position.set(1, .8, 1.2).normalize().multiplyScalar(span * 1.35);
     const controls = new OrbitControls(camera, renderer.domElement);
     const studio = createStudio(renderer, scene, camera, () => studio.render());
     studio.fit(new THREE.Box3().setFromObject(group));
+    controls.minDistance = span * .2;
+    controls.maxDistance = span * 6;
     controls.update();
     const render = () => studio.render();
     controls.addEventListener('change', render);
@@ -143,6 +145,10 @@ export default function Preview({ parts, wires, onError, steps, stepIndex, repla
         spec.size[0] > spec.size[2] && part.size[2] > part.size[0] ? Math.PI / 2 : 0;
       loadBobModel(spec, part.size, { yaw }).then(model => {
         if (cancelled) { disposeRenderObject(model); return; }
+        // The finish may be shared with other visible components.
+        component.traverse(child => {
+          if (child.material && [...materials.values()].includes(child.material)) child.material = null;
+        });
         disposeRenderObject(component); component.clear(); component.add(model);
         element.dataset.detailedModels = String(++detailed);
         studio.fit(new THREE.Box3().setFromObject(group)); render();
@@ -153,6 +159,7 @@ export default function Preview({ parts, wires, onError, steps, stepIndex, repla
       cancelAnimationFrame(frame); animate.current=null;
       cancelled = true;
       resize.disconnect(); controls.dispose(); disposeRenderObject(group);
+      for (const material of materials.values()) { material.map?.dispose(); material.dispose(); }
       studio.dispose(); renderer.dispose(); renderer.domElement.remove();
     };
   }, [parts, wires, onError]);

@@ -13,10 +13,10 @@ async function generateDesign(key, image, revision) {
       method: 'POST',
       headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01' },
       body: JSON.stringify({
-        model: 'claude-opus-5-6', max_tokens: budget, system: projectBrief,
+        model: 'claude-opus-5-6', max_tokens: budget, output_config: { effort: budget === 16000 ? 'low' : 'medium' }, system: projectBrief,
         messages: [{ role: 'user', content: [
           { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: image.split(',')[1] } },
-          { type: 'text', text: (revision ? 'Revise this current project according to the builder request. Preserve unaffected components. Return the complete revised project and actions. '+JSON.stringify(revision)+' ' : '') + 'Design a project from these parts and model it fully assembled. Return compact JSON only. Omit zero rotations, empty labels and unused optional fields. Use row counts for repeated contacts.' + (budget === 32000 ? ' The previous response exceeded its budget. Prioritize the functional assembly, keep notes short and use built-in board geometry for fine detail.' : '') },
+          { type: 'text', text: (revision ? 'Revise this current project according to the builder request. Preserve unaffected components. Return the complete revised project and actions. '+JSON.stringify(revision)+' ' : '') + 'Design a project from these parts and model it fully assembled. Return minified JSON only, with concise instructions and no extra prose. Prefer a single prepared model record when it matches the physical part. Omit zero rotations, empty labels and unused optional fields. Use row counts for repeated contacts.' + (budget === 32000 ? ' The previous response exceeded its budget. Prioritize the functional assembly, keep notes short and use built-in board geometry for fine detail.' : '') },
         ] }],
       }), signal: AbortSignal.timeout(180000),
     });
