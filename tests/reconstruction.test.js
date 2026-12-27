@@ -89,9 +89,23 @@ test('legacy local reconstruction picks out a contrasting silhouette', () => {
 });
 
 
-test('reports truncation before attempting to parse partial JSON', async t => {
-  provider(t, Response.json({ stop_reason:'max_tokens', content:[{type:'text', text:'{"parts":'}] }));
-  assert.match((await call({image})).body.error, /output limit/);
+test('recovers from truncated JSON and accepts a complete design at the limit', async t => {
+  useKey(t, 'test-placeholder');
+  const budgets = [];
+  t.mock.method(globalThis, 'fetch', async (_, options) => {
+    budgets.push(JSON.parse(options.body).max_tokens);
+    const text = budgets.length === 1 ? '{"parts":' : JSON.stringify({...project, parts:[part]});
+    return Response.json({stop_reason:'max_tokens', content:[{type:'text',text}]});
+  });
+  assert.equal((await call({image})).status, 200);
+  assert.deepEqual(budgets, [16000, 32000]);
+});
+
+test('bounds retries when thinking consumes both budgets', async t => {
+  useKey(t, 'test-placeholder');
+  const mock = t.mock.method(globalThis, 'fetch', async () => Response.json({stop_reason:'max_tokens', content:[]}));
+  assert.match((await call({image})).body.error, /both design attempts/);
+  assert.equal(mock.mock.callCount(), 2);
 });
 
 test('accepts fenced project output and omitted optional markings and rotation', async t => {

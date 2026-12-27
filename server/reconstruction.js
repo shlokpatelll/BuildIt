@@ -6,6 +6,35 @@ Include wires:[{from,to,color,via,note}] for visible jumper wire inventory used 
 
 class ModelError extends Error {}
 
+async function generateDesign(key, image) {
+  for (const budget of [16000, 32000]) {
+    const upstream = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01' },
+      body: JSON.stringify({
+        model: 'claude-opus-5-6', max_tokens: budget, system: projectBrief,
+        messages: [{ role: 'user', content: [
+          { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: image.split(',')[1] } },
+          { type: 'text', text: 'Design a project from these parts and model it fully assembled. Return compact JSON only. Omit zero rotations, empty labels and unused optional fields. Use row counts for repeated contacts.' + (budget === 32000 ? ' The previous response exceeded its budget. Prioritize the functional assembly, keep notes short and use built-in board geometry for fine detail.' : '') },
+        ] }],
+      }), signal: AbortSignal.timeout(180000),
+    });
+    if (!upstream.ok) throw new ModelError(`Claude returned HTTP ${upstream.status}. Check organization credits, API key and model access.`);
+    const result = await upstream.json();
+    if (result.stop_reason === 'refusal') throw new ModelError('Claude declined this design request.');
+    const output = result.content?.filter(block => block.type === 'text').map(block => block.text).join('').trim();
+    if (!output && result.stop_reason !== 'max_tokens') throw new ModelError('Claude returned no project text.');
+    const fenced = output?.match(/```(?:json)?\s*([\s\S]*?)```/i);
+    try { return JSON.parse(fenced ? fenced[1] : output); }
+    catch {
+      if (result.stop_reason !== 'max_tokens') throw new ModelError('Claude returned malformed project JSON. Generate again.');
+      // Retry only a truncated document. A complete document at the limit is usable.
+    }
+
+  }
+  throw new ModelError('Claude exceeded the output limit on both design attempts. Try framing a smaller set of parts.');
+}
+
 export async function reconstructFrame(req, res) {
   const key = process.env.ANTHROPIC_API_KEY;
   if (!key) return res.status(503).json({ error: 'Set ANTHROPIC_API_KEY in the server .env file and restart the app.' });
@@ -14,27 +43,7 @@ export async function reconstructFrame(req, res) {
     return res.status(400).json({ error: 'A JPEG camera frame is required.' });
   }
   try {
-    const upstream = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01' },
-      body: JSON.stringify({
-        model: 'claude-opus-5-6', max_tokens: 12000, system: projectBrief,
-        messages: [{ role: 'user', content: [
-          { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: image.split(',')[1] } },
-          { type: 'text', text: 'Design a project from these parts and model it fully assembled.' },
-        ] }],
-      }), signal: AbortSignal.timeout(180000),
-    });
-    if (!upstream.ok) return res.status(502).json({ error: `Claude returned HTTP ${upstream.status}. Check organization credits, API key and model access.` });
-    const result = await upstream.json();
-    if (result.stop_reason === 'max_tokens') throw new ModelError('Claude reached the output limit before finishing the design. Generate again.');
-    if (result.stop_reason === 'refusal') throw new ModelError('Claude declined this design request.');
-    const output = result.content?.filter(block => block.type === 'text').map(block => block.text).join('').trim();
-    if (!output) throw new ModelError('Claude returned no project text.');
-    const fenced = output.match(/```(?:json)?\s*([\s\S]*?)```/i);
-    let design;
-    try { design = JSON.parse(fenced ? fenced[1] : output); }
-    catch { throw new ModelError('Claude returned malformed project JSON. Generate again.'); }
+    const design = await generateDesign(key, image);
     if (!design || typeof design !== 'object') throw new ModelError('Claude returned an empty or invalid project record.');
     if (typeof design.error === 'string') return res.status(422).json({ error: design.error.slice(0, 300) });
     const { title, summary, inventory, parts } = design;
