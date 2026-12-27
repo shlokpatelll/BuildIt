@@ -1,6 +1,7 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { createStudio } from './studioRenderer.js';
+import RenderModeControl, { initialPathTracing } from './RenderModeControl.jsx';
 import { findBobModel } from '../shared/bobModels.js';
 import { loadBobModel, disposeRenderObject } from './bobLibrary.js';
 import { surface, marking } from './surfaces.js';
@@ -12,6 +13,9 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 export default function Preview({ parts, wires, onError, steps, stepIndex, replay }) {
   const host = useRef(null);
   const animate = useRef(null);
+  const studioRef = useRef(null);
+  const [pathEnabled, setPathEnabled] = useState(initialPathTracing);
+  const [pathStatus, setPathStatus] = useState({state:'raster',samples:0});
   useEffect(() => {
     if (!parts) return;
     const element = host.current;
@@ -21,7 +25,7 @@ export default function Preview({ parts, wires, onError, steps, stepIndex, repla
     element.appendChild(renderer.domElement);
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     const scene = new THREE.Scene();
     const group = new THREE.Group();
@@ -93,10 +97,14 @@ export default function Preview({ parts, wires, onError, steps, stepIndex, repla
     const size = bounds.getSize(new THREE.Vector3());
     scene.add(group);
     const span = Math.max(size.length(), 4);
-    const camera = new THREE.PerspectiveCamera(38, 1, span * .015, span * 20);
-    camera.position.set(1, .8, 1.2).normalize().multiplyScalar(span * 1.35);
+    const camera = new THREE.PerspectiveCamera(28, 1, span * .015, span * 20);
+    camera.position.set(1, .8, 1.2).normalize().multiplyScalar(span * 1.95);
     const controls = new OrbitControls(camera, renderer.domElement);
-    const studio = createStudio(renderer, scene, camera, () => studio.render());
+    const studio = createStudio(renderer, scene, camera, () => studio.render(), {onPathStatus: status => {
+      element.dataset.renderMode = status.state; element.dataset.pathSamples=String(status.samples);
+      setPathStatus(status);
+    }});
+    studioRef.current = studio;
     studio.fit(new THREE.Box3().setFromObject(group));
     controls.minDistance = span * .2;
     controls.maxDistance = span * 6;
@@ -155,8 +163,9 @@ export default function Preview({ parts, wires, onError, steps, stepIndex, repla
       }).catch(() => {}); // Keep the valid parametric reconstruction if a model cannot load.
     }
     studio.resize(element.clientWidth, element.clientHeight); render();
+    studio.setPathTracing(pathEnabled);
     return () => {
-      cancelAnimationFrame(frame); animate.current=null;
+      cancelAnimationFrame(frame); animate.current=null; studioRef.current=null;
       cancelled = true;
       resize.disconnect(); controls.dispose(); disposeRenderObject(group);
       for (const material of materials.values()) { material.map?.dispose(); material.dispose(); }
@@ -164,5 +173,8 @@ export default function Preview({ parts, wires, onError, steps, stepIndex, repla
     };
   }, [parts, wires, onError]);
   useEffect(() => { animate.current?.(steps, stepIndex); }, [steps, stepIndex, replay, parts, wires]);
-  return <div className="canvas" ref={host} aria-label="Interactive reconstructed model" />;
+  useEffect(()=>{ studioRef.current?.setPathTracing(pathEnabled); },[pathEnabled]);
+  return <div className="canvas" ref={host} aria-label="Interactive reconstructed model">
+    {parts && <RenderModeControl enabled={pathEnabled} onChange={setPathEnabled} status={pathStatus} />}
+  </div>;
 }

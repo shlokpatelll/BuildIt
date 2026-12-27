@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { createStudio } from '../../studioRenderer.js';
+import RenderModeControl, { initialPathTracing } from '../../RenderModeControl.jsx';
 import { loadBobModel, disposeRenderObject } from '../../bobLibrary.js';
 import { findBobModel } from '../../../shared/bobModels.js';
 import './model.css';
@@ -121,9 +122,11 @@ export default function ModelPanel({
   const containerRef = useRef(null);
   const viewerRef = useRef(null);
   const [webglError, setWebglError] = useState(false);
-  const [gridVisible, setGridVisible] = useState(true);
+  const [gridVisible, setGridVisible] = useState(false);
   const [selectedId, setSelectedId] = useState(null);
   const [view, setView] = useState('iso');
+  const [pathEnabled, setPathEnabled] = useState(initialPathTracing);
+  const [pathStatus, setPathStatus] = useState({state:'raster',samples:0});
   const components = idea?.components ?? [];
   const componentAvailable = components.length > 0;
   const partsById = new Map(parts.map(part => [part.id, part]));
@@ -154,9 +157,12 @@ export default function ModelPanel({
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 5000);
+    const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 5000);
     const controls = new OrbitControls(camera, renderer.domElement);
-    const studio = createStudio(renderer, scene, camera, () => studio.render());
+    const studio = createStudio(renderer, scene, camera, () => studio.render(), {metric:true,onPathStatus: status=>{
+      container.dataset.renderMode=status.state; container.dataset.pathSamples=String(status.samples);
+      setPathStatus(status);
+    }});
     const render = () => studio.render();
     controls.addEventListener('change', render);
 
@@ -187,6 +193,7 @@ export default function ModelPanel({
     observer.observe(container);
     resize();
     fitView(viewer);
+    studio.setPathTracing(pathEnabled);
 
     const raycaster = new THREE.Raycaster();
     let pointerStart;
@@ -294,6 +301,8 @@ export default function ModelPanel({
     }
   }, [gridVisible]);
 
+  useEffect(()=>{viewerRef.current?.studio.setPathTracing(pathEnabled);},[pathEnabled]);
+
   function changeView(nextView) {
     setView(nextView);
     if (viewerRef.current) { fitView(viewerRef.current, nextView); viewerRef.current.studio.render(); }
@@ -327,6 +336,7 @@ export default function ModelPanel({
                   <button type="button" onClick={() => setGridVisible(visible => !visible)} aria-pressed={gridVisible}>Grid</button>
                   <button type="button" onClick={() => changeView(view)}>Reset</button>
                 </div>
+                <RenderModeControl enabled={pathEnabled} onChange={setPathEnabled} status={pathStatus} />
                 <span className="hw-model__axis">X / Y / Z · mm</span>
                 <span className="hw-model__hint">Drag to rotate · Scroll to zoom · Right-drag to pan</span>
               </>

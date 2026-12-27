@@ -1,0 +1,6 @@
+.bob-render-mode{position:absolute;right:.7rem;bottom:.75rem;display:flex;gap:.35rem;align-items:flex-end;flex-direction:column;z-index:5;pointer-events:none;}
+.bob-render-mode button{pointer-events:auto;background:#242a2bec;color:#eee;border:1px solid #a7b2b2;border-radius:5px;font:600 11px system-ui;padding:6px 9px;cursor:pointer;}
+.bob-render-mode button[aria-pressed="true"]{background:#e5d9bf;color:#27221d;border-color:#dfc7a1;}
+.bob-render-mode span{background:#242a2bed;color:#f2f1e8;font:11px system-ui;border-radius:4px;padding:4px 6px;text-align:right;}
+.hw-model__stage .bob-render-mode{top:.75rem;bottom:auto;right:.7rem}
+@media(max-width:600px){.hw-model__stage .bob-render-mode{top:auto;bottom:2.1rem;right:.4rem}}

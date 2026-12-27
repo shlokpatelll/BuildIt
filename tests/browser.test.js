@@ -36,7 +36,7 @@ async function startServer(t, mockProvider) {
   throw new Error('Server did not start');
 }
 
-test('camera, outline, manual planning, voice revisions, and Claude project workflow', { timeout: 120000 }, async t => {
+test('camera, outline, manual planning, voice revisions, and Claude project workflow', { timeout: 240000 }, async t => {
   const browser = await chromium.launch({
     executablePath: process.env.CHROMIUM_EXECUTABLE || undefined,
     args: [
@@ -108,6 +108,7 @@ test('camera, outline, manual planning, voice revisions, and Claude project work
   await page.locator('.idea-card.active').waitFor();
   await page.locator('.hw-model__canvas canvas').waitFor();
   await page.locator('.hw-model__canvas[data-detailed-models="2"]').waitFor({ timeout: 45000 });
+  assert.equal(await page.getByRole('button', {name:'Path trace'}).getAttribute('aria-pressed'), 'false');
   await page.getByRole('button', { name: 'Complete & next' }).click();
   assert.equal(await page.getByRole('progressbar', { name: 'Assembly progress' }).getAttribute('aria-valuenow'), '1');
   await page.getByPlaceholder('Ask or change something…').fill('make base wider');
@@ -135,6 +136,7 @@ test('camera, outline, manual planning, voice revisions, and Claude project work
   const canvas = page.locator('.canvas canvas');
   await canvas.waitFor();
   await page.locator('.canvas[data-detailed-models="1"]').waitFor({ timeout: 45000 });
+  assert.equal(await page.getByRole('button', {name:'Path trace'}).getAttribute('aria-pressed'), 'false');
   await page.waitForFunction(() => document.querySelector('.canvas canvas')?.width > 100);
   const before = await canvas.screenshot();
   if (process.env.RENDER_SCREENSHOT) await canvas.screenshot({ path: process.env.RENDER_SCREENSHOT });

@@ -97,3 +97,11 @@ The two assembly views use the supplied Bob 3D hardware library: textured GLB co
 See [model provenance and licenses](public/bob-library/README.md) and [the asset manifest](public/bob-library/manifest.json). Verify actual dimensions, component variants, and pinouts before construction.
 
 After generating a camera project, choose **Edit design** to request a text revision or **Approve Design** to open the assembly walkthrough. Each step reveals the corresponding geometry on the approved model. Use Previous, Next step, or Replay action to inspect a placement or wire connection. The sequence uses [Origin UI’s Stepper on 21st](https://21st.dev/@originui/components/stepper), with its MIT license in `src/ui/origin/LICENSE.md`.
+
+### Bob workbench and photoreal mode
+
+Both generated assembly previews use the supplied Bob workbench renderer (Three.js r187): charcoal cutting mat, oak veneer with diffuse/normal/roughness maps, original studio HDR, warm spotlight and cool window light, 16-tap PCF shadows, ACES tone mapping and the same finishing pass. The manual mat has metric labels at the original scale; the camera mat has unlabeled guides because photo-derived dimensions are estimated.
+
+Select **Path trace** in either assembly viewer (or open with `?pt=1` for the same opt-in behavior as Bob). Bob's supplied WebGL path tracer and BVH progressively converge a still view up to 32 samples and return to responsive raster rendering while the camera or assembly changes. GPU capability and performance vary; turn off Path trace for continuous interaction, or use the interactive renderer if floating-point rendering fails. The vendor MIT notices are under `src/vendor/bob/`. The local photo-outline estimator is intentionally unchanged.
+
+`npm run test:render` runs a dedicated WebGL regression with an actual Arduino model, verifies that the path tracer accumulates samples, and toggles back to raster. Software graphics (such as SwiftShader in automated tests) use a smaller render target, fewer MSAA samples and a lower-resolution shadow map; hardware-accelerated renderers retain Bob's settings.
