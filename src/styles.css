@@ -57,7 +57,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
 .design-details .missing { margin-top: 9px; color: #e0bc85; }
 @media (max-width: 1080px) {
   .workspace { grid-template-columns: minmax(245px, 1fr) minmax(350px, 1.7fr); }
-  .plan-column { grid-column: 2; }
+  .plan-column { grid-column: 1 / -1; }
 }
 @media (max-width: 720px) {
   .workspace { grid-template-columns: 1fr; padding: 10px; }

@@ -58,7 +58,6 @@ export default function App() {
       const result = await request('ideas', { parts: inventory, goal: projectGoal });
       setIdeas(result.ideas);
       setSelectedId(result.ideas[0]?.id || null);
-      setHighlighted([]);
       setStale(false);
     } catch (failure) {
       setError(failure.message);
@@ -80,7 +79,6 @@ export default function App() {
       const { idea } = await request('revise', { parts, idea: selectedIdea, command });
       setIdeas(previous => previous.map(item => item.id === selectedIdea.id ? idea : item));
       setSelectedId(idea.id);
-      setHighlighted([]);
       setStale(false);
     } catch (failure) {
       setError(failure.message);
@@ -113,7 +111,7 @@ export default function App() {
         <section className="design-column">
           <div className="project-controls">
             <div className="title-row">
-              <div><h1>Design workspace</h1><p>Start with your desk. Make it real.</p></div>
+              <div><h1>Design workspace</h1><p>Choose hardware, generate a design, and refine your assembly.</p></div>
               <span className="workspace-state">{selectedIdea ? 'Design in progress' : 'New project'}</span>
             </div>
             <form className="goal-form" onSubmit={event => { event.preventDefault(); generate(); }}>
@@ -125,7 +123,7 @@ export default function App() {
             {error && <div className="error-banner" role="alert">{error}<button onClick={() => setError('')} aria-label="Dismiss error">×</button></div>}
             {stale && <p className="mode-note">Inventory has changed. Generate updated ideas to reflect the available parts.</p>}
             {ideas.length > 0 && <div className="idea-list" aria-label="Project ideas">
-              {ideas.map(idea => <button className={`idea-card ${idea.id === selectedId ? 'active' : ''}`} key={idea.id} onClick={() => { setSelectedId(idea.id); setHighlighted([]); }}><span>{idea.title}</span><small>{idea.components.length} components</small></button>)}
+              {ideas.map(idea => <button className={`idea-card ${idea.id === selectedId ? 'active' : ''}`} key={idea.id} onClick={() => { setSelectedId(idea.id); }}><span>{idea.title}</span><small>{idea.components.length} components</small></button>)}
             </div>}
           </div>
           <div className="model-area">

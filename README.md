@@ -30,4 +30,24 @@ The inventory, current project design, and assembly plan should stay connected t
 
 The first prototype should demonstrate one complete build with a small set of recognizable parts. It should identify the parts from a camera feed, propose a suitable project, generate and display a 3D model, revise it through a voice request, and generate an updated assembly plan.
 
-The capability documents describe the intended product behavior. The choice of camera hardware, AI models, 3D representation, and application stack is open.
+The capability documents describe the intended product behavior.
+
+## Running the prototype
+
+Install Node.js 22 or later, then run the following from the repository root.
+
+```sh
+npm ci
+npm run build
+npm start
+```
+
+Open [http://localhost:3001](http://localhost:3001). Load the example hardware or add your own components, generate ideas, inspect the 3D model, enter a design command, and follow the assembly plan.
+
+For camera-based hardware recognition and open-ended AI design, copy `.env.example` to `.env` and set `OPENAI_API_KEY`. The API key is used by the local server and is excluded from Git. Camera and microphone features also require browser permission on localhost. For browsers without speech recognition, use the text command field.
+
+Without an API key, the prototype supports manual inventory, the camera preview, rule-based sample project layouts and simple design revisions. The models are conceptual geometry and require physical confirmation.
+
+## Development
+
+Run `npm run server` and `npm run dev` in separate terminals for the backend and live-reloading frontend. The [implementation contract](docs/implementation-contract.md) describes the shared data formats used by the independently developed features.
