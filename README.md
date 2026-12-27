@@ -42,9 +42,9 @@ npm run build
 npm start
 ```
 
-Open [http://localhost:3001](http://localhost:3001). Start the desk camera or open a photo. Frame a part against a plain contrasting background, then choose **Reconstruct**. Drag the model to orbit it.
+Open [http://localhost:3001](http://localhost:3001). Start the desk camera or open a photo. Show the available hardware together, then choose **Design project**. Drag the model to orbit it.
 
-Copy `.env.example` to `.env`, set `ANTHROPIC_API_KEY` to a key from the Claude organization you want billed, and restart the server. Each press of **Reconstruct** sends one JPEG frame to Anthropic's `claude-opus-5-6` model. The viewer renders the returned geometry with approximate proportions and inferred hidden surfaces.
+Copy `.env.example` to `.env`, set `ANTHROPIC_API_KEY` to a key from the Claude organization you want billed, and restart the server. Each press of **Design project** sends one JPEG frame to Anthropic's `claude-opus-5-6` model. Claude identifies the inventory, proposes a project, and specifies its assembled geometry, material finishes and markings. The viewer shows the result with contact shadows and estimated dimensions.
 
 ## Development
 

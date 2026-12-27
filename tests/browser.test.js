@@ -59,14 +59,14 @@ test('photo, camera, reconstruction, and WebGL orbit workflow', { timeout: 60000
   };
   const reconstruct = async () => {
     const response = page.waitForResponse(resp => resp.url().endsWith('/api/reconstruct'));
-    await page.getByRole('button', { name: 'Reconstruct', exact: true }).click();
+    await page.getByRole('button', { name: 'Design project', exact: true }).click();
     return response;
   };
 
   const unconfigured = await startServer(t, false);
   await page.goto(unconfigured);
   assert.equal(await page.title(), 'Hardware Project Builder');
-  assert.ok(await page.getByRole('button', { name: 'Reconstruct', exact: true }).isDisabled());
+  assert.ok(await page.getByRole('button', { name: 'Design project', exact: true }).isDisabled());
   await upload();
   assert.equal((await reconstruct()).status(), 503);
   await page.locator('[role=alert]').waitFor();
@@ -93,7 +93,7 @@ test('photo, camera, reconstruction, and WebGL orbit workflow', { timeout: 60000
   await page.getByRole('button', { name: 'Stop camera' }).waitFor();
   await page.waitForFunction(() => document.querySelector('video')?.videoWidth > 0);
   assert.equal((await reconstruct()).status(), 200);
-  await page.getByRole('button', { name: 'Reconstruct', exact: true }).waitFor();
+  await page.getByRole('button', { name: 'Design project', exact: true }).waitFor();
   await page.getByRole('button', { name: 'Stop camera' }).click();
   assert.ok(await page.getByRole('button', { name: 'Start camera' }).isVisible());
   assert.deepEqual(errors, []);

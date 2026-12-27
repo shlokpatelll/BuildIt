@@ -4,7 +4,8 @@ import { reconstructFrame } from '../server/reconstruction.js';
 import { reconstruct } from '../src/reconstruct.js';
 
 const image = 'data:image/jpeg;base64,YWJj';
-const part = { shape: 'box', size: [30, 10, 20], position: [0, 0, 0], rotation: [0, 0, 0], color: '#123456' };
+const project = { title: 'Fixture', summary: 'A compact mount.', inventory: [{name:'Bracket', quantity:1}] };
+const part = { source:'Bracket', finish:'metal', label:'M4', labelFace:'top', shape: 'box', size: [30, 10, 20], position: [0, 0, 0], rotation: [0, 0, 0], color: '#123456' };
 function response() {
   const state = { status: 200, body: null };
   return { state, res: { status(code) { state.status = code; return this; }, json(body) { state.body = body; return this; } } };
@@ -45,9 +46,9 @@ test('invalid image is rejected before sending it to the provider', async t => {
 });
 
 test('valid provider geometry is returned and request uses JPEG and configured model', async t => {
-  const mock = provider(t, Response.json({ content: [{ type: 'text', text: JSON.stringify({ parts: [part] }) }] }));
+  const mock = provider(t, Response.json({ content: [{ type: 'text', text: JSON.stringify({ ...project, parts: [part] }) }] }));
   const result = await call({ image });
-  assert.deepEqual(result, { status: 200, body: { parts: [part] } });
+  assert.deepEqual(result, { status: 200, body: { ...project, parts: [part] } });
   const [url, options] = mock.mock.calls[0].arguments;
   assert.equal(url, 'https://api.anthropic.com/v1/messages');
   const sent = JSON.parse(options.body);
@@ -57,7 +58,7 @@ test('valid provider geometry is returned and request uses JPEG and configured m
 });
 
 test('nonpositive dimensions returned by the provider are rejected', async t => {
-  provider(t, Response.json({ content: [{ type: 'text', text: JSON.stringify({ parts: [{ ...part, size: [0, 10, 20] }] }) }] }));
+  provider(t, Response.json({ content: [{ type: 'text', text: JSON.stringify({ ...project, parts: [{ ...part, size: [0, 10, 20] }] }) }] }));
   const result = await call({ image });
   assert.equal(result.status, 502);
   assert.match(result.body.error, /valid model/);
