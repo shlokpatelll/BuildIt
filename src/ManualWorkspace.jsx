@@ -81,7 +81,7 @@ export default function ManualWorkspace({ state, setState, onCamera }) {
             <label htmlFor="goal">What would you like to build?</label>
             <div className="goal-input"><input id="goal" value={goal} onChange={event => update({ goal: event.target.value })} placeholder="Describe an idea, or leave blank for suggestions" /><button disabled={busy || !parts.length}>{busy ? 'Working…' : 'Generate ideas'}</button></div>
           </form>
-          {status && !status.ai && !status.offline && <p className="mode-note">Local layouts use estimated geometry. Add parts manually; OpenAI-powered identification and open-ended design require an API key.</p>}
+          {status && !status.ai && !status.offline && <p className="mode-note">Local layouts use catalog models for matched parts; unknown parts are estimated. Add parts manually; vision identification and open-ended design require an API key.</p>}
           {status?.offline && <p className="mode-note">Start the application server to enable design generation.</p>}
           {error && <div className="error-banner" role="alert">{error}<button onClick={() => setError('')} aria-label="Dismiss error">×</button></div>}
           {stale && <p className="mode-note">Inventory has changed. Generate updated ideas to reflect it.</p>}

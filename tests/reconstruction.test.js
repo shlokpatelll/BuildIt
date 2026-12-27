@@ -24,9 +24,11 @@ async function call(body) {
   await reconstructFrame({ body }, res);
   return state;
 }
-function provider(t, result) {
+const identified = [{name:'Bracket',quantity:1,confidence:.9,evidence:'Visible metal bracket'}];
+const asResponse = data => Response.json({content:[{type:'text',text:JSON.stringify(data)}]});
+function provider(t, result, inventory=identified) {
   useKey(t, 'test-placeholder');
-  return t.mock.method(globalThis, 'fetch', async () => result);
+  return t.mock.method(globalThis, 'fetch', async (_, options) => JSON.parse(options.body).max_tokens===4096 ? asResponse({inventory}) : result);
 }
 
 test('no Anthropic key returns a configuration error without a request', async t => {
@@ -48,8 +50,9 @@ test('invalid image is rejected before sending it to the provider', async t => {
 test('valid provider geometry is returned and request uses JPEG and configured model', async t => {
   const mock = provider(t, Response.json({ content: [{ type: 'text', text: JSON.stringify({ ...project, parts: [part] }) }] }));
   const result = await call({ image });
-  assert.deepEqual(result, { status: 200, body: { ...project, parts: [part], wires: [] } });
-  const [url, options] = mock.mock.calls[0].arguments;
+  assert.deepEqual(result, { status: 200, body: { ...project, inventory: identified.map(p=>({...p,catalogStatus:'unmatched'})), parts: [part], wires: [] } });
+  assert.equal(mock.mock.callCount(),2);
+  const [url, options] = mock.mock.calls[1].arguments;
   assert.equal(url, 'https://api.anthropic.com/v1/messages');
   const sent = JSON.parse(options.body);
   assert.equal(sent.model, 'claude-opus-5-6');
@@ -95,6 +98,7 @@ test('recovers from truncated JSON and accepts a complete design at the limit', 
   const budgets = [];
   t.mock.method(globalThis, 'fetch', async (_, options) => {
     const request = JSON.parse(options.body);
+    if(request.max_tokens===4096)return asResponse({inventory:identified});
     budgets.push(request.max_tokens);
     assert.equal(request.output_config.effort, budgets.length === 1 ? 'low' : 'medium');
     const text = budgets.length === 1 ? '{"parts":' : JSON.stringify({...project, parts:[part]});
@@ -106,9 +110,9 @@ test('recovers from truncated JSON and accepts a complete design at the limit', 
 
 test('bounds retries when thinking consumes both budgets', async t => {
   useKey(t, 'test-placeholder');
-  const mock = t.mock.method(globalThis, 'fetch', async () => Response.json({stop_reason:'max_tokens', content:[]}));
+  const mock = t.mock.method(globalThis, 'fetch', async (_, options) => JSON.parse(options.body).max_tokens===4096 ? asResponse({inventory:identified}) : Response.json({stop_reason:'max_tokens', content:[]}));
   assert.match((await call({image})).body.error, /both design attempts/);
-  assert.equal(mock.mock.callCount(), 2);
+  assert.equal(mock.mock.callCount(), 3);
 });
 
 test('accepts fenced project output and omitted optional markings and rotation', async t => {
@@ -130,4 +134,64 @@ test('Bob library only identifies supported hardware variants', async () => {
   assert.equal(findBobModel('Arduino UNO R4 WiFi'), null);
   assert.equal(findBobModel('Arduino Nano ESP32'), null);
   assert.equal(findBobModel('Unknown board', '../file'), null);
+});
+
+test('catalog indexes real KiCad footprints and distinguishes variants', async () => {
+  const { CATALOG_COUNT, catalogEntry, matchCatalog, searchCatalog }=await import('../shared/catalog.js');
+  assert.equal(CATALOG_COUNT,2724);
+  assert.equal(matchCatalog('Arduino UNO R3').id,'arduino-uno');
+  assert.equal(matchCatalog('Arduino UNO R4 WiFi'),null);
+  assert.equal(matchCatalog('ESP32 DevKit'),null);
+  assert.equal(matchCatalog('DIP-8'),null);
+  const id='kicad:Package_DIP:DIP-8_W7.62mm';
+  const e=catalogEntry(id);
+  assert.equal(e.cached,true);
+  assert.equal(e.kind,'package');
+  assert.ok(e.size.every(n=>n>0));
+  assert.ok(searchCatalog('DIP-8').some(p=>p.id===id));
+  assert.equal(catalogEntry('https://example.com/model.wrl'),null);
+});
+
+test('camera resolves inventory first, overrides invented geometry and uses catalog contacts', async t => {
+  const { catalogEntry }=await import('../shared/catalog.js');
+  const packageId='kicad:Package_DIP:DIP-8_W7.62mm';
+  const inventory=[
+    {name:'Arduino UNO R3',quantity:1,confidence:.99,evidence:'UNO R3 marking'},
+    {name:'NE555P DIP-8',quantity:1,confidence:.96,evidence:'Eight pins 7.62mm pitch',packageId},
+    {name:'Arduino UNO R4 WiFi',quantity:1,confidence:.3,evidence:'Unclear marking'},
+  ];
+  const records=inventory.map((i,index)=>({...part,source:i.name,shape:'box',modelId:'sg90',id:'p'+index,position:[index*50,0,0]}));
+  const mock=provider(t,asResponse({...project,parts:records}),inventory);
+  const result=await call({image});
+  assert.equal(result.status,200,JSON.stringify(result.body));
+  assert.deepEqual(result.body.parts.map(p=>p.modelId),['arduino-uno',packageId,undefined]);
+  assert.deepEqual(result.body.parts[1].size,catalogEntry(packageId).size);
+  assert.equal(result.body.parts[0].shape,'catalog');
+  assert.equal(result.body.inventory[2].catalogStatus,'uncertain');
+  const planning=JSON.parse(mock.mock.calls[1].arguments[1].body);
+  assert.match(planning.messages[0].content[1].text,/5V/);
+});
+
+test('on-demand catalog downloads are restricted to a pinned KiCad source', async t => {
+  const {catalogEntry}=await import('../shared/catalog.js');
+  const {resolveCatalogEntry,measureVRML}=await import('../server/catalog.js');
+  const {readFile}=await import('node:fs/promises');
+  const {KICAD_REF}=await import('../shared/kicadIndex.js');
+  const id='kicad:Package_DIP:DIP-10_W7.62mm';
+  const entry=catalogEntry(id);
+  assert.ok(entry && !entry.cached);
+  const local=catalogEntry('kicad:Package_DIP:DIP-8_W7.62mm');
+  const fixture=await readFile('public/'+local.asset.replace(/^\//,''),'utf8');
+  const mock=t.mock.method(globalThis,'fetch',async(url,opts)=>{
+    assert.equal(url,'https://raw.githubusercontent.com/KiCad/kicad-packages3D/'+KICAD_REF+'/'+entry.rawPath);
+    assert.equal(opts.redirect,'error');
+    return new Response(fixture);
+  });
+  const model=await resolveCatalogEntry(id);
+  assert.deepEqual(model.size,measureVRML(fixture));
+  assert.match(model.asset,/^\/api\/catalog\/model/);
+  assert.ok(await resolveCatalogEntry(id));
+  assert.equal(await resolveCatalogEntry('https://example.com/model.wrl'),null);
+  assert.throws(()=>measureVRML('<html>not a model</html>'));
+  assert.equal(mock.mock.callCount(),1);
 });

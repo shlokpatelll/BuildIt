@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { createStudio } from './studioRenderer.js';
 import RenderModeControl, { initialPathTracing } from './RenderModeControl.jsx';
-import { findBobModel } from '../shared/bobModels.js';
-import { loadBobModel, disposeRenderObject } from './bobLibrary.js';
+import { renderSpec } from '../shared/catalog.js';
+import { loadCatalogModel, disposeRenderObject } from './bobLibrary.js';
 import { surface, marking } from './surfaces.js';
 import { boardDetails } from './boardDetails.js';
 import { contacts } from '../shared/boards.js';
@@ -16,6 +16,7 @@ export default function Preview({ parts, wires, onError, steps, stepIndex, repla
   const studioRef = useRef(null);
   const [pathEnabled, setPathEnabled] = useState(initialPathTracing);
   const [pathStatus, setPathStatus] = useState({state:'raster',samples:0});
+  const [catalogStatus,setCatalogStatus]=useState({pending:0,failed:0});
   useEffect(() => {
     if (!parts) return;
     const element = host.current;
@@ -65,8 +66,8 @@ export default function Preview({ parts, wires, onError, steps, stepIndex, repla
       component.add(mesh);
       const decal = marking(part);
       if (decal) component.add(decal);
-      if (part.shape === 'breadboard' || part.shape === 'headerBoard') {
-        boardDetails(part, component);
+      if (part.shape === 'breadboard' || part.shape === 'headerBoard' || part.shape === 'catalog') {
+        if(part.shape!=='catalog')boardDetails(part, component);
         component.updateMatrixWorld();
         for (const [key, pos] of contacts(part)) {
           terminals.set(part.id + ':' + key, component.localToWorld(new THREE.Vector3(...pos)));
@@ -74,7 +75,7 @@ export default function Preview({ parts, wires, onError, steps, stepIndex, repla
       }
       actors.push({ object: component, y:component.position.y });
       group.add(component);
-      const spec = findBobModel(part.source, part.modelId);
+      const spec = renderSpec(part.modelId,part.size);
       const isBoard = part.shape === 'breadboard' || part.shape === 'headerBoard';
       if (spec && (part.modelId === spec.id || sourceCounts.get(part.source) === 1) &&
           part.shape !== 'breadboard' && !(isBoard && wired.has(part.id))) candidates.push({ part, spec, component });
@@ -148,10 +149,12 @@ export default function Preview({ parts, wires, onError, steps, stepIndex, repla
     resize.observe(element);
     let cancelled = false, detailed = 0;
     element.dataset.detailedModels = '0';
+    element.dataset.catalogModels = '0';
+    setCatalogStatus({pending:candidates.length,failed:0});
     for (const { part, spec, component } of candidates) {
       const yaw = (part.shape === 'breadboard' || part.shape === 'headerBoard') &&
         spec.size[0] > spec.size[2] && part.size[2] > part.size[0] ? Math.PI / 2 : 0;
-      loadBobModel(spec, part.size, { yaw }).then(model => {
+      loadCatalogModel(spec, part.size, { yaw }).then(model => {
         if (cancelled) { disposeRenderObject(model); return; }
         // The finish may be shared with other visible components.
         component.traverse(child => {
@@ -159,8 +162,10 @@ export default function Preview({ parts, wires, onError, steps, stepIndex, repla
         });
         disposeRenderObject(component); component.clear(); component.add(model);
         element.dataset.detailedModels = String(++detailed);
+        element.dataset.catalogModels = String(detailed);
+        setCatalogStatus(s=>({...s,pending:s.pending-1}));
         studio.fit(new THREE.Box3().setFromObject(group)); render();
-      }).catch(() => {}); // Keep the valid parametric reconstruction if a model cannot load.
+      }).catch(() => {if(!cancelled)setCatalogStatus(s=>({pending:s.pending-1,failed:s.failed+1}));}); // Keep estimated geometry if a model cannot load.
     }
     studio.resize(element.clientWidth, element.clientHeight); render();
     studio.setPathTracing(pathEnabled);
@@ -175,6 +180,7 @@ export default function Preview({ parts, wires, onError, steps, stepIndex, repla
   useEffect(() => { animate.current?.(steps, stepIndex); }, [steps, stepIndex, replay, parts, wires]);
   useEffect(()=>{ studioRef.current?.setPathTracing(pathEnabled); },[pathEnabled]);
   return <div className="canvas" ref={host} aria-label="Interactive reconstructed model">
+    {parts && (catalogStatus.failed>0||catalogStatus.pending>0) && <span className="catalog-load-note" role="status">{catalogStatus.failed?catalogStatus.failed+' catalog model(s) unavailable; showing estimates':'Loading catalog models…'}</span>}
     {parts && <RenderModeControl enabled={pathEnabled} onChange={setPathEnabled} status={pathStatus} />}
   </div>;
 }

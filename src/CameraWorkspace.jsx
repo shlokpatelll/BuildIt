@@ -7,6 +7,7 @@ import { Badge } from './ui/neobrutalism/badge';
 import WorkspaceHeader from './WorkspaceHeader.jsx';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Preview from './Preview.jsx';
+import { CatalogBadge } from './CatalogPicker.jsx';
 import OutlinePreview from './OutlinePreview.jsx';
 import { reconstruct } from './reconstruct.js';
 
@@ -154,14 +155,15 @@ export default function CameraWorkspace({ onManual, onImportInventory }) {
           <Button variant="neutral" disabled={starting || busy} onClick={() => file.current.click()}>Open photo</Button>
           <input hidden type="file" accept="image/*" ref={file} onChange={e => { const f = e.target.files[0]; if (f) { stop(); setEditing(false); setCommand(''); setImage(URL.createObjectURL(f)); setProject(null); setOutline(null); setError(''); } e.target.value = ''; }} /></footer>
       </Card>
-      <Card className="design"><h2>{outline ? 'Local outline' : project?.title || 'Assembled project'} {approved ? <Button variant="neutral" size="sm" onClick={exitBuild}>Exit build</Button> : <Badge>{outline ? 'Estimated depth' : 'Claude Opus 5.6'}</Badge>}</h2><div className="stage output">
+      <Card className="design"><h2>{outline ? 'Local outline' : project?.title || 'Assembled project'} {approved ? <Button variant="neutral" size="sm" onClick={exitBuild}>Exit build</Button> : <Badge>{outline ? 'Estimated depth' : 'Catalog-based design'}</Badge>}</h2><div className="stage output">
         {outline ? <OutlinePreview pixels={outline} onError={setError} /> : <Preview parts={project?.parts} wires={project?.wires} steps={approved ? steps : null} stepIndex={stepIndex} replay={replay} onError={setError} />}
-        {!project && !outline && <div className="placeholder"><b>{busy ? 'Building your model…' : 'Model preview'}</b><p>{busy ? 'Identifying parts and arranging the assembly.' : 'Your assembled design will appear here.'}</p></div>}
+        {!project && !outline && <div className="placeholder"><b>{busy ? 'Building your model…' : 'Model preview'}</b><p>{busy ? 'Identifying parts, searching the component catalog, then arranging the assembly.' : 'Your assembled design will appear here.'}</p></div>}
       </div>
       {approved && <BuildControls steps={steps} index={stepIndex} setIndex={setStepIndex} onReplay={() => setReplay(v=>v+1)} onExit={exitBuild} />}
       {project && !outline && !approved && <>
         <div popover="auto" id="inventory-list"><h3>{project.title}</h3><p>{project.summary}</p>
-          <ul>{project.inventory.map(i => <li key={i.name}><span>{i.name}</span><strong>× {i.quantity}</strong></li>)}</ul>
+          <p>{project.inventory.filter(i=>i.catalog).reduce((n,i)=>n+i.quantity,0)} catalog-matched parts · verify uncertain identifications before building.</p>
+          <ul>{project.inventory.map(i => <li className="catalog-inventory-row" key={i.name}><span>{i.name}</span><strong>× {i.quantity}</strong><CatalogBadge part={i}/></li>)}</ul>
           {!!project.wires?.length && <select aria-label="Proposed pin connections" defaultValue=""><option value="">Inspect pin connections</option>{project.wires.map((w,i)=><option key={i} value={i}>{describeContact(w.from)} → {describeContact(w.to)} · {w.note}</option>)}</select>}
           <Button variant="neutral" disabled={busy || (!live && !image)} popoverTarget="inventory-list" popoverTargetAction="hide" onClick={()=>capture(false)}>Generate another design</Button>
           <Button variant="neutral" disabled={busy || (!live && !image)} popoverTarget="inventory-list" popoverTargetAction="hide" onClick={estimateOutline}>Estimate outline</Button>

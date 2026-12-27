@@ -1,5 +1,7 @@
+import { catalogContacts, catalogEntry } from './catalog.js';
 // The component's long direction is Z. Row 1 is at negative Z.
 export function contacts(part) {
+  if(part.shape==='catalog')return catalogContacts(part);
   const [w,h,d] = part.size;
   const pins = new Map();
   const n = part.rows;
@@ -19,6 +21,7 @@ export function contacts(part) {
 }
 
 export function validDetail(p) {
+  if(p.shape==='catalog')return typeof p.id==='string'&&/^[\w-]{1,32}$/.test(p.id)&&Boolean(catalogEntry(p.modelId));
   if (p.shape === 'profile') return Array.isArray(p.outline) && p.outline.length >= 3 && p.outline.length <= 48 &&
     p.outline.every(point => Array.isArray(point) && point.length === 2 && point.every(n => Number.isFinite(n) && Math.abs(n) <= .5));
   if (p.shape === 'breadboard' || p.shape === 'headerBoard') {

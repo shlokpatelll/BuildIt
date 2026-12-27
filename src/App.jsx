@@ -11,7 +11,8 @@ export default function App() {
     setManual({
       parts: inventory.map((part, index) => ({
         id: 'observed-' + index, name: part.name, quantity: part.quantity,
-        type: 'Unclassified', confidence: null,
+        type: part.catalog?.kind || 'Unclassified', confidence: part.confidence ?? null,
+        catalog:part.catalog,catalogId:part.catalogId,catalogStatus:part.catalogStatus,packageId:part.packageId,evidence:part.evidence,dimensions:part.dimensions,
         details: 'Imported from camera project. Confirm identification, quantity and dimensions before building.',
       })),
       goal: title, ideas: [], selectedId: null, stale: false,

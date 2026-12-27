@@ -1,12 +1,12 @@
-import { findBobModel } from '../shared/bobModels.js';
+import { renderSpec } from '../shared/catalog.js';
 const palette = ['#7890a8', '#cfb17b', '#a0aeb7', '#72aaa1', '#b58181'];
 
 function dimensions(part) {
+  const model=renderSpec(part.catalogId,part.catalog?.size);
+  if(model)return model.size;
   if (part.dimensions && ['x', 'y', 'z'].every(axis => Number(part.dimensions[axis]) > 0)) {
     return ['x', 'y', 'z'].map(axis => Number(part.dimensions[axis]));
   }
-  const known = findBobModel(part.name);
-  if (known) return known.size;
   const label = part.name.toLowerCase();
   if (/plate|board|base|panel|sheet/.test(label)) return [100, 5, 70];
   if (/screw|bolt|pin/.test(label)) return [5, 14, 5];
@@ -57,7 +57,7 @@ export function localIdeas(parts, goal = '') {
       components.push({
         id: `${part.id}-${index + 1}`, partId: part.id,
         name: count > 1 ? `${part.name} ${index + 1}` : part.name,
-        shape: shape(part), size, position, color: palette[components.length % palette.length],
+        shape: shape(part), size, position, ...(part.catalogId&&{modelId:part.catalogId}), color: palette[components.length % palette.length],
       });
       if (!first) {
         xPosition += size[0] + 6;
@@ -93,6 +93,7 @@ export function localRevision(idea, command) {
   const target = /base|plate|board/.test(lower) ? base : matching || base;
   const scale = /smaller|narrower|shorter/.test(lower) ? 0.8 : 1.25;
   if (/wider|narrower|larger|bigger|smaller|taller|shorter|deeper/.test(lower)) {
+    if(target.modelId)throw new Error('Catalog components have fixed physical dimensions. Move the part or choose a different catalog variant.');
     const axis = /taller|shorter/.test(lower) ? 1 : /deeper/.test(lower) ? 2 : 0;
     target.size[axis] *= scale;
     if (axis === 1) target.position[1] = target.size[1] / 2 + (target === base ? 0 : base.size[1]);

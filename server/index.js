@@ -3,12 +3,14 @@ import express from 'express';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { localIdeas, localRevision } from './local.js';
+import { registerCatalogRoutes, enrichInventory } from './catalog.js';
 
 if (existsSync('.env')) process.loadEnvFile('.env');
 
 const app = express();
 app.use(express.json({ limit: '15mb' }));
 app.post('/api/reconstruct', reconstructFrame);
+registerCatalogRoutes(app);
 const key = process.env.OPENAI_API_KEY;
 const model = process.env.OPENAI_MODEL || 'gpt-4.1-mini';
 
@@ -37,6 +39,7 @@ const validVector = vector => Array.isArray(vector) && vector.length === 3 && ve
 
 function validateIdea(idea, parts) {
   const ids = new Set(parts.map(part => part.id));
+  const byId=new Map(parts.map(p=>[p.id,p]));
   if (!idea || typeof idea.title !== 'string' || !Array.isArray(idea.components) || !Array.isArray(idea.steps)) {
     throw new Error('The generated design was incomplete. Try again.');
   }
@@ -47,6 +50,9 @@ function validateIdea(idea, parts) {
         !validVector(item.size) || !item.size.every(value => value > 0) || !validVector(item.position)) {
       throw new Error('The generated model contains an invalid component. Try again.');
     }
+    const inventory=byId.get(item.partId);
+    delete item.modelId;
+    if(inventory?.catalog){item.modelId=inventory.catalogId;item.size=[...inventory.catalog.size];}
     componentIds.add(item.id);
   }
   for (const step of idea.steps) {
@@ -71,11 +77,11 @@ app.post('/api/identify', async (req, res) => {
   if (typeof image !== 'string' || !image.startsWith('data:image/')) return res.status(400).json({ error: 'Provide an image from the desk.' });
   try {
     const result = await aiJSON(
-      'You identify hardware visible in a desk image. Return JSON {parts:[{id,name,quantity,type,confidence,details,dimensions?}]}. Match previously observed objects to existing IDs when appropriate, preserve user-confirmed entries (confidence null), and update the quantities of visible recognized parts. Use confidence from 0 to 1 for inferred identifications. Explain the evidence and uncertainties in details. Use dimensions {x,y,z} in millimeters only if confidently known. Never guess exact measurements. New IDs must be unique strings.',
+      'You identify hardware visible in a desk image. Return JSON {parts:[{id,name,quantity,type,confidence,details,dimensions?}]}. Match previously observed objects to existing IDs when appropriate, preserve user-confirmed entries (confidence null), and update the quantities of visible recognized parts. Use confidence from 0 to 1 for inferred identifications. Explain the evidence and uncertainties in details. Return exact visible packageId (kicad:Family:Model) only when verified from the observation. Use dimensions {x,y,z} in millimeters only if confidently known. Never guess exact measurements. New IDs must be unique strings.',
       [{ type: 'text', text: JSON.stringify({ previousInventory: parts }) }, { type: 'image_url', image_url: { url: image } }],
     );
     if (!Array.isArray(result.parts)) throw new Error('Recognition returned an incomplete inventory.');
-    res.json(result);
+    res.json({parts:await enrichInventory(result.parts,{detected:true})});
   } catch (error) {
     res.status(502).json({ error: error.message });
   }
@@ -85,11 +91,12 @@ app.post('/api/ideas', async (req, res) => {
   const { parts = [], goal = '' } = req.body;
   if (!Array.isArray(parts) || !parts.length) return res.status(400).json({ error: 'Add some hardware to your inventory first.' });
   try {
+    const inventory=await enrichInventory(parts);
     const ideas = key
-      ? (await aiJSON(`You help builders propose feasible hardware projects. Return JSON {ideas:[idea]} with 2–3 distinct options. ${ideaSchema}`, JSON.stringify({ parts, goal }))).ideas
-      : localIdeas(parts, goal);
+      ? (await aiJSON(`You help builders propose feasible hardware projects. Return JSON {ideas:[idea]} with 2–3 distinct options. ${ideaSchema}`, JSON.stringify({ parts:inventory, goal }))).ideas
+      : localIdeas(inventory, goal);
     if (!Array.isArray(ideas)) throw new Error('No project ideas were generated.');
-    res.json({ ideas: ideas.map(idea => validateIdea(idea, parts)) });
+    res.json({ ideas: ideas.map(idea => validateIdea(idea, inventory)) });
   } catch (error) {
     res.status(502).json({ error: error.message });
   }
@@ -99,10 +106,11 @@ app.post('/api/revise', async (req, res) => {
   const { parts = [], idea, command = '' } = req.body;
   if (!idea || !command.trim()) return res.status(400).json({ error: 'Choose a design and enter a revision request.' });
   try {
+    const inventory=await enrichInventory(parts);
     const revised = key
-      ? (await aiJSON(`Revise an existing conceptual hardware assembly following the builder request. Return JSON {idea}. Preserve component IDs wherever possible. Update both geometry and assembly steps to match. ${ideaSchema}`, JSON.stringify({ parts, idea, command }))).idea
+      ? (await aiJSON(`Revise an existing conceptual hardware assembly following the builder request. Return JSON {idea}. Preserve component IDs wherever possible. Update both geometry and assembly steps to match. ${ideaSchema}`, JSON.stringify({ parts:inventory, idea, command }))).idea
       : localRevision(idea, command);
-    res.json({ idea: validateIdea(revised, parts) });
+    res.json({ idea: validateIdea(revised, inventory) });
   } catch (error) {
     res.status(422).json({ error: error.message });
   }

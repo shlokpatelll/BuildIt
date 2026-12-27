@@ -3,8 +3,8 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { createStudio } from '../../studioRenderer.js';
 import RenderModeControl, { initialPathTracing } from '../../RenderModeControl.jsx';
-import { loadBobModel, disposeRenderObject } from '../../bobLibrary.js';
-import { findBobModel } from '../../../shared/bobModels.js';
+import { loadCatalogModel, disposeRenderObject } from '../../bobLibrary.js';
+import { renderSpec } from '../../../shared/catalog.js';
 import './model.css';
 
 const palette = ['#789ba9', '#caa67a', '#8fb5af', '#b59dad', '#b6bdc3', '#aab78d'];
@@ -127,6 +127,7 @@ export default function ModelPanel({
   const [view, setView] = useState('iso');
   const [pathEnabled, setPathEnabled] = useState(initialPathTracing);
   const [pathStatus, setPathStatus] = useState({state:'raster',samples:0});
+  const [catalogFailures,setCatalogFailures]=useState(0);
   const components = idea?.components ?? [];
   const componentAvailable = components.length > 0;
   const partsById = new Map(parts.map(part => [part.id, part]));
@@ -251,19 +252,20 @@ export default function ModelPanel({
     let cancelled = false, detailed = 0;
     const container = containerRef.current;
     container.dataset.detailedModels = '0';
+    setCatalogFailures(0);
     components.forEach((component, index) => {
       const root = makeMesh(component, index);
       viewer.assembly.add(root);
-      const spec = findBobModel(partsById.get(component.partId)?.name || component.name, component.modelId);
+      const spec = renderSpec(component.modelId || partsById.get(component.partId)?.catalogId, component.size);
       if (!spec) return;
       const size = vector(component.size, spec.size).map(v => Math.max(.1, Math.abs(v)));
-      loadBobModel(spec, size).then(model => {
+      loadCatalogModel(spec, size).then(model => {
         if (cancelled || viewerRef.current !== viewer) { disposeRenderObject(model); return; }
         disposeRenderObject(root); root.clear(); root.add(model);
         container.dataset.detailedModels = String(++detailed);
         viewer.studio.markShadows();
         setHighlights(viewer, viewer.activeIds);
-      }).catch(() => {});
+      }).catch(() => {if(!cancelled)setCatalogFailures(n=>n+1);});
     });
 
     const bounds = new THREE.Box3().setFromObject(viewer.assembly);
@@ -336,6 +338,7 @@ export default function ModelPanel({
                   <button type="button" onClick={() => setGridVisible(visible => !visible)} aria-pressed={gridVisible}>Grid</button>
                   <button type="button" onClick={() => changeView(view)}>Reset</button>
                 </div>
+                {catalogFailures>0&&<span className="catalog-load-note" role="status">{catalogFailures} catalog model(s) unavailable; showing estimates</span>}
                 <RenderModeControl enabled={pathEnabled} onChange={setPathEnabled} status={pathStatus} />
                 <span className="hw-model__axis">X / Y / Z · mm</span>
                 <span className="hw-model__hint">Drag to rotate · Scroll to zoom · Right-drag to pan</span>
@@ -372,7 +375,7 @@ export default function ModelPanel({
                   <span className="hw-model__swatch" style={{ backgroundColor: componentColor(component, index) }} />
                   <span className="hw-model__component-name">
                     <strong>{component.name}</strong>
-                    <small>{part?.name || 'Unmatched inventory part'}</small>
+                    <small>{part?.name || 'Unmatched inventory part'}{component.modelId?' · Catalog geometry':' · Estimate'}</small>
                   </span>
                   <Dimensions component={component} />
                 </button>

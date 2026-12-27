@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import { setTimeout as delay } from 'node:timers/promises';
 import { chromium } from 'playwright';
 
-test('Bob workbench path tracer samples a real model and switches back to raster', {timeout: 180000}, async t => {
+test('Bob workbench path tracer samples a real KiCad model and switches back to raster', {timeout: 180000}, async t => {
   const socket = createServer();
   await new Promise((resolve,reject)=>{socket.once('error',reject);socket.listen(0,'127.0.0.1',resolve);});
   const {port}=socket.address();
@@ -25,7 +25,7 @@ test('Bob workbench path tracer samples a real model and switches back to raster
   await page.goto(base);
   await page.getByRole('button',{name:'Manual workspace'}).click();
   await page.getByRole('button',{name:'Add part',exact:true}).click();
-  await page.getByLabel('Name',{exact:true}).fill('Arduino UNO R3');
+  await page.getByLabel('Name',{exact:true}).fill('DIP-8_W7.62mm');
   await page.locator('form.desk-part-form').getByRole('button',{name:'Add part'}).click();
   await page.getByRole('button',{name:'Generate ideas'}).click();
   const host=page.locator('.hw-model__canvas[data-detailed-models="1"]');

@@ -1,6 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { captureJpeg, videoConstraints } from '../../cameraInput.js';
 import './desk.css';
+import CatalogPicker, { CatalogBadge } from '../../CatalogPicker.jsx';
+import { matchCatalog } from '../../../shared/catalog.js';
 
 const SCAN_INTERVAL = 15000;
 
@@ -66,6 +68,10 @@ function reconcileParts(detected, existing) {
 
     const dimensions = validDimensions(detectedPart.dimensions);
     if (dimensions) part.dimensions = dimensions;
+    if(detectedPart.catalog){part.catalog=detectedPart.catalog;part.catalogId=detectedPart.catalogId;}
+    part.catalogStatus=detectedPart.catalogStatus;
+    if(detectedPart.packageId)part.packageId=detectedPart.packageId;
+    if(detectedPart.evidence)part.evidence=detectedPart.evidence;
     usedIds.add(id);
     inventory.push(part);
   }
@@ -141,8 +147,14 @@ function PartForm({ initialPart, onSave, onCancel }) {
     z: String(initialPart.dimensions?.z ?? ''),
   } : emptyForm);
   const [error, setError] = useState('');
+  const [selectedCatalog,setSelectedCatalog]=useState(initialPart?.catalog||null);
+  function selectCatalog(entry){
+    setSelectedCatalog(entry);
+    if(entry)setForm(v=>({...v,name:v.name.trim()||entry.name,x:String(entry.size[0]),y:String(entry.size[1]),z:String(entry.size[2])}));
+  }
 
   function change(event) {
+    if(event.target.name==='name'){setSelectedCatalog(null);}
     setForm((current) => ({ ...current, [event.target.name]: event.target.value }));
     setError('');
   }
@@ -172,7 +184,10 @@ function PartForm({ initialPart, onSave, onCancel }) {
       details: form.details.trim(),
       confidence: null,
     };
-    if (dimensions) part.dimensions = dimensions;
+    const known=selectedCatalog||matchCatalog(form.name);
+    if(known?.size){part.catalogId=known.id;part.catalog=known;part.catalogStatus='matched';
+      part.dimensions={x:known.size[0],y:known.size[1],z:known.size[2]};
+    }else if (dimensions) part.dimensions = dimensions;
     onSave(part);
   }
 
@@ -184,6 +199,7 @@ function PartForm({ initialPart, onSave, onCancel }) {
           Name
           <input name="name" value={form.name} onChange={change} placeholder="e.g. DC motor" autoFocus required />
         </label>
+        <CatalogPicker name={form.name} selected={selectedCatalog} onSelect={selectCatalog}/>
         <label>
           Type
           <input name="type" value={form.type} onChange={change} placeholder="e.g. Motor" />
@@ -201,7 +217,7 @@ function PartForm({ initialPart, onSave, onCancel }) {
           {['x', 'y', 'z'].map((axis) => (
             <label key={axis}>
               {axis.toUpperCase()}
-              <input name={axis} type="number" min="0.01" step="any" value={form[axis]} onChange={change} />
+              <input name={axis} type="number" min="0.01" step="any" value={form[axis]} readOnly={Boolean(selectedCatalog)} onChange={change} />
             </label>
           ))}
         </fieldset>
@@ -503,6 +519,7 @@ export default function DeskPanel({ parts = [], onPartsChange }) {
                     <div className="desk-part-info">
                       <h3>{part.name}</h3>
                       <span className="desk-part-type">{part.type || 'Unknown'}</span>
+                      <CatalogBadge part={part}/>
                     </div>
                     <button className="desk-icon-button" type="button" title={`Edit ${part.name}`} aria-label={`Edit ${part.name}`} onClick={() => beginEditing(part)}><PencilIcon /></button>
                     <button className="desk-icon-button desk-remove-button" type="button" title={`Remove ${part.name}`} aria-label={`Remove ${part.name}`} onClick={() => removePart(part.id)}><RemoveIcon /></button>

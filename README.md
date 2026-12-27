@@ -44,7 +44,15 @@ npm start
 
 Open [http://localhost:3001](http://localhost:3001). Start the desk camera or open a photo. Show the available hardware together, then choose **Design project**. Drag the model to orbit it.
 
-Copy `.env.example` to `.env`, set `ANTHROPIC_API_KEY` to a key from the Claude organization you want billed, and restart the server. Each press of **Design project** sends one JPEG frame to Anthropic's `claude-opus-5-6` model. Claude identifies the inventory, proposes a project, and specifies its assembled geometry, material finishes and markings. The viewer shows the result with contact shadows and estimated dimensions.
+Copy `.env.example` to `.env`, set `ANTHROPIC_API_KEY` to a key from the Claude organization you want billed, and restart the server. Each press of **Design project** sends the JPEG to Anthropic's `claude-opus-5-6` for hardware identification, resolves the detected parts against the server's component catalog, then requests an assembled project using those catalog records. The same picture is sent in both stages. The planner uses actual catalog dimensions and supported model contacts instead of inventing geometry. The viewer retains the Bob workbench lighting, orbit controls, and path tracing.
+
+### Component catalog (no additional key)
+
+- 2,724 searchable models: 23 Bob hardware variants and 2,701 KiCad circuit packages/modules, indexed from a pinned open-source [KiCad 3D model archive](https://github.com/KiCad/kicad-packages3D/tree/b8b3cfdfad88ba66f21002b3de51dc6f7d55ba5a).
+- 58 models (23 GLB and 35 KiCad VRML) ship with the app and work offline. Other indexed KiCad models can be retrieved on demand from the pinned archive when the server has internet access; the resolver checks the model format, size and source before measuring it.
+- Camera inventory details display the matched model name, source, dimensions and status. In Manual workspace, choose **Find 3D model**, search by package/model name (for example `DIP-8_W7.62mm`, `TO-92`, or `Arduino UNO R3`), and select a match before generating ideas.
+- Package matches establish mechanical geometry only, not a verified IC identity, electrical rating or pinout. Bob's supplied anchor locations are physical model contacts, not electrical validation. Low-confidence, unmatched, and inaccessible models remain visibly estimated. Verify markings, measurements, wiring and datasheets before building.
+- The catalog is not a live distributor stock/pricing database. Source notices and license are in `public/kicad-library/`; the original Bob model license remains in `public/bob-library/`.
 
 ### Work without API keys
 

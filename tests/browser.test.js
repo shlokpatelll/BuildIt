@@ -104,10 +104,18 @@ test('camera, outline, manual planning, voice revisions, and Claude project work
   await page.getByLabel('Name', { exact: true }).fill('Arduino UNO R3');
   await page.locator('form.desk-part-form').getByRole('button', { name: 'Add part' }).click();
   await page.getByRole('heading', { name: 'Arduino UNO R3' }).waitFor();
+  await page.getByRole('button', { name: 'Add part', exact: true }).click();
+  await page.getByLabel('Name', { exact: true }).fill('DIP-8 IC');
+  await page.getByRole('button', {name:'Find 3D model'}).click();
+  await page.getByLabel('Search component catalog').fill('DIP-8_W7.62mm');
+  await page.locator('.catalog-results button').filter({has:page.locator('strong',{hasText:/^DIP-8_W7.62mm$/})}).click();
+  await page.getByText('Geometry only — verify electrical identity and pinout.').waitFor();
+  await page.locator('form.desk-part-form').getByRole('button', { name: 'Add part' }).click();
+  await page.getByRole('heading',{name:'DIP-8 IC'}).waitFor();
   await page.getByRole('button', { name: 'Generate ideas' }).click();
   await page.locator('.idea-card.active').waitFor();
   await page.locator('.hw-model__canvas canvas').waitFor();
-  await page.locator('.hw-model__canvas[data-detailed-models="2"]').waitFor({ timeout: 45000 });
+  await page.locator('.hw-model__canvas[data-detailed-models="3"]').waitFor({ timeout: 45000 });
   assert.equal(await page.getByRole('button', {name:'Path trace'}).getAttribute('aria-pressed'), 'false');
   await page.getByRole('button', { name: 'Complete & next' }).click();
   assert.equal(await page.getByRole('progressbar', { name: 'Assembly progress' }).getAttribute('aria-valuenow'), '1');
@@ -135,7 +143,7 @@ test('camera, outline, manual planning, voice revisions, and Claude project work
   await page.getByRole('button', {name:'Close',exact:true}).click();
   const canvas = page.locator('.canvas canvas');
   await canvas.waitFor();
-  await page.locator('.canvas[data-detailed-models="1"]').waitFor({ timeout: 45000 });
+  await page.locator('.canvas[data-detailed-models="2"]').waitFor({ timeout: 45000 });
   assert.equal(await page.getByRole('button', {name:'Path trace'}).getAttribute('aria-pressed'), 'false');
   await page.waitForFunction(() => document.querySelector('.canvas canvas')?.width > 100);
   const before = await canvas.screenshot();
