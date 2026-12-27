@@ -1,3 +1,4 @@
+import { captureCanvas, captureJpeg, videoConstraints } from './cameraInput.js';
 import BuildControls from './BuildControls.jsx';
 import { buildSteps } from '../shared/buildSteps.js';
 import { Card } from './ui/neobrutalism/card';
@@ -10,12 +11,29 @@ import OutlinePreview from './OutlinePreview.jsx';
 import { reconstruct } from './reconstruct.js';
 
 
+function cameraErrorMessage(error) {
+  switch (error.name) {
+    case 'NotAllowedError':
+    case 'SecurityError':
+      return 'Camera access was blocked. In Safari, allow localhost under Settings → Websites → Camera. Also check System Settings → Privacy & Security → Camera for your browser.';
+    case 'NotFoundError':
+    case 'OverconstrainedError':
+      return 'The selected camera is unavailable. Lock the nearby iPhone, then select it again or try Default camera.';
+    case 'NotReadableError':
+    case 'AbortError':
+      return 'The camera could not start. Close other apps using the camera, lock your iPhone, and try again.';
+    default:
+      return `Camera could not start (${error.name || 'unknown error'}). Try opening this page in Safari.`;
+  }
+}
+
 export default function CameraWorkspace({ onManual, onImportInventory }) {
   const video = useRef(null);
   const photo = useRef(null);
   const stream = useRef(null);
   const file = useRef(null);
   const [live, setLive] = useState(false);
+  const [resolution, setResolution] = useState('');
   const [starting, setStarting] = useState(false);
   const [image, setImage] = useState('');
   const [project, setProject] = useState(null);
@@ -44,7 +62,20 @@ export default function CameraWorkspace({ onManual, onImportInventory }) {
     window.addEventListener('keydown',key);
     return () => { document.removeEventListener('fullscreenchange',changed); window.removeEventListener('keydown',key); };
   },[approved]);
+  const [cameras, setCameras] = useState([]);
+  const [cameraId, setCameraId] = useState('');
   const cameraRequest = useRef(0);
+  useEffect(() => {
+    const media = navigator.mediaDevices;
+    let mounted = true;
+    async function refresh() {
+      const devices = await media?.enumerateDevices().catch(() => []);
+      if (mounted) setCameras((devices || []).filter(d => d.kind === 'videoinput' && d.deviceId && d.label));
+    }
+    refresh();
+    media?.addEventListener('devicechange', refresh);
+    return () => { mounted = false; media?.removeEventListener('devicechange', refresh); };
+  }, [live]);
   const [error, setError] = useState('');
   useEffect(() => () => { cameraRequest.current += 1; stream.current?.getTracks().forEach(track => track.stop()); }, []);
   useEffect(() => () => { if (image) URL.revokeObjectURL(image); }, [image]);
@@ -53,36 +84,38 @@ export default function CameraWorkspace({ onManual, onImportInventory }) {
     stream.current?.getTracks().forEach(track => track.stop());
     stream.current = null; setLive(false);
   }
-  async function camera() {
-    if (live) { stop(); return; }
+  async function camera(selected = cameraId, switching = false) {
+    if (live && !switching) { stop(); return; }
+    if (!navigator.mediaDevices?.getUserMedia) {
+      setError('This browser cannot access a camera here. Open the local project builder in Safari on your Mac.');
+      return;
+    }
     setStarting(true); setError('');
     const request = ++cameraRequest.current;
+    let replacedStream = false;
     try {
-      const nextStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+      const nextStream = await navigator.mediaDevices.getUserMedia({ video: videoConstraints(selected), audio: false });
       if (request !== cameraRequest.current || !video.current) { nextStream.getTracks().forEach(track => track.stop()); return; }
+      stream.current?.getTracks().forEach(track => track.stop());
       stream.current = nextStream;
+      replacedStream = true;
+      setCameraId(nextStream.getVideoTracks()[0]?.getSettings().deviceId || selected);
       video.current.srcObject = stream.current;
       await video.current.play();
       if (request !== cameraRequest.current) return;
       setEditing(false); setCommand(''); setImage(''); setProject(null); setOutline(null); setLive(true);
-    } catch { if (request === cameraRequest.current) { stop(); setError('Camera unavailable. Allow camera access or open a photo.'); } }
+    } catch (error) {
+      if (request === cameraRequest.current) {
+        if (!switching || replacedStream) stop();
+        setError(cameraErrorMessage(error));
+      }
+    }
     finally { setStarting(false); }
   }
   const [busy, setBusy] = useState(false);
-  function frame(maxSize) {
-    const source = live ? video.current : photo.current;
-    const w = source?.videoWidth || source?.naturalWidth;
-    const h = source?.videoHeight || source?.naturalHeight;
-    if (!w || !h) throw new Error('Wait for the image to load.');
-    const canvas = document.createElement('canvas');
-    const scale = Math.min(1, maxSize / Math.max(w, h));
-    canvas.width = Math.max(1, Math.round(w * scale)); canvas.height = Math.max(1, Math.round(h * scale));
-    canvas.getContext('2d').drawImage(source, 0, 0, canvas.width, canvas.height);
-    return canvas;
-  }
   function estimateOutline() {
     try {
-      const canvas = frame(144);
+      const canvas = captureCanvas(live ? video.current : photo.current, 144);
       setOutline(reconstruct(canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height)));
       setError('');
     } catch (failure) { setError(failure.message); }
@@ -90,7 +123,7 @@ export default function CameraWorkspace({ onManual, onImportInventory }) {
   async function capture(revise = false) {
     setBusy(true); setError('');
     try {
-      const jpeg = revise ? sourceFrame.current : frame(1568).toDataURL('image/jpeg', 0.9);
+      const jpeg = revise ? sourceFrame.current : captureJpeg(live ? video.current : photo.current);
       const response = await fetch('/api/reconstruct', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ image: jpeg, ...(revise && { revision: { command, project } }) }),
@@ -109,12 +142,15 @@ export default function CameraWorkspace({ onManual, onImportInventory }) {
   return <main ref={workspace} className={"camera-workspace" + (approved ? " approved" : "")}>
     <WorkspaceHeader onSwitch={onManual} disabled={busy || starting} />
     <section className="panes">
-      <Card><h2>Camera feed <Badge>{live ? 'Live' : image ? 'Photo' : 'Offline'}</Badge></h2>
-        <div className="stage input"><video hidden={!live} ref={video} muted playsInline />
+      <Card><h2>Camera feed <Badge>{live ? ['Live', resolution].filter(Boolean).join(' · ') : image ? 'Photo' : 'Offline'}</Badge></h2>
+        <div className="stage input"><video hidden={!live && !starting} ref={video} onResize={({ currentTarget: v }) => setResolution(v.videoWidth ? v.videoWidth + ' × ' + v.videoHeight : '')} muted playsInline />
           {image && <img src={image} ref={photo} alt="Source for reconstruction" onError={() => setError('Choose a readable image file.')} />}
           {!image && !live && <div className="placeholder"><b>Add your hardware</b><p>Start the camera or open a photo of your parts.</p></div>}
         </div>
-        <footer><Button variant="neutral" onClick={camera} disabled={starting || busy}>{starting ? 'Starting…' : live ? 'Stop camera' : 'Start camera'}</Button>
+        <footer>{cameras.length > 0 && <select aria-label="Camera source" value={cameraId} disabled={starting || busy} onChange={e=>{
+          const id=e.target.value;
+          if(live) camera(id,true); else setCameraId(id);
+        }}><option value="">Default camera</option>{cameras.map(d=><option key={d.deviceId} value={d.deviceId}>{d.label}</option>)}</select>}<Button variant="neutral" onClick={()=>camera()} disabled={starting || busy}>{starting ? 'Starting…' : live ? 'Stop camera' : 'Start camera'}</Button>
           <Button variant="neutral" disabled={starting || busy} onClick={() => file.current.click()}>Open photo</Button>
           <input hidden type="file" accept="image/*" ref={file} onChange={e => { const f = e.target.files[0]; if (f) { stop(); setEditing(false); setCommand(''); setImage(URL.createObjectURL(f)); setProject(null); setOutline(null); setError(''); } e.target.value = ''; }} /></footer>
       </Card>

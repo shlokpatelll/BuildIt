@@ -1,8 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { captureJpeg, videoConstraints } from '../../cameraInput.js';
 import './desk.css';
 
 const SCAN_INTERVAL = 15000;
-const MAX_IMAGE_SIZE = 1280;
 
 const emptyForm = {
   name: '',
@@ -72,28 +72,13 @@ function reconcileParts(detected, existing) {
   return inventory;
 }
 
-function imageDataUrl(source, sourceWidth, sourceHeight) {
-  if (!sourceWidth || !sourceHeight) {
-    throw new Error('The camera image is still loading. Try scanning again in a moment.');
-  }
-
-  const scale = Math.min(1, MAX_IMAGE_SIZE / Math.max(sourceWidth, sourceHeight));
-  const canvas = document.createElement('canvas');
-  canvas.width = Math.round(sourceWidth * scale);
-  canvas.height = Math.round(sourceHeight * scale);
-  const context = canvas.getContext('2d');
-  if (!context) throw new Error('Could not capture the workspace image.');
-  context.drawImage(source, 0, 0, canvas.width, canvas.height);
-  return canvas.toDataURL('image/jpeg', 0.88);
-}
-
 async function readPhoto(file) {
   const url = URL.createObjectURL(file);
   try {
     const image = new Image();
     image.src = url;
     await image.decode();
-    return imageDataUrl(image, image.naturalWidth, image.naturalHeight);
+    return captureJpeg(image);
   } finally {
     URL.revokeObjectURL(url);
   }
@@ -280,11 +265,7 @@ export default function DeskPanel({ parts = [], onPartsChange }) {
     let stream;
     try {
       stream = await navigator.mediaDevices.getUserMedia({
-        video: {
-          facingMode: { ideal: 'environment' },
-          width: { ideal: 1280 },
-          height: { ideal: 720 },
-        },
+        video: videoConstraints(),
         audio: false,
       });
       if (cameraRequest !== cameraRequestRef.current) {
@@ -367,7 +348,7 @@ export default function DeskPanel({ parts = [], onPartsChange }) {
     const video = videoRef.current;
     if (!video) return;
     try {
-      const image = imageDataUrl(video, video.videoWidth, video.videoHeight);
+      const image = captureJpeg(video);
       analyzeImage(image);
     } catch (error) {
       setScanError(error.message);
