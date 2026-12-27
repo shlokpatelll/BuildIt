@@ -1,5 +1,8 @@
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
+import { createStudio } from './studioRenderer.js';
+import { findBobModel } from '../shared/bobModels.js';
+import { loadBobModel, disposeRenderObject } from './bobLibrary.js';
 import { surface, marking } from './surfaces.js';
 import { boardDetails } from './boardDetails.js';
 import { contacts } from '../shared/boards.js';
@@ -22,6 +25,10 @@ export default function Preview({ parts, wires, onError }) {
     const scene = new THREE.Scene();
     const group = new THREE.Group();
     const terminals = new Map();
+    const candidates = [];
+    const sourceCounts = new Map();
+    for (const p of parts) sourceCounts.set(p.source, (sourceCounts.get(p.source) || 0) + 1);
+    const wired = new Set((wires || []).flatMap(w => [w.from.split(':')[0], w.to.split(':')[0]]));
     for (const part of parts) {
       let geometry;
       switch (part.shape) {
@@ -56,9 +63,14 @@ export default function Preview({ parts, wires, onError }) {
         }
       }
       group.add(component);
+      const spec = findBobModel(part.source, part.modelId);
+      const isBoard = part.shape === 'breadboard' || part.shape === 'headerBoard';
+      if (spec && (part.modelId === spec.id || sourceCounts.get(part.source) === 1) &&
+          !(isBoard && wired.has(part.id))) candidates.push({ part, spec, component });
     }
     for (const wire of wires || []) {
       const start = terminals.get(wire.from), end = terminals.get(wire.to);
+      if (!start || !end) continue;
       const distance = start.distanceTo(end);
       if (distance < .001) continue;
       const rise = Math.max(1, distance*.3);
@@ -72,37 +84,38 @@ export default function Preview({ parts, wires, onError }) {
     const bounds = new THREE.Box3().setFromObject(group);
     group.position.sub(bounds.getCenter(new THREE.Vector3()));
     const size = bounds.getSize(new THREE.Vector3());
-    scene.add(group, new THREE.HemisphereLight(0xffffff, 0x9da9b6, 2));
-    const light = new THREE.DirectionalLight(0xffffff, 2);
-    const span = Math.max(size.length(), 2);
-    light.position.set(span, span * 1.6, span);
-    light.castShadow = true;
-    Object.assign(light.shadow.camera, { left: -span, right: span, top: span, bottom: -span, far: span * 5 });
-    light.shadow.camera.updateProjectionMatrix();
-    light.shadow.mapSize.set(2048, 2048);
-    light.shadow.normalBias = span * 0.0004;
-    scene.add(light);
-    const floor = new THREE.Mesh(new THREE.PlaneGeometry(span * 5, span * 5), new THREE.ShadowMaterial({ opacity: 0.24 }));
-    floor.rotation.x = -Math.PI / 2; floor.position.y = -size.y / 2 - 0.02;
-    floor.receiveShadow = true; scene.add(floor);
-    const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 4000);
-    camera.position.set(0.38, 0.18, 1).normalize().multiplyScalar(Math.max(size.x, size.y, size.z, 4) * 2);
+    scene.add(group);
+    const camera = new THREE.PerspectiveCamera(38, 1, 0.01, 5000);
+    const span = Math.max(size.length(), 4);
+    camera.position.set(1, .8, 1.2).normalize().multiplyScalar(span * 1.35);
     const controls = new OrbitControls(camera, renderer.domElement);
+    const studio = createStudio(renderer, scene, camera, () => studio.render());
+    studio.fit(new THREE.Box3().setFromObject(group));
     controls.update();
-    const render = () => renderer.render(scene, camera);
+    const render = () => studio.render();
     controls.addEventListener('change', render);
     const resize = new ResizeObserver(() => {
-      const { clientWidth: w, clientHeight: h } = element;
-      renderer.setSize(w, h); camera.aspect = w / Math.max(1, h);
-      camera.updateProjectionMatrix(); render();
+      studio.resize(element.clientWidth, element.clientHeight);
+      render();
     });
     resize.observe(element);
+    let cancelled = false, detailed = 0;
+    element.dataset.detailedModels = '0';
+    for (const { part, spec, component } of candidates) {
+      const yaw = (part.shape === 'breadboard' || part.shape === 'headerBoard') &&
+        spec.size[0] > spec.size[2] && part.size[2] > part.size[0] ? Math.PI / 2 : 0;
+      loadBobModel(spec, part.size, { yaw }).then(model => {
+        if (cancelled) { disposeRenderObject(model); return; }
+        disposeRenderObject(component); component.clear(); component.add(model);
+        element.dataset.detailedModels = String(++detailed);
+        studio.fit(new THREE.Box3().setFromObject(group)); render();
+      }).catch(() => {}); // Keep the valid parametric reconstruction if a model cannot load.
+    }
+    studio.resize(element.clientWidth, element.clientHeight); render();
     return () => {
-      resize.disconnect(); controls.dispose(); scene.traverse(mesh => {
-        if (mesh.isMesh) { mesh.material.map?.dispose(); mesh.material.dispose(); mesh.geometry.dispose(); }
-      });
-      light.shadow.dispose();
-      renderer.dispose(); renderer.domElement.remove();
+      cancelled = true;
+      resize.disconnect(); controls.dispose(); disposeRenderObject(group);
+      studio.dispose(); renderer.dispose(); renderer.domElement.remove();
     };
   }, [parts, wires, onError]);
   return <div className="canvas" ref={host} aria-label="Interactive reconstructed model" />;

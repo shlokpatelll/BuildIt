@@ -1,9 +1,12 @@
+import { findBobModel } from '../shared/bobModels.js';
 const palette = ['#7890a8', '#cfb17b', '#a0aeb7', '#72aaa1', '#b58181'];
 
 function dimensions(part) {
   if (part.dimensions && ['x', 'y', 'z'].every(axis => Number(part.dimensions[axis]) > 0)) {
     return ['x', 'y', 'z'].map(axis => Number(part.dimensions[axis]));
   }
+  const known = findBobModel(part.name);
+  if (known) return known.size;
   const label = part.name.toLowerCase();
   if (/plate|board|base|panel|sheet/.test(label)) return [100, 5, 70];
   if (/screw|bolt|pin/.test(label)) return [5, 14, 5];

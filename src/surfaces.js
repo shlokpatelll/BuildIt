@@ -33,7 +33,7 @@ export function surface(part) {
   }
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
-  return new THREE.MeshStandardMaterial({ map: texture, bumpMap: texture, bumpScale: 0.025,
+  return new THREE.MeshPhysicalMaterial({ map: texture, bumpMap: texture, bumpScale: 0.025, clearcoat: part.finish === "pcb" ? 0.42 : part.finish === "plastic" ? 0.2 : 0, clearcoatRoughness: 0.32,
     metalness: part.finish === 'metal' ? 0.65 : 0.06,
     roughness: part.finish === 'rubber' ? 0.95 : part.finish === 'metal' ? 0.38 : 0.65 });
 }

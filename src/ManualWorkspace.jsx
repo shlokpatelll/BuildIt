@@ -7,7 +7,7 @@ import PlanPanel from './features/plan/PlanPanel.jsx';
 
 const sampleParts = [
   { id: 'base', name: 'Aluminum base plate', quantity: 1, type: 'Structural', confidence: null, details: 'Demo component', dimensions: { x: 120, y: 5, z: 100 } },
-  { id: 'motor', name: 'DC motor', quantity: 1, type: 'Actuator', confidence: null, details: 'Demo component', dimensions: { x: 28, y: 34, z: 28 } },
+  { id: 'motor', name: 'TT DC gear motor', quantity: 1, type: 'Actuator', confidence: null, details: 'Bob hardware model', dimensions: { x: 105.76, y: 22.52, z: 36.6 } },
   { id: 'bracket', name: 'Mounting bracket', quantity: 2, type: 'Structural', confidence: null, details: 'Demo component', dimensions: { x: 24, y: 26, z: 8 } },
   { id: 'screw', name: 'M4 screw', quantity: 4, type: 'Fastener', confidence: null, details: 'Demo component', dimensions: { x: 4, y: 12, z: 4 } },
 ];

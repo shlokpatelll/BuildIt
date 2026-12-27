@@ -36,7 +36,7 @@ async function startServer(t, mockProvider) {
   throw new Error('Server did not start');
 }
 
-test('camera, outline, manual planning, voice revisions, and Claude project workflow', { timeout: 60000 }, async t => {
+test('camera, outline, manual planning, voice revisions, and Claude project workflow', { timeout: 120000 }, async t => {
   const browser = await chromium.launch({
     executablePath: process.env.CHROMIUM_EXECUTABLE || undefined,
     args: [
@@ -100,9 +100,14 @@ test('camera, outline, manual planning, voice revisions, and Claude project work
   await page.getByRole('button', { name: 'Save changes' }).click();
   await page.getByRole('heading', { name: 'Test washer' }).waitFor();
   await page.getByRole('button', { name: 'Remove Test washer' }).click();
+  await page.getByRole('button', { name: 'Add part', exact: true }).click();
+  await page.getByLabel('Name', { exact: true }).fill('Arduino UNO R3');
+  await page.locator('form.desk-part-form').getByRole('button', { name: 'Add part' }).click();
+  await page.getByRole('heading', { name: 'Arduino UNO R3' }).waitFor();
   await page.getByRole('button', { name: 'Generate ideas' }).click();
   await page.locator('.idea-card.active').waitFor();
   await page.locator('.hw-model__canvas canvas').waitFor();
+  await page.locator('.hw-model__canvas[data-detailed-models="2"]').waitFor({ timeout: 45000 });
   await page.getByRole('button', { name: 'Complete & next' }).click();
   assert.equal(await page.getByRole('progressbar', { name: 'Assembly progress' }).getAttribute('aria-valuenow'), '1');
   await page.getByPlaceholder('Ask or change something…').fill('make base wider');
@@ -127,8 +132,10 @@ test('camera, outline, manual planning, voice revisions, and Claude project work
   assert.match(await connections.innerText(), /Verify module pinout/);
   const canvas = page.locator('.canvas canvas');
   await canvas.waitFor();
+  await page.locator('.canvas[data-detailed-models="1"]').waitFor({ timeout: 45000 });
   await page.waitForFunction(() => document.querySelector('.canvas canvas')?.width > 100);
   const before = await canvas.screenshot();
+  if (process.env.RENDER_SCREENSHOT) await canvas.screenshot({ path: process.env.RENDER_SCREENSHOT });
   const box = await canvas.boundingBox();
   assert.ok(box && box.width > 100 && box.height > 100);
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);

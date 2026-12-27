@@ -116,3 +116,15 @@ test('accepts fenced project output and omitted optional markings and rotation',
   assert.deepEqual(result.body.parts[0].rotation,[0,0,0]);
   assert.equal(result.body.parts[0].label,'');
 });
+
+test('Bob library only identifies supported hardware variants', async () => {
+  const { findBobModel, BOB_MODEL_IDS } = await import('../shared/bobModels.js');
+  assert.equal(BOB_MODEL_IDS.length, 23);
+  assert.equal(findBobModel('Arduino UNO R3').id, 'arduino-uno');
+  assert.equal(findBobModel('SG90 servo').id, 'sg90');
+  assert.equal(findBobModel('TT DC gear motor').id, 'tt-motor');
+  assert.equal(findBobModel('Generic motor'), null);
+  assert.equal(findBobModel('Arduino UNO R4 WiFi'), null);
+  assert.equal(findBobModel('Arduino Nano ESP32'), null);
+  assert.equal(findBobModel('Unknown board', '../file'), null);
+});

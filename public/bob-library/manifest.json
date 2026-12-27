@@ -1,0 +1,4011 @@
+[
+  {
+    "id": "mg996r",
+    "name": "TowerPro MG996R servo",
+    "category": "actuator",
+    "dims_mm": [
+      104.39,
+      42.94,
+      46.18
+    ],
+    "body_dims_mm": [
+      40.7,
+      19.7,
+      42.9
+    ],
+    "file": "parts/mg996r.glb",
+    "bytes": 669524,
+    "source_url": "build123d model from the MG996R datasheet envelope (library/src/mg996r.py); step.parts has no MG996R (searched MG996R, MG996, TowerPro)",
+    "license": "original model, same license as this repo",
+    "frame": "bob",
+    "anchors": {
+      "horn": [
+        0.034556,
+        0.042943,
+        -0.001249
+      ]
+    },
+    "units": "m",
+    "version": 2,
+    "source_bytes": 3858688,
+    "optimization": "Meshopt compressed, WebP textures max 512px, simplified for interactive preview"
+  },
+  {
+    "id": "raspberry-pi-4",
+    "name": "Raspberry Pi 4 Model B (with 3 stick-on heat sinks)",
+    "category": "board",
+    "units": "m",
+    "frame": "bob",
+    "version": 1,
+    "dims_mm": [
+      92.86,
+      19.16,
+      58.5
+    ],
+    "file": "parts/raspberry-pi-4.glb",
+    "bytes": 986948,
+    "source_url": "https://www.step.parts/parts/raspberry_pi_4_model_b (board, USB2 stack, USB-C, audio, CSI/DSI, microSD, chip bodies) + KiCad 3D library https://gitlab.com/kicad/libraries/kicad-packages3D (2x20/2x2 headers, RJ45 RJHSE538X, micro-HDMI Molex 46765, SMD passives, LEDs); heat sinks, board texture and chip markings generated (library/src/build_pi4.py)",
+    "license": "step.parts catalog model (per its source); KiCad 3D models CC-BY-SA 4.0 with KiCad exception; generated parts and textures: repo license",
+    "frame_note": "GLB metres, Y up, origin bottom-centre (bottom = microSD/pin tails under the board); board top at y=0.00355 m; ports on +X, GPIO along -Z edge",
+    "anchors": {
+      "1": [
+        -0.03356,
+        0.01209,
+        -0.02448
+      ],
+      "2": [
+        -0.03356,
+        0.01209,
+        -0.02702
+      ],
+      "3": [
+        -0.03102,
+        0.01209,
+        -0.02448
+      ],
+      "4": [
+        -0.03102,
+        0.01209,
+        -0.02702
+      ],
+      "5": [
+        -0.02848,
+        0.01209,
+        -0.02448
+      ],
+      "6": [
+        -0.02848,
+        0.01209,
+        -0.02702
+      ],
+      "7": [
+        -0.02594,
+        0.01209,
+        -0.02448
+      ],
+      "8": [
+        -0.02594,
+        0.01209,
+        -0.02702
+      ],
+      "9": [
+        -0.0234,
+        0.01209,
+        -0.02448
+      ],
+      "10": [
+        -0.0234,
+        0.01209,
+        -0.02702
+      ],
+      "11": [
+        -0.02086,
+        0.01209,
+        -0.02448
+      ],
+      "12": [
+        -0.02086,
+        0.01209,
+        -0.02702
+      ],
+      "13": [
+        -0.01832,
+        0.01209,
+        -0.02448
+      ],
+      "14": [
+        -0.01832,
+        0.01209,
+        -0.02702
+      ],
+      "15": [
+        -0.01578,
+        0.01209,
+        -0.02448
+      ],
+      "16": [
+        -0.01578,
+        0.01209,
+        -0.02702
+      ],
+      "17": [
+        -0.01324,
+        0.01209,
+        -0.02448
+      ],
+      "18": [
+        -0.01324,
+        0.01209,
+        -0.02702
+      ],
+      "19": [
+        -0.0107,
+        0.01209,
+        -0.02448
+      ],
+      "20": [
+        -0.0107,
+        0.01209,
+        -0.02702
+      ],
+      "21": [
+        -0.00816,
+        0.01209,
+        -0.02448
+      ],
+      "22": [
+        -0.00816,
+        0.01209,
+        -0.02702
+      ],
+      "23": [
+        -0.00562,
+        0.01209,
+        -0.02448
+      ],
+      "24": [
+        -0.00562,
+        0.01209,
+        -0.02702
+      ],
+      "25": [
+        -0.00308,
+        0.01209,
+        -0.02448
+      ],
+      "26": [
+        -0.00308,
+        0.01209,
+        -0.02702
+      ],
+      "27": [
+        -0.00054,
+        0.01209,
+        -0.02448
+      ],
+      "28": [
+        -0.00054,
+        0.01209,
+        -0.02702
+      ],
+      "29": [
+        0.002,
+        0.01209,
+        -0.02448
+      ],
+      "30": [
+        0.002,
+        0.01209,
+        -0.02702
+      ],
+      "31": [
+        0.00454,
+        0.01209,
+        -0.02448
+      ],
+      "32": [
+        0.00454,
+        0.01209,
+        -0.02702
+      ],
+      "33": [
+        0.00708,
+        0.01209,
+        -0.02448
+      ],
+      "34": [
+        0.00708,
+        0.01209,
+        -0.02702
+      ],
+      "35": [
+        0.00962,
+        0.01209,
+        -0.02448
+      ],
+      "36": [
+        0.00962,
+        0.01209,
+        -0.02702
+      ],
+      "37": [
+        0.01216,
+        0.01209,
+        -0.02448
+      ],
+      "38": [
+        0.01216,
+        0.01209,
+        -0.02702
+      ],
+      "39": [
+        0.0147,
+        0.01209,
+        -0.02448
+      ],
+      "40": [
+        0.0147,
+        0.01209,
+        -0.02702
+      ]
+    },
+    "anchor_note": "\"1\"..\"40\" = GPIO pin tips (top of each 0.64 mm square pin); pin 1 = 3V3 at the end away from the USB/Ethernet; ray-cast verified (0.0 mm to the gold pin top)",
+    "source_bytes": 4554220,
+    "optimization": "Meshopt compressed, WebP textures max 512px, simplified for interactive preview"
+  },
+  {
+    "id": "raspberry-pi-5",
+    "name": "Raspberry Pi 5 Model B",
+    "category": "board",
+    "units": "m",
+    "frame": "bob",
+    "version": 1,
+    "dims_mm": [
+      88.5,
+      18.97,
+      57.63
+    ],
+    "file": "parts/raspberry-pi-5.glb",
+    "bytes": 1357224,
+    "source_url": "Official Raspberry Pi 5 STEP (rpi-5b_no_graphics.step, Raspberry Pi Ltd, datasheets.raspberrypi.com / pip.raspberrypi.com mechanical files); BGA balls dropped, RP1 logo inlay replaced by plain text; 4K board maps and chip markings generated (library/src/build_pi5.py, pi5_board_tex.py)",
+    "license": "Raspberry Pi 5 STEP: MIT (Copyright 2026 Raspberry Pi Ltd); generated textures and scripts: repo license",
+    "frame_note": "GLB metres, Y up, origin bottom-centre; board top at y=0.002749 m; USB/Ethernet on +X, GPIO along -Z edge",
+    "anchors": {
+      "1": [
+        -0.03543,
+        0.011325,
+        -0.024045
+      ],
+      "2": [
+        -0.03543,
+        0.011325,
+        -0.026585
+      ],
+      "3": [
+        -0.03289,
+        0.011325,
+        -0.024045
+      ],
+      "4": [
+        -0.03289,
+        0.011325,
+        -0.026585
+      ],
+      "5": [
+        -0.03035,
+        0.011325,
+        -0.024045
+      ],
+      "6": [
+        -0.03035,
+        0.011325,
+        -0.026585
+      ],
+      "7": [
+        -0.02781,
+        0.011325,
+        -0.024045
+      ],
+      "8": [
+        -0.02781,
+        0.011325,
+        -0.026585
+      ],
+      "9": [
+        -0.02527,
+        0.011325,
+        -0.024045
+      ],
+      "10": [
+        -0.02527,
+        0.011325,
+        -0.026585
+      ],
+      "11": [
+        -0.02273,
+        0.011325,
+        -0.024045
+      ],
+      "12": [
+        -0.02273,
+        0.011325,
+        -0.026585
+      ],
+      "13": [
+        -0.02019,
+        0.011325,
+        -0.024045
+      ],
+      "14": [
+        -0.02019,
+        0.011325,
+        -0.026585
+      ],
+      "15": [
+        -0.01765,
+        0.011325,
+        -0.024045
+      ],
+      "16": [
+        -0.01765,
+        0.011325,
+        -0.026585
+      ],
+      "17": [
+        -0.01511,
+        0.011325,
+        -0.024045
+      ],
+      "18": [
+        -0.01511,
+        0.011325,
+        -0.026585
+      ],
+      "19": [
+        -0.01257,
+        0.011325,
+        -0.024045
+      ],
+      "20": [
+        -0.01257,
+        0.011325,
+        -0.026585
+      ],
+      "21": [
+        -0.01003,
+        0.011325,
+        -0.024045
+      ],
+      "22": [
+        -0.01003,
+        0.011325,
+        -0.026585
+      ],
+      "23": [
+        -0.00749,
+        0.011325,
+        -0.024045
+      ],
+      "24": [
+        -0.00749,
+        0.011325,
+        -0.026585
+      ],
+      "25": [
+        -0.00495,
+        0.011325,
+        -0.024045
+      ],
+      "26": [
+        -0.00495,
+        0.011325,
+        -0.026585
+      ],
+      "27": [
+        -0.00241,
+        0.011325,
+        -0.024045
+      ],
+      "28": [
+        -0.00241,
+        0.011325,
+        -0.026585
+      ],
+      "29": [
+        0.00013,
+        0.011325,
+        -0.024045
+      ],
+      "30": [
+        0.00013,
+        0.011325,
+        -0.026585
+      ],
+      "31": [
+        0.00267,
+        0.011325,
+        -0.024045
+      ],
+      "32": [
+        0.00267,
+        0.011325,
+        -0.026585
+      ],
+      "33": [
+        0.00521,
+        0.011325,
+        -0.024045
+      ],
+      "34": [
+        0.00521,
+        0.011325,
+        -0.026585
+      ],
+      "35": [
+        0.00775,
+        0.011325,
+        -0.024045
+      ],
+      "36": [
+        0.00775,
+        0.011325,
+        -0.026585
+      ],
+      "37": [
+        0.01029,
+        0.011325,
+        -0.024045
+      ],
+      "38": [
+        0.01029,
+        0.011325,
+        -0.026585
+      ],
+      "39": [
+        0.01283,
+        0.011325,
+        -0.024045
+      ],
+      "40": [
+        0.01283,
+        0.011325,
+        -0.026585
+      ]
+    },
+    "anchor_note": "\"1\"..\"40\" = GPIO pin tips; pin 1 (3V3) at board (8.37, 51.23) mm, inner row = odd pins; ray-cast verified (0.0 mm to the gold pin top)",
+    "source_bytes": 4959428,
+    "optimization": "Meshopt compressed, WebP textures max 512px, simplified for interactive preview"
+  },
+  {
+    "id": "arduino-uno",
+    "name": "Arduino UNO R3",
+    "category": "microcontroller",
+    "dims_mm": [
+      74.88,
+      14.8,
+      53.34
+    ],
+    "file": "parts/arduino-uno.glb",
+    "bytes": 629376,
+    "source_url": "Assembled by library/src/build_arduino_uno.py: KiCad official 3D models (https://gitlab.com/kicad/libraries/kicad-packages3D: DIP-28 + socket, PinHeader 2x03, BarrelJack_Horizontal, Crystal_HC49-4H, TQFP-32, CP_Elec_6.3x5.4, 0603/0805/1206 passives, LED_0805, SOT-223/SOT-23/SOT-23-5, MSOP-8, D_SMA, R_Array 4x0603, PTS645 switch) placed per library/src/uno_layout.py; PCB (UNO R3 outline, holes), female headers, solder fillets (uno_custom.py), USB-B receptacle (usb_b_receptacle.py) and the PCB/chip textures (uno_pcb_texture.py) are original",
+    "license": "KiCad 3D models: CC-BY-SA 4.0 with the KiCad library exception; PCB, headers, USB-B, textures and build scripts: original, same license as this repo. Arduino/ATmega names appear only as silkscreen/marking text.",
+    "frame": "bob",
+    "tris": 124730,
+    "anchors_note": "twin-scene names NC IOREF RESET 3.3V 5V GND VIN D0..D13 A0..A5 (GND = power-header pin next to 5V); extras AREF, GND_TOP (digital-row GND), GND_PWR2 (second power GND). Each = top of the female-header opening, 8.5 mm above the board; holes open 7.5 mm deep (ray-cast).",
+    "anchors": {
+      "NC": [
+        -0.0032,
+        0.0124,
+        0.02413
+      ],
+      "IOREF": [
+        -0.00066,
+        0.0124,
+        0.02413
+      ],
+      "RESET": [
+        0.00188,
+        0.0124,
+        0.02413
+      ],
+      "3.3V": [
+        0.00442,
+        0.0124,
+        0.02413
+      ],
+      "5V": [
+        0.00696,
+        0.0124,
+        0.02413
+      ],
+      "GND": [
+        0.0095,
+        0.0124,
+        0.02413
+      ],
+      "VIN": [
+        0.01458,
+        0.0124,
+        0.02413
+      ],
+      "D0": [
+        0.03236,
+        0.0124,
+        -0.02413
+      ],
+      "D1": [
+        0.02982,
+        0.0124,
+        -0.02413
+      ],
+      "D2": [
+        0.02728,
+        0.0124,
+        -0.02413
+      ],
+      "D3": [
+        0.02474,
+        0.0124,
+        -0.02413
+      ],
+      "D4": [
+        0.0222,
+        0.0124,
+        -0.02413
+      ],
+      "D5": [
+        0.01966,
+        0.0124,
+        -0.02413
+      ],
+      "D6": [
+        0.01712,
+        0.0124,
+        -0.02413
+      ],
+      "D7": [
+        0.01458,
+        0.0124,
+        -0.02413
+      ],
+      "D8": [
+        0.010516,
+        0.0124,
+        -0.02413
+      ],
+      "D9": [
+        0.007976,
+        0.0124,
+        -0.02413
+      ],
+      "D10": [
+        0.005436,
+        0.0124,
+        -0.02413
+      ],
+      "D11": [
+        0.002896,
+        0.0124,
+        -0.02413
+      ],
+      "D12": [
+        0.000356,
+        0.0124,
+        -0.02413
+      ],
+      "D13": [
+        -0.002184,
+        0.0124,
+        -0.02413
+      ],
+      "A0": [
+        0.01966,
+        0.0124,
+        0.02413
+      ],
+      "A1": [
+        0.0222,
+        0.0124,
+        0.02413
+      ],
+      "A2": [
+        0.02474,
+        0.0124,
+        0.02413
+      ],
+      "A3": [
+        0.02728,
+        0.0124,
+        0.02413
+      ],
+      "A4": [
+        0.02982,
+        0.0124,
+        0.02413
+      ],
+      "A5": [
+        0.03236,
+        0.0124,
+        0.02413
+      ],
+      "AREF": [
+        -0.007264,
+        0.0124,
+        -0.02413
+      ],
+      "GND_TOP": [
+        -0.004724,
+        0.0124,
+        -0.02413
+      ],
+      "GND_PWR2": [
+        0.01204,
+        0.0124,
+        0.02413
+      ]
+    },
+    "units": "m",
+    "version": 2,
+    "source_bytes": 4670260,
+    "optimization": "Meshopt compressed, WebP textures max 512px, simplified for interactive preview"
+  },
+  {
+    "id": "jumper-mm",
+    "name": "Dupont male jumper end (2.54 mm, 26 AWG red)",
+    "category": "wiring",
+    "dims_mm": [
+      19.56,
+      56.47,
+      2.54
+    ],
+    "file": "parts/jumper-mm.glb",
+    "bytes": 275204,
+    "source_url": "build123d model library/src/jumper_mm.py (developed from library/src/dupont_male.py) to common Dupont 2.54 mm datasheet dimensions; built by library/src/build_jumper_mm.py",
+    "license": "original model, same license as this repo",
+    "frame": "bob",
+    "tris": 26474,
+    "anchors": {
+      "tip": [
+        -0.00851,
+        0,
+        0
+      ],
+      "wire": [
+        0.009515,
+        0.056016,
+        0
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "anchors_note": "tip = pin tip; wire = centre of the cut wire end (copper core face); axis (extra) = unit vector from the tip into the housing",
+    "units": "m",
+    "version": 2,
+    "source_bytes": 1721064,
+    "optimization": "Meshopt compressed, WebP textures max 512px, simplified for interactive preview"
+  },
+  {
+    "id": "m2.5-standoff",
+    "name": "M2.5 x 11 mm brass hex standoff, male-female (+6 mm thread)",
+    "category": "hardware",
+    "units": "m",
+    "frame": "bob",
+    "version": 1,
+    "dims_mm": [
+      5.77,
+      17,
+      5
+    ],
+    "file": "parts/m2.5-standoff.glb",
+    "bytes": 304960,
+    "source_url": "build123d model from common M2.5 brass standoff dimensions (5.0 mm AF hex, 11 mm body, M2.5x0.45 male 6 mm, female 6 mm deep): library/src/standoff.py, build_standoff.py",
+    "license": "original model, same license as this repo",
+    "anchors": {
+      "top": [
+        0,
+        0.017,
+        0
+      ],
+      "shoulder": [
+        0,
+        0.006,
+        0
+      ],
+      "tip": [
+        0,
+        0,
+        0
+      ]
+    },
+    "anchor_note": "top = female thread mouth (Pi/board sits here), shoulder = seating face on the plate, tip = male thread tip; axis is GLB +Y",
+    "source_bytes": 945508,
+    "optimization": "Meshopt compressed, WebP textures max 512px, simplified for interactive preview"
+  },
+  {
+    "id": "chassis-plate",
+    "name": "2WD robot chassis plate, 3 mm black acrylic, 200 x 140 mm",
+    "category": "structure",
+    "units": "m",
+    "frame": "bob",
+    "version": 1,
+    "dims_mm": [
+      200,
+      3,
+      140
+    ],
+    "file": "parts/chassis-plate.glb",
+    "bytes": 543392,
+    "source_url": "build123d model (library/src/chassis_plate.py, build_chassis.py): laser-cut plate with 65 mm wheel notches, TT-motor bracket slots, Raspberry Pi 58x49 M2.5 and L298N 37x37 M3 hole patterns, ball-caster holes, rocker switch cut-out, wire/cable-tie slots, 0.25 mm edge break",
+    "license": "original model, same license as this repo",
+    "anchors": {
+      "pi_1": [
+        -0.014,
+        0.003,
+        0.0245
+      ],
+      "pi_2": [
+        -0.014,
+        0.003,
+        -0.0245
+      ],
+      "pi_3": [
+        0.044,
+        0.003,
+        0.0245
+      ],
+      "pi_4": [
+        0.044,
+        0.003,
+        -0.0245
+      ],
+      "l298n_1": [
+        -0.0905,
+        0.003,
+        0.0185
+      ],
+      "l298n_2": [
+        -0.0905,
+        0.003,
+        -0.0185
+      ],
+      "l298n_3": [
+        -0.0535,
+        0.003,
+        0.0185
+      ],
+      "l298n_4": [
+        -0.0535,
+        0.003,
+        -0.0185
+      ],
+      "caster": [
+        0.08,
+        0,
+        0
+      ],
+      "motor_l": [
+        -0.035,
+        0,
+        -0.036
+      ],
+      "motor_r": [
+        -0.035,
+        0,
+        0.036
+      ],
+      "wheel_l": [
+        -0.035,
+        0,
+        -0.056
+      ],
+      "wheel_r": [
+        -0.035,
+        0,
+        0.056
+      ],
+      "switch": [
+        -0.09,
+        0.003,
+        -0.045
+      ],
+      "top_center": [
+        0,
+        0.003,
+        0
+      ]
+    },
+    "anchor_note": "+X GLB = forward. pi_1..4 / l298n_1..4 / switch / top_center on the top face; caster, motor_l/r (bracket slot pair centre), wheel_l/r (notch centre, axle line) on the underside",
+    "source_bytes": 2899464,
+    "optimization": "Meshopt compressed, WebP textures max 512px, simplified for interactive preview"
+  },
+  {
+    "id": "pca9685",
+    "name": "PCA9685 16-channel 12-bit PWM / servo driver (Adafruit 815 layout, blue clone finish)",
+    "category": "driver",
+    "units": "m",
+    "frame": "bob",
+    "version": 1,
+    "dims_mm": [
+      78.5,
+      15.08,
+      25.4
+    ],
+    "file": "parts/pca9685.glb",
+    "bytes": 552612,
+    "tris": 101786,
+    "source_url": "Adafruit official STEP https://github.com/adafruit/Adafruit_CAD_Parts/tree/main/815%20Servo%20Driver%2016%20Channel (board 62.23 x 25.4 mm with plated holes, PCA9685 TSSOP-28, TO-252 FET, 3.5 mm 2-way terminal, 4x 3x4 headers, resistor packs, LED) + Adafruit EagleCAD board https://github.com/adafruit/Adafruit-16-Channel-PWM-Servo-Driver-PCB ('Adafruit PCA9685 rev C.brd': copper, pads, vias and silkscreen rendered to the 4K board maps by library/src/pca9685_tex.py) + KiCad 3D library https://gitlab.com/kicad/libraries/kicad-packages3D (CP_Radial_D8.0mm_P3.50mm lengthened to an 8 x 11.5 mm can, PinHeader_1x06 right-angle on both ends, C/R 0805); coloured header housings library/src/pca9685_parts.py; built by library/src/build_pca9685.py",
+    "license": "Adafruit CAD parts and EagleCAD board: CC-BY-SA 3.0 (Adafruit); KiCad 3D models CC-BY-SA 4.0 with the KiCad exception; generated parts, maps and scripts: repo license. Adafruit logo and 'adafruit!' left off the silkscreen.",
+    "frame_note": "GLB metres, Y up, origin bottom-centre of the bbox (pin tails under the board); board top at y=0.00358 m; servo headers along +Z edge, channel 0 at -X; control header (right-angle pins) out of the -X end, a second one out of +X; terminal block wire entries face -Z",
+    "anchors_note": "ch<n>-PWM/V+/GND = top of each 0.64 mm square servo pin (ray-cast 0.0 mm to gold); GND/OE/SCL/SDA/VCC/V+ = tips of the -X right-angle header pins (ray-cast along +X, 0.0 mm to gold); V+in/GNDin = centre of each terminal wire entry on the face, 4.15 mm free depth to the clamp (ray-cast along +Z)",
+    "anchors": {
+      "ch0-PWM": [
+        -0.02413,
+        0.01199,
+        0.006223
+      ],
+      "ch0-V+": [
+        -0.02413,
+        0.01199,
+        0.008763
+      ],
+      "ch0-GND": [
+        -0.02413,
+        0.01199,
+        0.011303
+      ],
+      "ch1-PWM": [
+        -0.02159,
+        0.01199,
+        0.006223
+      ],
+      "ch1-V+": [
+        -0.02159,
+        0.01199,
+        0.008763
+      ],
+      "ch1-GND": [
+        -0.02159,
+        0.01199,
+        0.011303
+      ],
+      "ch2-PWM": [
+        -0.01905,
+        0.01199,
+        0.006223
+      ],
+      "ch2-V+": [
+        -0.01905,
+        0.01199,
+        0.008763
+      ],
+      "ch2-GND": [
+        -0.01905,
+        0.01199,
+        0.011303
+      ],
+      "ch3-PWM": [
+        -0.01651,
+        0.01199,
+        0.006223
+      ],
+      "ch3-V+": [
+        -0.01651,
+        0.01199,
+        0.008763
+      ],
+      "ch3-GND": [
+        -0.01651,
+        0.01199,
+        0.011303
+      ],
+      "ch4-PWM": [
+        -0.01143,
+        0.01199,
+        0.006223
+      ],
+      "ch4-V+": [
+        -0.01143,
+        0.01199,
+        0.008763
+      ],
+      "ch4-GND": [
+        -0.01143,
+        0.01199,
+        0.011303
+      ],
+      "ch5-PWM": [
+        -0.00889,
+        0.01199,
+        0.006223
+      ],
+      "ch5-V+": [
+        -0.00889,
+        0.01199,
+        0.008763
+      ],
+      "ch5-GND": [
+        -0.00889,
+        0.01199,
+        0.011303
+      ],
+      "ch6-PWM": [
+        -0.00635,
+        0.01199,
+        0.006223
+      ],
+      "ch6-V+": [
+        -0.00635,
+        0.01199,
+        0.008763
+      ],
+      "ch6-GND": [
+        -0.00635,
+        0.01199,
+        0.011303
+      ],
+      "ch7-PWM": [
+        -0.00381,
+        0.01199,
+        0.006223
+      ],
+      "ch7-V+": [
+        -0.00381,
+        0.01199,
+        0.008763
+      ],
+      "ch7-GND": [
+        -0.00381,
+        0.01199,
+        0.011303
+      ],
+      "ch8-PWM": [
+        0.00381,
+        0.01199,
+        0.006223
+      ],
+      "ch8-V+": [
+        0.00381,
+        0.01199,
+        0.008763
+      ],
+      "ch8-GND": [
+        0.00381,
+        0.01199,
+        0.011303
+      ],
+      "ch9-PWM": [
+        0.00635,
+        0.01199,
+        0.006223
+      ],
+      "ch9-V+": [
+        0.00635,
+        0.01199,
+        0.008763
+      ],
+      "ch9-GND": [
+        0.00635,
+        0.01199,
+        0.011303
+      ],
+      "ch10-PWM": [
+        0.00889,
+        0.01199,
+        0.006223
+      ],
+      "ch10-V+": [
+        0.00889,
+        0.01199,
+        0.008763
+      ],
+      "ch10-GND": [
+        0.00889,
+        0.01199,
+        0.011303
+      ],
+      "ch11-PWM": [
+        0.01143,
+        0.01199,
+        0.006223
+      ],
+      "ch11-V+": [
+        0.01143,
+        0.01199,
+        0.008763
+      ],
+      "ch11-GND": [
+        0.01143,
+        0.01199,
+        0.011303
+      ],
+      "ch12-PWM": [
+        0.01651,
+        0.01199,
+        0.006223
+      ],
+      "ch12-V+": [
+        0.01651,
+        0.01199,
+        0.008763
+      ],
+      "ch12-GND": [
+        0.01651,
+        0.01199,
+        0.011303
+      ],
+      "ch13-PWM": [
+        0.01905,
+        0.01199,
+        0.006223
+      ],
+      "ch13-V+": [
+        0.01905,
+        0.01199,
+        0.008763
+      ],
+      "ch13-GND": [
+        0.01905,
+        0.01199,
+        0.011303
+      ],
+      "ch14-PWM": [
+        0.02159,
+        0.01199,
+        0.006223
+      ],
+      "ch14-V+": [
+        0.02159,
+        0.01199,
+        0.008763
+      ],
+      "ch14-GND": [
+        0.02159,
+        0.01199,
+        0.011303
+      ],
+      "ch15-PWM": [
+        0.02413,
+        0.01199,
+        0.006223
+      ],
+      "ch15-V+": [
+        0.02413,
+        0.01199,
+        0.008763
+      ],
+      "ch15-GND": [
+        0.02413,
+        0.01199,
+        0.011303
+      ],
+      "V+": [
+        -0.03925,
+        0.00485,
+        0.006223
+      ],
+      "VCC": [
+        -0.03925,
+        0.00485,
+        0.003683
+      ],
+      "SDA": [
+        -0.03925,
+        0.00485,
+        0.001143
+      ],
+      "SCL": [
+        -0.03925,
+        0.00485,
+        -0.001397
+      ],
+      "OE": [
+        -0.03925,
+        0.00485,
+        -0.003937
+      ],
+      "GND": [
+        -0.03925,
+        0.00485,
+        -0.006477
+      ],
+      "V+in": [
+        -0.00175,
+        0.00561,
+        -0.011133
+      ],
+      "GNDin": [
+        0.00175,
+        0.00561,
+        -0.011133
+      ]
+    },
+    "source_bytes": 4351312,
+    "optimization": "Meshopt compressed, WebP textures max 512px, simplified for interactive preview"
+  },
+  {
+    "id": "breadboard",
+    "name": "Half-size solderless breadboard, 400 tie points (white, red/blue rails)",
+    "category": "prototyping",
+    "units": "m",
+    "frame": "bob",
+    "version": 1,
+    "dims_mm": [
+      84.0,
+      9.3,
+      55.0
+    ],
+    "body_dims_mm": [
+      82.6,
+      55.0,
+      9.3
+    ],
+    "file": "parts/breadboard.glb",
+    "bytes": 356120,
+    "tris": 33890,
+    "source_url": "build123d model library/src/breadboard.py to the Adafruit #64 half-size breadboard datasheet (https://www.adafruit.com/product/64: 82.6 x 55 mm, 9.3 mm with foam tape, 400 tie points, removable rails, snap-together); 2.54 mm grid, 0.3 in DIP channel; Adafruit's official CAD envelope (Adafruit_CAD_Parts '64 Halfsize Breadboard', 85 x 55 x 9.7 box, no holes) used only as a size check; top maps (rail lines, letters, numbers) generated by library/src/build_breadboard.py",
+    "license": "original model, same license as this repo",
+    "frame_note": "GLB metres, Y up, origin bottom-centre of the bbox; top surface y=0.0093 m; columns 1..30 run -X to +X, row a toward -Z, j toward +Z; snap tongues on the -X end (bbox includes them, body 82.6 mm)",
+    "anchors_note": "a1..j30 = centre of each tie-point opening on the top surface; rails +t1..+t25, -t1..-t25 (the -Z side, + inner), +b1..+b25, -b1..-b25 (the +Z side); every hole ray-cast open 3.4 mm deep between the spring-contact leaves",
+    "anchors": {
+      "a1": [
+        -0.03613,
+        0.0093,
+        -0.01397
+      ],
+      "b1": [
+        -0.03613,
+        0.0093,
+        -0.01143
+      ],
+      "c1": [
+        -0.03613,
+        0.0093,
+        -0.00889
+      ],
+      "d1": [
+        -0.03613,
+        0.0093,
+        -0.00635
+      ],
+      "e1": [
+        -0.03613,
+        0.0093,
+        -0.00381
+      ],
+      "f1": [
+        -0.03613,
+        0.0093,
+        0.00381
+      ],
+      "g1": [
+        -0.03613,
+        0.0093,
+        0.00635
+      ],
+      "h1": [
+        -0.03613,
+        0.0093,
+        0.00889
+      ],
+      "i1": [
+        -0.03613,
+        0.0093,
+        0.01143
+      ],
+      "j1": [
+        -0.03613,
+        0.0093,
+        0.01397
+      ],
+      "a2": [
+        -0.03359,
+        0.0093,
+        -0.01397
+      ],
+      "b2": [
+        -0.03359,
+        0.0093,
+        -0.01143
+      ],
+      "c2": [
+        -0.03359,
+        0.0093,
+        -0.00889
+      ],
+      "d2": [
+        -0.03359,
+        0.0093,
+        -0.00635
+      ],
+      "e2": [
+        -0.03359,
+        0.0093,
+        -0.00381
+      ],
+      "f2": [
+        -0.03359,
+        0.0093,
+        0.00381
+      ],
+      "g2": [
+        -0.03359,
+        0.0093,
+        0.00635
+      ],
+      "h2": [
+        -0.03359,
+        0.0093,
+        0.00889
+      ],
+      "i2": [
+        -0.03359,
+        0.0093,
+        0.01143
+      ],
+      "j2": [
+        -0.03359,
+        0.0093,
+        0.01397
+      ],
+      "a3": [
+        -0.03105,
+        0.0093,
+        -0.01397
+      ],
+      "b3": [
+        -0.03105,
+        0.0093,
+        -0.01143
+      ],
+      "c3": [
+        -0.03105,
+        0.0093,
+        -0.00889
+      ],
+      "d3": [
+        -0.03105,
+        0.0093,
+        -0.00635
+      ],
+      "e3": [
+        -0.03105,
+        0.0093,
+        -0.00381
+      ],
+      "f3": [
+        -0.03105,
+        0.0093,
+        0.00381
+      ],
+      "g3": [
+        -0.03105,
+        0.0093,
+        0.00635
+      ],
+      "h3": [
+        -0.03105,
+        0.0093,
+        0.00889
+      ],
+      "i3": [
+        -0.03105,
+        0.0093,
+        0.01143
+      ],
+      "j3": [
+        -0.03105,
+        0.0093,
+        0.01397
+      ],
+      "a4": [
+        -0.02851,
+        0.0093,
+        -0.01397
+      ],
+      "b4": [
+        -0.02851,
+        0.0093,
+        -0.01143
+      ],
+      "c4": [
+        -0.02851,
+        0.0093,
+        -0.00889
+      ],
+      "d4": [
+        -0.02851,
+        0.0093,
+        -0.00635
+      ],
+      "e4": [
+        -0.02851,
+        0.0093,
+        -0.00381
+      ],
+      "f4": [
+        -0.02851,
+        0.0093,
+        0.00381
+      ],
+      "g4": [
+        -0.02851,
+        0.0093,
+        0.00635
+      ],
+      "h4": [
+        -0.02851,
+        0.0093,
+        0.00889
+      ],
+      "i4": [
+        -0.02851,
+        0.0093,
+        0.01143
+      ],
+      "j4": [
+        -0.02851,
+        0.0093,
+        0.01397
+      ],
+      "a5": [
+        -0.02597,
+        0.0093,
+        -0.01397
+      ],
+      "b5": [
+        -0.02597,
+        0.0093,
+        -0.01143
+      ],
+      "c5": [
+        -0.02597,
+        0.0093,
+        -0.00889
+      ],
+      "d5": [
+        -0.02597,
+        0.0093,
+        -0.00635
+      ],
+      "e5": [
+        -0.02597,
+        0.0093,
+        -0.00381
+      ],
+      "f5": [
+        -0.02597,
+        0.0093,
+        0.00381
+      ],
+      "g5": [
+        -0.02597,
+        0.0093,
+        0.00635
+      ],
+      "h5": [
+        -0.02597,
+        0.0093,
+        0.00889
+      ],
+      "i5": [
+        -0.02597,
+        0.0093,
+        0.01143
+      ],
+      "j5": [
+        -0.02597,
+        0.0093,
+        0.01397
+      ],
+      "a6": [
+        -0.02343,
+        0.0093,
+        -0.01397
+      ],
+      "b6": [
+        -0.02343,
+        0.0093,
+        -0.01143
+      ],
+      "c6": [
+        -0.02343,
+        0.0093,
+        -0.00889
+      ],
+      "d6": [
+        -0.02343,
+        0.0093,
+        -0.00635
+      ],
+      "e6": [
+        -0.02343,
+        0.0093,
+        -0.00381
+      ],
+      "f6": [
+        -0.02343,
+        0.0093,
+        0.00381
+      ],
+      "g6": [
+        -0.02343,
+        0.0093,
+        0.00635
+      ],
+      "h6": [
+        -0.02343,
+        0.0093,
+        0.00889
+      ],
+      "i6": [
+        -0.02343,
+        0.0093,
+        0.01143
+      ],
+      "j6": [
+        -0.02343,
+        0.0093,
+        0.01397
+      ],
+      "a7": [
+        -0.02089,
+        0.0093,
+        -0.01397
+      ],
+      "b7": [
+        -0.02089,
+        0.0093,
+        -0.01143
+      ],
+      "c7": [
+        -0.02089,
+        0.0093,
+        -0.00889
+      ],
+      "d7": [
+        -0.02089,
+        0.0093,
+        -0.00635
+      ],
+      "e7": [
+        -0.02089,
+        0.0093,
+        -0.00381
+      ],
+      "f7": [
+        -0.02089,
+        0.0093,
+        0.00381
+      ],
+      "g7": [
+        -0.02089,
+        0.0093,
+        0.00635
+      ],
+      "h7": [
+        -0.02089,
+        0.0093,
+        0.00889
+      ],
+      "i7": [
+        -0.02089,
+        0.0093,
+        0.01143
+      ],
+      "j7": [
+        -0.02089,
+        0.0093,
+        0.01397
+      ],
+      "a8": [
+        -0.01835,
+        0.0093,
+        -0.01397
+      ],
+      "b8": [
+        -0.01835,
+        0.0093,
+        -0.01143
+      ],
+      "c8": [
+        -0.01835,
+        0.0093,
+        -0.00889
+      ],
+      "d8": [
+        -0.01835,
+        0.0093,
+        -0.00635
+      ],
+      "e8": [
+        -0.01835,
+        0.0093,
+        -0.00381
+      ],
+      "f8": [
+        -0.01835,
+        0.0093,
+        0.00381
+      ],
+      "g8": [
+        -0.01835,
+        0.0093,
+        0.00635
+      ],
+      "h8": [
+        -0.01835,
+        0.0093,
+        0.00889
+      ],
+      "i8": [
+        -0.01835,
+        0.0093,
+        0.01143
+      ],
+      "j8": [
+        -0.01835,
+        0.0093,
+        0.01397
+      ],
+      "a9": [
+        -0.01581,
+        0.0093,
+        -0.01397
+      ],
+      "b9": [
+        -0.01581,
+        0.0093,
+        -0.01143
+      ],
+      "c9": [
+        -0.01581,
+        0.0093,
+        -0.00889
+      ],
+      "d9": [
+        -0.01581,
+        0.0093,
+        -0.00635
+      ],
+      "e9": [
+        -0.01581,
+        0.0093,
+        -0.00381
+      ],
+      "f9": [
+        -0.01581,
+        0.0093,
+        0.00381
+      ],
+      "g9": [
+        -0.01581,
+        0.0093,
+        0.00635
+      ],
+      "h9": [
+        -0.01581,
+        0.0093,
+        0.00889
+      ],
+      "i9": [
+        -0.01581,
+        0.0093,
+        0.01143
+      ],
+      "j9": [
+        -0.01581,
+        0.0093,
+        0.01397
+      ],
+      "a10": [
+        -0.01327,
+        0.0093,
+        -0.01397
+      ],
+      "b10": [
+        -0.01327,
+        0.0093,
+        -0.01143
+      ],
+      "c10": [
+        -0.01327,
+        0.0093,
+        -0.00889
+      ],
+      "d10": [
+        -0.01327,
+        0.0093,
+        -0.00635
+      ],
+      "e10": [
+        -0.01327,
+        0.0093,
+        -0.00381
+      ],
+      "f10": [
+        -0.01327,
+        0.0093,
+        0.00381
+      ],
+      "g10": [
+        -0.01327,
+        0.0093,
+        0.00635
+      ],
+      "h10": [
+        -0.01327,
+        0.0093,
+        0.00889
+      ],
+      "i10": [
+        -0.01327,
+        0.0093,
+        0.01143
+      ],
+      "j10": [
+        -0.01327,
+        0.0093,
+        0.01397
+      ],
+      "a11": [
+        -0.01073,
+        0.0093,
+        -0.01397
+      ],
+      "b11": [
+        -0.01073,
+        0.0093,
+        -0.01143
+      ],
+      "c11": [
+        -0.01073,
+        0.0093,
+        -0.00889
+      ],
+      "d11": [
+        -0.01073,
+        0.0093,
+        -0.00635
+      ],
+      "e11": [
+        -0.01073,
+        0.0093,
+        -0.00381
+      ],
+      "f11": [
+        -0.01073,
+        0.0093,
+        0.00381
+      ],
+      "g11": [
+        -0.01073,
+        0.0093,
+        0.00635
+      ],
+      "h11": [
+        -0.01073,
+        0.0093,
+        0.00889
+      ],
+      "i11": [
+        -0.01073,
+        0.0093,
+        0.01143
+      ],
+      "j11": [
+        -0.01073,
+        0.0093,
+        0.01397
+      ],
+      "a12": [
+        -0.00819,
+        0.0093,
+        -0.01397
+      ],
+      "b12": [
+        -0.00819,
+        0.0093,
+        -0.01143
+      ],
+      "c12": [
+        -0.00819,
+        0.0093,
+        -0.00889
+      ],
+      "d12": [
+        -0.00819,
+        0.0093,
+        -0.00635
+      ],
+      "e12": [
+        -0.00819,
+        0.0093,
+        -0.00381
+      ],
+      "f12": [
+        -0.00819,
+        0.0093,
+        0.00381
+      ],
+      "g12": [
+        -0.00819,
+        0.0093,
+        0.00635
+      ],
+      "h12": [
+        -0.00819,
+        0.0093,
+        0.00889
+      ],
+      "i12": [
+        -0.00819,
+        0.0093,
+        0.01143
+      ],
+      "j12": [
+        -0.00819,
+        0.0093,
+        0.01397
+      ],
+      "a13": [
+        -0.00565,
+        0.0093,
+        -0.01397
+      ],
+      "b13": [
+        -0.00565,
+        0.0093,
+        -0.01143
+      ],
+      "c13": [
+        -0.00565,
+        0.0093,
+        -0.00889
+      ],
+      "d13": [
+        -0.00565,
+        0.0093,
+        -0.00635
+      ],
+      "e13": [
+        -0.00565,
+        0.0093,
+        -0.00381
+      ],
+      "f13": [
+        -0.00565,
+        0.0093,
+        0.00381
+      ],
+      "g13": [
+        -0.00565,
+        0.0093,
+        0.00635
+      ],
+      "h13": [
+        -0.00565,
+        0.0093,
+        0.00889
+      ],
+      "i13": [
+        -0.00565,
+        0.0093,
+        0.01143
+      ],
+      "j13": [
+        -0.00565,
+        0.0093,
+        0.01397
+      ],
+      "a14": [
+        -0.00311,
+        0.0093,
+        -0.01397
+      ],
+      "b14": [
+        -0.00311,
+        0.0093,
+        -0.01143
+      ],
+      "c14": [
+        -0.00311,
+        0.0093,
+        -0.00889
+      ],
+      "d14": [
+        -0.00311,
+        0.0093,
+        -0.00635
+      ],
+      "e14": [
+        -0.00311,
+        0.0093,
+        -0.00381
+      ],
+      "f14": [
+        -0.00311,
+        0.0093,
+        0.00381
+      ],
+      "g14": [
+        -0.00311,
+        0.0093,
+        0.00635
+      ],
+      "h14": [
+        -0.00311,
+        0.0093,
+        0.00889
+      ],
+      "i14": [
+        -0.00311,
+        0.0093,
+        0.01143
+      ],
+      "j14": [
+        -0.00311,
+        0.0093,
+        0.01397
+      ],
+      "a15": [
+        -0.00057,
+        0.0093,
+        -0.01397
+      ],
+      "b15": [
+        -0.00057,
+        0.0093,
+        -0.01143
+      ],
+      "c15": [
+        -0.00057,
+        0.0093,
+        -0.00889
+      ],
+      "d15": [
+        -0.00057,
+        0.0093,
+        -0.00635
+      ],
+      "e15": [
+        -0.00057,
+        0.0093,
+        -0.00381
+      ],
+      "f15": [
+        -0.00057,
+        0.0093,
+        0.00381
+      ],
+      "g15": [
+        -0.00057,
+        0.0093,
+        0.00635
+      ],
+      "h15": [
+        -0.00057,
+        0.0093,
+        0.00889
+      ],
+      "i15": [
+        -0.00057,
+        0.0093,
+        0.01143
+      ],
+      "j15": [
+        -0.00057,
+        0.0093,
+        0.01397
+      ],
+      "a16": [
+        0.00197,
+        0.0093,
+        -0.01397
+      ],
+      "b16": [
+        0.00197,
+        0.0093,
+        -0.01143
+      ],
+      "c16": [
+        0.00197,
+        0.0093,
+        -0.00889
+      ],
+      "d16": [
+        0.00197,
+        0.0093,
+        -0.00635
+      ],
+      "e16": [
+        0.00197,
+        0.0093,
+        -0.00381
+      ],
+      "f16": [
+        0.00197,
+        0.0093,
+        0.00381
+      ],
+      "g16": [
+        0.00197,
+        0.0093,
+        0.00635
+      ],
+      "h16": [
+        0.00197,
+        0.0093,
+        0.00889
+      ],
+      "i16": [
+        0.00197,
+        0.0093,
+        0.01143
+      ],
+      "j16": [
+        0.00197,
+        0.0093,
+        0.01397
+      ],
+      "a17": [
+        0.00451,
+        0.0093,
+        -0.01397
+      ],
+      "b17": [
+        0.00451,
+        0.0093,
+        -0.01143
+      ],
+      "c17": [
+        0.00451,
+        0.0093,
+        -0.00889
+      ],
+      "d17": [
+        0.00451,
+        0.0093,
+        -0.00635
+      ],
+      "e17": [
+        0.00451,
+        0.0093,
+        -0.00381
+      ],
+      "f17": [
+        0.00451,
+        0.0093,
+        0.00381
+      ],
+      "g17": [
+        0.00451,
+        0.0093,
+        0.00635
+      ],
+      "h17": [
+        0.00451,
+        0.0093,
+        0.00889
+      ],
+      "i17": [
+        0.00451,
+        0.0093,
+        0.01143
+      ],
+      "j17": [
+        0.00451,
+        0.0093,
+        0.01397
+      ],
+      "a18": [
+        0.00705,
+        0.0093,
+        -0.01397
+      ],
+      "b18": [
+        0.00705,
+        0.0093,
+        -0.01143
+      ],
+      "c18": [
+        0.00705,
+        0.0093,
+        -0.00889
+      ],
+      "d18": [
+        0.00705,
+        0.0093,
+        -0.00635
+      ],
+      "e18": [
+        0.00705,
+        0.0093,
+        -0.00381
+      ],
+      "f18": [
+        0.00705,
+        0.0093,
+        0.00381
+      ],
+      "g18": [
+        0.00705,
+        0.0093,
+        0.00635
+      ],
+      "h18": [
+        0.00705,
+        0.0093,
+        0.00889
+      ],
+      "i18": [
+        0.00705,
+        0.0093,
+        0.01143
+      ],
+      "j18": [
+        0.00705,
+        0.0093,
+        0.01397
+      ],
+      "a19": [
+        0.00959,
+        0.0093,
+        -0.01397
+      ],
+      "b19": [
+        0.00959,
+        0.0093,
+        -0.01143
+      ],
+      "c19": [
+        0.00959,
+        0.0093,
+        -0.00889
+      ],
+      "d19": [
+        0.00959,
+        0.0093,
+        -0.00635
+      ],
+      "e19": [
+        0.00959,
+        0.0093,
+        -0.00381
+      ],
+      "f19": [
+        0.00959,
+        0.0093,
+        0.00381
+      ],
+      "g19": [
+        0.00959,
+        0.0093,
+        0.00635
+      ],
+      "h19": [
+        0.00959,
+        0.0093,
+        0.00889
+      ],
+      "i19": [
+        0.00959,
+        0.0093,
+        0.01143
+      ],
+      "j19": [
+        0.00959,
+        0.0093,
+        0.01397
+      ],
+      "a20": [
+        0.01213,
+        0.0093,
+        -0.01397
+      ],
+      "b20": [
+        0.01213,
+        0.0093,
+        -0.01143
+      ],
+      "c20": [
+        0.01213,
+        0.0093,
+        -0.00889
+      ],
+      "d20": [
+        0.01213,
+        0.0093,
+        -0.00635
+      ],
+      "e20": [
+        0.01213,
+        0.0093,
+        -0.00381
+      ],
+      "f20": [
+        0.01213,
+        0.0093,
+        0.00381
+      ],
+      "g20": [
+        0.01213,
+        0.0093,
+        0.00635
+      ],
+      "h20": [
+        0.01213,
+        0.0093,
+        0.00889
+      ],
+      "i20": [
+        0.01213,
+        0.0093,
+        0.01143
+      ],
+      "j20": [
+        0.01213,
+        0.0093,
+        0.01397
+      ],
+      "a21": [
+        0.01467,
+        0.0093,
+        -0.01397
+      ],
+      "b21": [
+        0.01467,
+        0.0093,
+        -0.01143
+      ],
+      "c21": [
+        0.01467,
+        0.0093,
+        -0.00889
+      ],
+      "d21": [
+        0.01467,
+        0.0093,
+        -0.00635
+      ],
+      "e21": [
+        0.01467,
+        0.0093,
+        -0.00381
+      ],
+      "f21": [
+        0.01467,
+        0.0093,
+        0.00381
+      ],
+      "g21": [
+        0.01467,
+        0.0093,
+        0.00635
+      ],
+      "h21": [
+        0.01467,
+        0.0093,
+        0.00889
+      ],
+      "i21": [
+        0.01467,
+        0.0093,
+        0.01143
+      ],
+      "j21": [
+        0.01467,
+        0.0093,
+        0.01397
+      ],
+      "a22": [
+        0.01721,
+        0.0093,
+        -0.01397
+      ],
+      "b22": [
+        0.01721,
+        0.0093,
+        -0.01143
+      ],
+      "c22": [
+        0.01721,
+        0.0093,
+        -0.00889
+      ],
+      "d22": [
+        0.01721,
+        0.0093,
+        -0.00635
+      ],
+      "e22": [
+        0.01721,
+        0.0093,
+        -0.00381
+      ],
+      "f22": [
+        0.01721,
+        0.0093,
+        0.00381
+      ],
+      "g22": [
+        0.01721,
+        0.0093,
+        0.00635
+      ],
+      "h22": [
+        0.01721,
+        0.0093,
+        0.00889
+      ],
+      "i22": [
+        0.01721,
+        0.0093,
+        0.01143
+      ],
+      "j22": [
+        0.01721,
+        0.0093,
+        0.01397
+      ],
+      "a23": [
+        0.01975,
+        0.0093,
+        -0.01397
+      ],
+      "b23": [
+        0.01975,
+        0.0093,
+        -0.01143
+      ],
+      "c23": [
+        0.01975,
+        0.0093,
+        -0.00889
+      ],
+      "d23": [
+        0.01975,
+        0.0093,
+        -0.00635
+      ],
+      "e23": [
+        0.01975,
+        0.0093,
+        -0.00381
+      ],
+      "f23": [
+        0.01975,
+        0.0093,
+        0.00381
+      ],
+      "g23": [
+        0.01975,
+        0.0093,
+        0.00635
+      ],
+      "h23": [
+        0.01975,
+        0.0093,
+        0.00889
+      ],
+      "i23": [
+        0.01975,
+        0.0093,
+        0.01143
+      ],
+      "j23": [
+        0.01975,
+        0.0093,
+        0.01397
+      ],
+      "a24": [
+        0.02229,
+        0.0093,
+        -0.01397
+      ],
+      "b24": [
+        0.02229,
+        0.0093,
+        -0.01143
+      ],
+      "c24": [
+        0.02229,
+        0.0093,
+        -0.00889
+      ],
+      "d24": [
+        0.02229,
+        0.0093,
+        -0.00635
+      ],
+      "e24": [
+        0.02229,
+        0.0093,
+        -0.00381
+      ],
+      "f24": [
+        0.02229,
+        0.0093,
+        0.00381
+      ],
+      "g24": [
+        0.02229,
+        0.0093,
+        0.00635
+      ],
+      "h24": [
+        0.02229,
+        0.0093,
+        0.00889
+      ],
+      "i24": [
+        0.02229,
+        0.0093,
+        0.01143
+      ],
+      "j24": [
+        0.02229,
+        0.0093,
+        0.01397
+      ],
+      "a25": [
+        0.02483,
+        0.0093,
+        -0.01397
+      ],
+      "b25": [
+        0.02483,
+        0.0093,
+        -0.01143
+      ],
+      "c25": [
+        0.02483,
+        0.0093,
+        -0.00889
+      ],
+      "d25": [
+        0.02483,
+        0.0093,
+        -0.00635
+      ],
+      "e25": [
+        0.02483,
+        0.0093,
+        -0.00381
+      ],
+      "f25": [
+        0.02483,
+        0.0093,
+        0.00381
+      ],
+      "g25": [
+        0.02483,
+        0.0093,
+        0.00635
+      ],
+      "h25": [
+        0.02483,
+        0.0093,
+        0.00889
+      ],
+      "i25": [
+        0.02483,
+        0.0093,
+        0.01143
+      ],
+      "j25": [
+        0.02483,
+        0.0093,
+        0.01397
+      ],
+      "a26": [
+        0.02737,
+        0.0093,
+        -0.01397
+      ],
+      "b26": [
+        0.02737,
+        0.0093,
+        -0.01143
+      ],
+      "c26": [
+        0.02737,
+        0.0093,
+        -0.00889
+      ],
+      "d26": [
+        0.02737,
+        0.0093,
+        -0.00635
+      ],
+      "e26": [
+        0.02737,
+        0.0093,
+        -0.00381
+      ],
+      "f26": [
+        0.02737,
+        0.0093,
+        0.00381
+      ],
+      "g26": [
+        0.02737,
+        0.0093,
+        0.00635
+      ],
+      "h26": [
+        0.02737,
+        0.0093,
+        0.00889
+      ],
+      "i26": [
+        0.02737,
+        0.0093,
+        0.01143
+      ],
+      "j26": [
+        0.02737,
+        0.0093,
+        0.01397
+      ],
+      "a27": [
+        0.02991,
+        0.0093,
+        -0.01397
+      ],
+      "b27": [
+        0.02991,
+        0.0093,
+        -0.01143
+      ],
+      "c27": [
+        0.02991,
+        0.0093,
+        -0.00889
+      ],
+      "d27": [
+        0.02991,
+        0.0093,
+        -0.00635
+      ],
+      "e27": [
+        0.02991,
+        0.0093,
+        -0.00381
+      ],
+      "f27": [
+        0.02991,
+        0.0093,
+        0.00381
+      ],
+      "g27": [
+        0.02991,
+        0.0093,
+        0.00635
+      ],
+      "h27": [
+        0.02991,
+        0.0093,
+        0.00889
+      ],
+      "i27": [
+        0.02991,
+        0.0093,
+        0.01143
+      ],
+      "j27": [
+        0.02991,
+        0.0093,
+        0.01397
+      ],
+      "a28": [
+        0.03245,
+        0.0093,
+        -0.01397
+      ],
+      "b28": [
+        0.03245,
+        0.0093,
+        -0.01143
+      ],
+      "c28": [
+        0.03245,
+        0.0093,
+        -0.00889
+      ],
+      "d28": [
+        0.03245,
+        0.0093,
+        -0.00635
+      ],
+      "e28": [
+        0.03245,
+        0.0093,
+        -0.00381
+      ],
+      "f28": [
+        0.03245,
+        0.0093,
+        0.00381
+      ],
+      "g28": [
+        0.03245,
+        0.0093,
+        0.00635
+      ],
+      "h28": [
+        0.03245,
+        0.0093,
+        0.00889
+      ],
+      "i28": [
+        0.03245,
+        0.0093,
+        0.01143
+      ],
+      "j28": [
+        0.03245,
+        0.0093,
+        0.01397
+      ],
+      "a29": [
+        0.03499,
+        0.0093,
+        -0.01397
+      ],
+      "b29": [
+        0.03499,
+        0.0093,
+        -0.01143
+      ],
+      "c29": [
+        0.03499,
+        0.0093,
+        -0.00889
+      ],
+      "d29": [
+        0.03499,
+        0.0093,
+        -0.00635
+      ],
+      "e29": [
+        0.03499,
+        0.0093,
+        -0.00381
+      ],
+      "f29": [
+        0.03499,
+        0.0093,
+        0.00381
+      ],
+      "g29": [
+        0.03499,
+        0.0093,
+        0.00635
+      ],
+      "h29": [
+        0.03499,
+        0.0093,
+        0.00889
+      ],
+      "i29": [
+        0.03499,
+        0.0093,
+        0.01143
+      ],
+      "j29": [
+        0.03499,
+        0.0093,
+        0.01397
+      ],
+      "a30": [
+        0.03753,
+        0.0093,
+        -0.01397
+      ],
+      "b30": [
+        0.03753,
+        0.0093,
+        -0.01143
+      ],
+      "c30": [
+        0.03753,
+        0.0093,
+        -0.00889
+      ],
+      "d30": [
+        0.03753,
+        0.0093,
+        -0.00635
+      ],
+      "e30": [
+        0.03753,
+        0.0093,
+        -0.00381
+      ],
+      "f30": [
+        0.03753,
+        0.0093,
+        0.00381
+      ],
+      "g30": [
+        0.03753,
+        0.0093,
+        0.00635
+      ],
+      "h30": [
+        0.03753,
+        0.0093,
+        0.00889
+      ],
+      "i30": [
+        0.03753,
+        0.0093,
+        0.01143
+      ],
+      "j30": [
+        0.03753,
+        0.0093,
+        0.01397
+      ],
+      "+t1": [
+        -0.03486,
+        0.0093,
+        -0.02159
+      ],
+      "+t2": [
+        -0.03232,
+        0.0093,
+        -0.02159
+      ],
+      "+t3": [
+        -0.02978,
+        0.0093,
+        -0.02159
+      ],
+      "+t4": [
+        -0.02724,
+        0.0093,
+        -0.02159
+      ],
+      "+t5": [
+        -0.0247,
+        0.0093,
+        -0.02159
+      ],
+      "+t6": [
+        -0.01962,
+        0.0093,
+        -0.02159
+      ],
+      "+t7": [
+        -0.01708,
+        0.0093,
+        -0.02159
+      ],
+      "+t8": [
+        -0.01454,
+        0.0093,
+        -0.02159
+      ],
+      "+t9": [
+        -0.012,
+        0.0093,
+        -0.02159
+      ],
+      "+t10": [
+        -0.00946,
+        0.0093,
+        -0.02159
+      ],
+      "+t11": [
+        -0.00438,
+        0.0093,
+        -0.02159
+      ],
+      "+t12": [
+        -0.00184,
+        0.0093,
+        -0.02159
+      ],
+      "+t13": [
+        0.0007,
+        0.0093,
+        -0.02159
+      ],
+      "+t14": [
+        0.00324,
+        0.0093,
+        -0.02159
+      ],
+      "+t15": [
+        0.00578,
+        0.0093,
+        -0.02159
+      ],
+      "+t16": [
+        0.01086,
+        0.0093,
+        -0.02159
+      ],
+      "+t17": [
+        0.0134,
+        0.0093,
+        -0.02159
+      ],
+      "+t18": [
+        0.01594,
+        0.0093,
+        -0.02159
+      ],
+      "+t19": [
+        0.01848,
+        0.0093,
+        -0.02159
+      ],
+      "+t20": [
+        0.02102,
+        0.0093,
+        -0.02159
+      ],
+      "+t21": [
+        0.0261,
+        0.0093,
+        -0.02159
+      ],
+      "+t22": [
+        0.02864,
+        0.0093,
+        -0.02159
+      ],
+      "+t23": [
+        0.03118,
+        0.0093,
+        -0.02159
+      ],
+      "+t24": [
+        0.03372,
+        0.0093,
+        -0.02159
+      ],
+      "+t25": [
+        0.03626,
+        0.0093,
+        -0.02159
+      ],
+      "-t1": [
+        -0.03486,
+        0.0093,
+        -0.02413
+      ],
+      "-t2": [
+        -0.03232,
+        0.0093,
+        -0.02413
+      ],
+      "-t3": [
+        -0.02978,
+        0.0093,
+        -0.02413
+      ],
+      "-t4": [
+        -0.02724,
+        0.0093,
+        -0.02413
+      ],
+      "-t5": [
+        -0.0247,
+        0.0093,
+        -0.02413
+      ],
+      "-t6": [
+        -0.01962,
+        0.0093,
+        -0.02413
+      ],
+      "-t7": [
+        -0.01708,
+        0.0093,
+        -0.02413
+      ],
+      "-t8": [
+        -0.01454,
+        0.0093,
+        -0.02413
+      ],
+      "-t9": [
+        -0.012,
+        0.0093,
+        -0.02413
+      ],
+      "-t10": [
+        -0.00946,
+        0.0093,
+        -0.02413
+      ],
+      "-t11": [
+        -0.00438,
+        0.0093,
+        -0.02413
+      ],
+      "-t12": [
+        -0.00184,
+        0.0093,
+        -0.02413
+      ],
+      "-t13": [
+        0.0007,
+        0.0093,
+        -0.02413
+      ],
+      "-t14": [
+        0.00324,
+        0.0093,
+        -0.02413
+      ],
+      "-t15": [
+        0.00578,
+        0.0093,
+        -0.02413
+      ],
+      "-t16": [
+        0.01086,
+        0.0093,
+        -0.02413
+      ],
+      "-t17": [
+        0.0134,
+        0.0093,
+        -0.02413
+      ],
+      "-t18": [
+        0.01594,
+        0.0093,
+        -0.02413
+      ],
+      "-t19": [
+        0.01848,
+        0.0093,
+        -0.02413
+      ],
+      "-t20": [
+        0.02102,
+        0.0093,
+        -0.02413
+      ],
+      "-t21": [
+        0.0261,
+        0.0093,
+        -0.02413
+      ],
+      "-t22": [
+        0.02864,
+        0.0093,
+        -0.02413
+      ],
+      "-t23": [
+        0.03118,
+        0.0093,
+        -0.02413
+      ],
+      "-t24": [
+        0.03372,
+        0.0093,
+        -0.02413
+      ],
+      "-t25": [
+        0.03626,
+        0.0093,
+        -0.02413
+      ],
+      "+b1": [
+        -0.03486,
+        0.0093,
+        0.02159
+      ],
+      "+b2": [
+        -0.03232,
+        0.0093,
+        0.02159
+      ],
+      "+b3": [
+        -0.02978,
+        0.0093,
+        0.02159
+      ],
+      "+b4": [
+        -0.02724,
+        0.0093,
+        0.02159
+      ],
+      "+b5": [
+        -0.0247,
+        0.0093,
+        0.02159
+      ],
+      "+b6": [
+        -0.01962,
+        0.0093,
+        0.02159
+      ],
+      "+b7": [
+        -0.01708,
+        0.0093,
+        0.02159
+      ],
+      "+b8": [
+        -0.01454,
+        0.0093,
+        0.02159
+      ],
+      "+b9": [
+        -0.012,
+        0.0093,
+        0.02159
+      ],
+      "+b10": [
+        -0.00946,
+        0.0093,
+        0.02159
+      ],
+      "+b11": [
+        -0.00438,
+        0.0093,
+        0.02159
+      ],
+      "+b12": [
+        -0.00184,
+        0.0093,
+        0.02159
+      ],
+      "+b13": [
+        0.0007,
+        0.0093,
+        0.02159
+      ],
+      "+b14": [
+        0.00324,
+        0.0093,
+        0.02159
+      ],
+      "+b15": [
+        0.00578,
+        0.0093,
+        0.02159
+      ],
+      "+b16": [
+        0.01086,
+        0.0093,
+        0.02159
+      ],
+      "+b17": [
+        0.0134,
+        0.0093,
+        0.02159
+      ],
+      "+b18": [
+        0.01594,
+        0.0093,
+        0.02159
+      ],
+      "+b19": [
+        0.01848,
+        0.0093,
+        0.02159
+      ],
+      "+b20": [
+        0.02102,
+        0.0093,
+        0.02159
+      ],
+      "+b21": [
+        0.0261,
+        0.0093,
+        0.02159
+      ],
+      "+b22": [
+        0.02864,
+        0.0093,
+        0.02159
+      ],
+      "+b23": [
+        0.03118,
+        0.0093,
+        0.02159
+      ],
+      "+b24": [
+        0.03372,
+        0.0093,
+        0.02159
+      ],
+      "+b25": [
+        0.03626,
+        0.0093,
+        0.02159
+      ],
+      "-b1": [
+        -0.03486,
+        0.0093,
+        0.02413
+      ],
+      "-b2": [
+        -0.03232,
+        0.0093,
+        0.02413
+      ],
+      "-b3": [
+        -0.02978,
+        0.0093,
+        0.02413
+      ],
+      "-b4": [
+        -0.02724,
+        0.0093,
+        0.02413
+      ],
+      "-b5": [
+        -0.0247,
+        0.0093,
+        0.02413
+      ],
+      "-b6": [
+        -0.01962,
+        0.0093,
+        0.02413
+      ],
+      "-b7": [
+        -0.01708,
+        0.0093,
+        0.02413
+      ],
+      "-b8": [
+        -0.01454,
+        0.0093,
+        0.02413
+      ],
+      "-b9": [
+        -0.012,
+        0.0093,
+        0.02413
+      ],
+      "-b10": [
+        -0.00946,
+        0.0093,
+        0.02413
+      ],
+      "-b11": [
+        -0.00438,
+        0.0093,
+        0.02413
+      ],
+      "-b12": [
+        -0.00184,
+        0.0093,
+        0.02413
+      ],
+      "-b13": [
+        0.0007,
+        0.0093,
+        0.02413
+      ],
+      "-b14": [
+        0.00324,
+        0.0093,
+        0.02413
+      ],
+      "-b15": [
+        0.00578,
+        0.0093,
+        0.02413
+      ],
+      "-b16": [
+        0.01086,
+        0.0093,
+        0.02413
+      ],
+      "-b17": [
+        0.0134,
+        0.0093,
+        0.02413
+      ],
+      "-b18": [
+        0.01594,
+        0.0093,
+        0.02413
+      ],
+      "-b19": [
+        0.01848,
+        0.0093,
+        0.02413
+      ],
+      "-b20": [
+        0.02102,
+        0.0093,
+        0.02413
+      ],
+      "-b21": [
+        0.0261,
+        0.0093,
+        0.02413
+      ],
+      "-b22": [
+        0.02864,
+        0.0093,
+        0.02413
+      ],
+      "-b23": [
+        0.03118,
+        0.0093,
+        0.02413
+      ],
+      "-b24": [
+        0.03372,
+        0.0093,
+        0.02413
+      ],
+      "-b25": [
+        0.03626,
+        0.0093,
+        0.02413
+      ]
+    },
+    "source_bytes": 2607732,
+    "optimization": "Meshopt compressed, WebP textures max 512px, simplified for interactive preview"
+  },
+  {
+    "id": "hc-sr04",
+    "name": "HC-SR04 ultrasonic ranging module",
+    "category": "sensor",
+    "units": "m",
+    "frame": "bob",
+    "version": 1,
+    "dims_mm": [
+      45.0,
+      26.0,
+      15.75
+    ],
+    "body_dims_mm": [
+      45.0,
+      20.0,
+      15.75
+    ],
+    "file": "parts/hc-sr04.glb",
+    "bytes": 567436,
+    "tris": 63136,
+    "source_url": "build123d model library/src/hc_sr04.py to the HC-SR04 datasheet envelope (ElecFreaks/AccuDIY manual: 45 x 20 x 15 mm; 4-pin Vcc/Trig/Echo/Gnd); step.parts and Adafruit CAD have no HC-SR04 (searched HC-SR04, ultrasonic, sonar, 3942). KiCad 3D library https://gitlab.com/kicad/libraries/kicad-packages3D: PinHeader_1x04_P2.54mm_Horizontal, Crystal_HC49-4H_Vertical, SOIC-16/14/8, 0805 R/C. Board maps, chip markings and the woven mesh generated by library/src/build_hc_sr04.py",
+    "license": "KiCad 3D models CC-BY-SA 4.0 with the KiCad exception; original model, maps and scripts: repo license",
+    "frame_note": "GLB metres, Y up, origin bottom-centre (pin tips at y=0); standing upright: transducers face +Z (cans' mesh at z=+0.0079 m), PCB in the XY plane, chips on the back (-Z); front view left to right: VCC, TRIG, ECHO, GND",
+    "approx_note": "Datasheets give only the 45 x 20 x 15 envelope: transducer centres 26 mm apart (derived from the envelope), 16 x 12 mm cans (TCT40-16 class), mounting holes 2.2 mm on 42 x 17 mm (hobbyist measurement), back-side layout and traces illustrative",
+    "anchors_note": "VCC/TRIG/ECHO/GND = tip of each right-angle header pin (pointing -Y), ray-cast 0.0 mm to the gold pin",
+    "anchors": {
+      "VCC": [
+        -0.00381,
+        -0.0,
+        -0.003255
+      ],
+      "TRIG": [
+        -0.00127,
+        -0.0,
+        -0.003255
+      ],
+      "ECHO": [
+        0.00127,
+        -0.0,
+        -0.003255
+      ],
+      "GND": [
+        0.00381,
+        -0.0,
+        -0.003255
+      ]
+    },
+    "source_bytes": 2903772,
+    "optimization": "Meshopt compressed, WebP textures max 512px, simplified for interactive preview"
+  },
+  {
+    "id": "l298n",
+    "name": "L298N dual H-bridge motor driver module",
+    "category": "motor-driver",
+    "dims_mm": [
+      43,
+      28.4,
+      43
+    ],
+    "file": "parts/l298n.glb",
+    "bytes": 482540,
+    "source_url": "Assembled by library/src/build_l298n.py: KiCad official 3D models (https://gitlab.com/kicad/libraries/kicad-packages3D, local KiCad install: CP_Radial_D8.0mm_P3.50mm (z scaled to 12 mm), D_SMA, TO-252-2, LED/R/C 0805, PinHeader 1x06/1x02/1x01) placed by library/src/l298n_layout.py; PCB, Multiwatt15 package, heat sink, M3 screw/nut, KF301-style terminals, jumper caps and solder (l298n_custom.py) and all textures (l298n_tex.py) are original. No L298N/Multiwatt15 model on step.parts or in the installed KiCad library.",
+    "license": "KiCad 3D models: CC-BY-SA 4.0 with the KiCad library exception; custom geometry, textures and build scripts: original, same license as this repo. Part names (L298N, 78M05) appear only as plain marking/silkscreen text.",
+    "units": "m",
+    "frame": "bob",
+    "version": 1,
+    "tris": 74379,
+    "anchors_note": "Screw terminals 12V GND 5V (front edge, left to right), OUT1 OUT2 (left edge, back to front), OUT3 OUT4 (right edge, front to back): centre of the wire-entry opening on the terminal face, 3.6 mm above the board; the wire goes in along -Z (power), -X (OUT1/2), +X (OUT3/4). Header ENA IN1..IN4 ENB: male pin tips 8.54 mm above the board (ENA/ENB sit under their jumper caps to the 5 V pins behind them).",
+    "anchors": {
+      "12V": [
+        -0.013,
+        0.007,
+        0.0214
+      ],
+      "GND": [
+        -0.008,
+        0.007,
+        0.0214
+      ],
+      "5V": [
+        -0.003,
+        0.007,
+        0.0214
+      ],
+      "OUT1": [
+        -0.0214,
+        0.007,
+        -0.006
+      ],
+      "OUT2": [
+        -0.0214,
+        0.007,
+        -0.001
+      ],
+      "OUT3": [
+        0.0214,
+        0.007,
+        -0.001
+      ],
+      "OUT4": [
+        0.0214,
+        0.007,
+        -0.006
+      ],
+      "ENA": [
+        0.0021,
+        0.01194,
+        0.0175
+      ],
+      "IN1": [
+        0.00464,
+        0.01194,
+        0.0175
+      ],
+      "IN2": [
+        0.00718,
+        0.01194,
+        0.0175
+      ],
+      "IN3": [
+        0.00972,
+        0.01194,
+        0.0175
+      ],
+      "IN4": [
+        0.01226,
+        0.01194,
+        0.0175
+      ],
+      "ENB": [
+        0.0148,
+        0.01194,
+        0.0175
+      ]
+    },
+    "board_top_y_m": 0.0034,
+    "source_bytes": 4612740,
+    "optimization": "Meshopt compressed, WebP textures max 512px, simplified for interactive preview"
+  },
+  {
+    "id": "sg90",
+    "front": [
+      0,
+      0,
+      -1
+    ],
+    "name": "TowerPro SG90 9 g micro servo",
+    "category": "actuator",
+    "units": "m",
+    "frame": "bob",
+    "version": 1,
+    "dims_mm": [
+      43.71,
+      30.09,
+      60.31
+    ],
+    "body_dims_mm": [
+      11.8,
+      29.9,
+      32.4
+    ],
+    "file": "parts/sg90.glb",
+    "bytes": 358940,
+    "tris": 75654,
+    "source_url": "Envelope measured from the step.parts SG90 model https://www.step.parts/parts/sg90_micro_servo (case 22.5 x 11.8 mm, case top 22.7 mm, ears 32.4 mm overall at 15.9-18.4 mm with 2 mm holes 26.9 mm apart, gear cover to 26.7 mm, 4.6 mm 21T spline to 29.9 mm, output 5.9 mm from the end); detail (parting lines, case screws, ear slots, wire-exit boss, spline with horn-screw hole, label, ~256 mm brown/red/orange ribbon lead, 3-pin 2.54 mm female plug) modelled in library/src/sg90.py, built by library/src/build_sg90.py",
+    "license": "step.parts model used for dimensions only; model, maps and scripts: repo license. Label text is plain type (no logo artwork).",
+    "frame_note": "GLB metres, Y up, origin bottom-centre of the bbox (servo + coiled lead); servo standing on its bottom cover, output spline up (+Y) at the -Z end of the case; lead leaves the +Z end and coils on the desk; plug lies flat with its socket face toward +X",
+    "approx_note": "Lead length (~256 mm) and the coiled lay are illustrative; the step.parts model gives no screws, label or lead, so those details follow the common SG90 and are not dimensioned from a drawing",
+    "anchors_note": "horn = top of the output spline on its axis (ray-cast down: 2.6 mm into the horn-screw hole; 1.2 mm off-axis it hits the spline top at 0.0 mm); GND/5V/SIG = centre of each plug socket opening on the +X face, plug inward direction -X, 4.1 mm open socket depth (ray-cast along -X); pin order brown GND, red 5V, orange SIG",
+    "anchors": {
+      "horn": [
+        0.015954,
+        0.03009,
+        -0.019053
+      ],
+      "GND": [
+        0.004554,
+        0.00154,
+        0.004207
+      ],
+      "5V": [
+        0.004554,
+        0.00154,
+        0.006747
+      ],
+      "SIG": [
+        0.004554,
+        0.00154,
+        0.009287
+      ]
+    },
+    "plug_inward": [
+      -1.0,
+      0.0,
+      0.0
+    ],
+    "source_bytes": 1361448,
+    "optimization": "Meshopt compressed, WebP textures max 512px, simplified for interactive preview"
+  },
+  {
+    "id": "tt-motor",
+    "name": "TT DC gear motor (yellow, 1:48, double shaft)",
+    "category": "actuator",
+    "dims_mm": [
+      105.76,
+      22.52,
+      36.6
+    ],
+    "file": "parts/tt-motor.glb",
+    "bytes": 703628,
+    "source_url": "build123d model library/src/tt_motor.py, dimensioned to the Adafruit 3777 TT Motor CAD (https://github.com/adafruit/Adafruit_CAD_Parts/tree/main/3777%20TT%20Motor) and common TT datasheet numbers; built by library/src/build_tt_motor.py",
+    "license": "original model (same license as this repo); dimension reference Adafruit_CAD_Parts, MIT",
+    "units": "m",
+    "frame": "bob",
+    "version": 1,
+    "tris": 108132,
+    "anchors": {
+      "shaft_l": [
+        0.036681,
+        0.011268,
+        -0.0183
+      ],
+      "shaft_r": [
+        0.036681,
+        0.011268,
+        0.0183
+      ],
+      "mount": [
+        0.016081,
+        0.011268,
+        0
+      ]
+    },
+    "anchors_note": "shaft_l / shaft_r = output shaft tip centres (-Z / +Z side; shaft axis is GLB Z, 18.3 mm each side of the gearbox centre plane); mount = midpoint of the two M3 through-hole axes at the gearbox mid-plane (holes 17.6 mm apart along Y, axes parallel to the shaft). Leads lie on the desk towards -X.",
+    "source_bytes": 3979808,
+    "optimization": "Meshopt compressed, WebP textures max 512px, simplified for interactive preview"
+  },
+  {
+    "id": "wheel-65mm",
+    "name": "65 mm robot wheel for TT motors (yellow 6-spoke hub, black rubber tyre)",
+    "category": "mechanical",
+    "dims_mm": [
+      65,
+      65,
+      26.68
+    ],
+    "file": "parts/wheel-65mm.glb",
+    "bytes": 540576,
+    "source_url": "build123d model library/src/wheel_65mm.py to the common 65 x 26 mm TT-motor wheel dimensions (D bore 5.4 mm / 3.7 mm flats to match tt-motor); built by library/src/build_wheel_65mm.py",
+    "license": "original model (same license as this repo)",
+    "units": "m",
+    "frame": "bob",
+    "version": 1,
+    "tris": 52848,
+    "anchors": {
+      "axle": [
+        0,
+        0.0325,
+        -0.005
+      ]
+    },
+    "anchors_note": "axle = centre of the D-bore mouth on the inner (motor-side) face of the hub boss. The wheel stands on its tyre; axis is GLB Z, inner face towards -Z, so it slides onto tt-motor shaft_r with the bore flats aligned (flat normals along GLB X on both parts). Bore depth 11 mm, M2 screw hole through to a counterbore on the outer face.",
+    "source_bytes": 2938908,
+    "optimization": "Meshopt compressed, WebP textures max 512px, simplified for interactive preview"
+  },
+  {
+    "id": "lcd-1602",
+    "name": "16x2 character LCD module (HD44780 1602A, blue STN) with PCF8574 I2C backpack",
+    "category": "display",
+    "units": "m",
+    "frame": "bob",
+    "version": 1,
+    "aliases": [
+      "lcd1602",
+      "lcd-16x2",
+      "lcd-1602-i2c",
+      "lcd"
+    ],
+    "dims_mm": [
+      82.24,
+      21.28,
+      36.0
+    ],
+    "body_dims_mm": [
+      80.0,
+      8.6,
+      36.0
+    ],
+    "file": "parts/lcd-1602.glb",
+    "bytes": 371540,
+    "tris": 82442,
+    "source_url": "build123d model library/src/lcd_1602.py to the 1602A outline drawing (PCB 80.0 x 36.0 x 1.6, 4 x 3.0 mm holes on 75.0 x 31.0, bezel 71.2 x 24.2 x 7.0 with 8 twisted tabs, window 64.5 x 14.5, 16 x 2.54 mm pin row, 5 x 8 dot cells 2.95 x 5.55 on a 3.55 x 5.95 pitch). KiCad 3D library https://gitlab.com/kicad/libraries/kicad-packages3D: PinHeader_1x04_P2.54mm_Horizontal (I2C header), SOIC-16 widened to the SO-16W PCF8574T, 0805 R/C; Display.3dshapes/WC1602A.step was downloaded and checked first but is a plain 9 mm box bezel with flat glass and no tabs, so it is not used. Board maps, glass map and chip marking generated by library/src/build_lcd_1602.py",
+    "license": "KiCad 3D models CC-BY-SA 4.0 with the KiCad exception; original model, maps and scripts: repo license",
+    "frame_note": "GLB metres, Y up, origin bottom-centre of the bbox; lying face up: glass faces +Y, LCD pin row along the -Z long edge, pin 1 and the backpack I2C header at -X (header pins point -X, 2.2 mm past the short edge); rests on the backlight jumper cap of the backpack (lowest point, y=0); LCD board top at y=board_top_y_m, bezel top 7.0 mm above it",
+    "board_top_y_m": 0.01428,
+    "glass_top_y_m": 0.0205,
+    "front": [
+      -1,
+      0,
+      0
+    ],
+    "approx_note": "Display is drawn unlit (dark blue STN, no characters). Backpack is the common black-mask PCF8574 board: 41.5 x 19 outline and header positions are real, the placement of the pot, jumper, chip, passives and all traces is illustrative; LCD traces and back-side passives illustrative; bezel offset 0.75 mm towards the bottom edge is from a typical 1602A drawing, not measured on this unit",
+    "anchors_note": "GND/VCC/SDA/SCL = tip centre of each backpack right-angle header pin, in the order printed on the backpack (GND nearest the 16-pin row); ray-cast along +X from 1 mm beyond the tip: {\"GND\": [-0.0, \"tin\"], \"VCC\": [-0.0, \"tin\"], \"SDA\": [-0.0, \"tin\"], \"SCL\": [-0.0, \"tin\"]}",
+    "anchors": {
+      "GND": [
+        -0.04112,
+        0.00727,
+        -0.01127
+      ],
+      "VCC": [
+        -0.04112,
+        0.00727,
+        -0.00873
+      ],
+      "SDA": [
+        -0.04112,
+        0.00727,
+        -0.00619
+      ],
+      "SCL": [
+        -0.04112,
+        0.00727,
+        -0.00365
+      ]
+    },
+    "source_bytes": 2756880,
+    "optimization": "Meshopt compressed, WebP textures max 512px, simplified for interactive preview"
+  },
+  {
+    "id": "arduino-nano",
+    "name": "Arduino Nano V3 (ATmega328P, CH340G clone, headers soldered pins-down)",
+    "aliases": [
+      "nano",
+      "arduino-nano-v3"
+    ],
+    "category": "microcontroller",
+    "units": "m",
+    "frame": "bob",
+    "version": 1,
+    "dims_mm": [
+      44.78,
+      18.78,
+      17.78
+    ],
+    "file": "parts/arduino-nano.glb",
+    "bytes": 367728,
+    "tris": 46866,
+    "source_url": "Original build123d model (library/src/arduino_nano_custom.py: 43.18 x 17.78 x 1.6 mm PCB with all 40 holes, two 1x15 pin strips, mini-USB B, reset switch, resonator, CH340G SOIC-16) to the Arduino Nano reference dimensions (1.7 x 0.7 in, rows 0.6 in apart) + KiCad 3D library https://gitlab.com/kicad/libraries/kicad-packages3D (TQFP-32 7x7, PinHeader_2x03 vertical, SOT-223, 0603/0805 R/C, LED, D_SMA, 4x0603 array); board maps library/src/arduino_nano_tex.py; built by library/src/build_arduino_nano.py",
+    "license": "KiCad 3D models CC-BY-SA 4.0 with the KiCad exception; generated parts, maps and scripts: repo license. No logos on the silkscreen. Trace routing is plausible, not the real Nano routing.",
+    "frame_note": "GLB metres, Y up, origin bottom-centre of the bbox (tips of the header pins); board top at y=0.01024 m; mini-USB B on the -X end; D13..VIN row along +Z, D12..TX1 row along -Z; ICSP header at +X",
+    "anchors_note": "one anchor per header pin by its silkscreen name, at the top of the 0.64 mm pin stub in its solder joint, 1.4 mm above the board top (ray-cast straight down: worst 0.000 mm to gold); the second GND and RST (D12 row) are GND_2 and RST_2; ICSP-MISO/5V/SCK/MOSI/RST/GND = tops of the 2x3 ICSP pins",
+    "anchors": {
+      "D13": [
+        -0.01698,
+        0.01164,
+        0.00762
+      ],
+      "3V3": [
+        -0.01444,
+        0.01164,
+        0.00762
+      ],
+      "REF": [
+        -0.0119,
+        0.01164,
+        0.00762
+      ],
+      "A0": [
+        -0.00936,
+        0.01164,
+        0.00762
+      ],
+      "A1": [
+        -0.00682,
+        0.01164,
+        0.00762
+      ],
+      "A2": [
+        -0.00428,
+        0.01164,
+        0.00762
+      ],
+      "A3": [
+        -0.00174,
+        0.01164,
+        0.00762
+      ],
+      "A4": [
+        0.0008,
+        0.01164,
+        0.00762
+      ],
+      "A5": [
+        0.00334,
+        0.01164,
+        0.00762
+      ],
+      "A6": [
+        0.00588,
+        0.01164,
+        0.00762
+      ],
+      "A7": [
+        0.00842,
+        0.01164,
+        0.00762
+      ],
+      "5V": [
+        0.01096,
+        0.01164,
+        0.00762
+      ],
+      "RST": [
+        0.0135,
+        0.01164,
+        0.00762
+      ],
+      "GND": [
+        0.01604,
+        0.01164,
+        0.00762
+      ],
+      "VIN": [
+        0.01858,
+        0.01164,
+        0.00762
+      ],
+      "D12": [
+        -0.01698,
+        0.01164,
+        -0.00762
+      ],
+      "D11": [
+        -0.01444,
+        0.01164,
+        -0.00762
+      ],
+      "D10": [
+        -0.0119,
+        0.01164,
+        -0.00762
+      ],
+      "D9": [
+        -0.00936,
+        0.01164,
+        -0.00762
+      ],
+      "D8": [
+        -0.00682,
+        0.01164,
+        -0.00762
+      ],
+      "D7": [
+        -0.00428,
+        0.01164,
+        -0.00762
+      ],
+      "D6": [
+        -0.00174,
+        0.01164,
+        -0.00762
+      ],
+      "D5": [
+        0.0008,
+        0.01164,
+        -0.00762
+      ],
+      "D4": [
+        0.00334,
+        0.01164,
+        -0.00762
+      ],
+      "D3": [
+        0.00588,
+        0.01164,
+        -0.00762
+      ],
+      "D2": [
+        0.00842,
+        0.01164,
+        -0.00762
+      ],
+      "GND_2": [
+        0.01096,
+        0.01164,
+        -0.00762
+      ],
+      "RST_2": [
+        0.0135,
+        0.01164,
+        -0.00762
+      ],
+      "RX0": [
+        0.01604,
+        0.01164,
+        -0.00762
+      ],
+      "TX1": [
+        0.01858,
+        0.01164,
+        -0.00762
+      ],
+      "ICSP-MISO": [
+        0.01731,
+        0.01878,
+        -0.00254
+      ],
+      "ICSP-5V": [
+        0.01985,
+        0.01878,
+        -0.00254
+      ],
+      "ICSP-SCK": [
+        0.01731,
+        0.01878,
+        0.0
+      ],
+      "ICSP-MOSI": [
+        0.01985,
+        0.01878,
+        0.0
+      ],
+      "ICSP-RST": [
+        0.01731,
+        0.01878,
+        0.00254
+      ],
+      "ICSP-GND": [
+        0.01985,
+        0.01878,
+        0.00254
+      ]
+    },
+    "source_bytes": 2590316,
+    "optimization": "Meshopt compressed, WebP textures max 512px, simplified for interactive preview"
+  },
+  {
+    "id": "buzzer",
+    "name": "12 mm active piezo buzzer (5 V)",
+    "aliases": [
+      "piezo-buzzer",
+      "active-buzzer"
+    ],
+    "category": "component",
+    "units": "m",
+    "frame": "bob",
+    "version": 1,
+    "dims_mm": [
+      12.76,
+      15.23,
+      16.66
+    ],
+    "file": "parts/buzzer.glb",
+    "bytes": 30352,
+    "tris": 10200,
+    "source_url": "numpy lathe model library/src/build_buzzer.py to the TMB12A05 / generic 12095 active buzzer outline (12.0 x 9.5 mm can, 2 mm sound hole, 0.6 mm pins on 7.6 mm, + pin the longer)",
+    "license": "original model, same license as this repo",
+    "frame_note": "GLB metres, Y up, origin bottom-centre; set down pins first, so it leans: resting on the pin tips and the rim of its base, top (sound hole, sticker) facing up and toward -Z; pins along X, + at +X",
+    "approx_note": "the seal sticker is a plain ring with a + (real ones carry maker text)",
+    "anchors_note": "+ / - = pin tips (+ is the longer pin, under the + on the sticker); the pins lean, so a ray straight down from 1 mm above a tip meets the pin wall 0.4 mm above the tip",
+    "anchors": {
+      "+": [
+        0.004903,
+        0.00015,
+        -0.008196
+      ],
+      "-": [
+        -0.002772,
+        0.00015,
+        -0.007005
+      ]
+    },
+    "source_bytes": 190140,
+    "optimization": "Meshopt compressed, WebP textures max 512px, simplified for interactive preview"
+  },
+  {
+    "id": "hc-sr501",
+    "name": "HC-SR501 PIR motion sensor (white Fresnel dome)",
+    "aliases": [
+      "pir",
+      "pir-sensor"
+    ],
+    "category": "sensor",
+    "units": "m",
+    "frame": "bob",
+    "version": 1,
+    "dims_mm": [
+      32.0,
+      24.5,
+      24.0
+    ],
+    "body_dims_mm": [
+      32.0,
+      16.1,
+      24.0
+    ],
+    "file": "parts/hc-sr501.glb",
+    "bytes": 349756,
+    "tris": 63933,
+    "source_url": "build123d model library/src/hc_sr501.py to the common HC-SR501 figures (PCB 32 x 24 mm, 2 mm mounting holes 28 mm apart, 23 mm lens, ~14.5 mm lens height; 3-pin VCC/OUT/GND, retrigger jumper H/L, Sx/Tx trimmers, BISS0001, HT7133) + Fresnel dome generated as geometry in library/src/build_hc_sr501.py (pole cap + 5 staggered rings of 6/10/14/16/18 flat-ish lenslets with moulded grooves) + KiCad 3D library https://gitlab.com/kicad/libraries/kicad-packages3D (PinHeader 2.54 mm pins, SOIC-16, R/C 0805, CP_Radial_D8.0mm scaled to the 6.3 mm and 5 mm cans); step.parts cache has no HC-SR501; board maps (both faces) generated by build_hc_sr501.py",
+    "license": "KiCad 3D models CC-BY-SA 4.0 with the KiCad exception; original model, maps and scripts: repo license",
+    "frame_note": "GLB metres, Y up, origin bottom-centre (header pin tips at y=0); resting dome up: lens on +Y (dome top y=0.02464 m, board top y=0.01014 m), components and the straight 3-pin header on the underside pointing -Y; header near the +Z board edge, from -X to +X: GND, OUT, VCC; retrigger jumper at the +X/+Z corner; trimmers toward -Z",
+    "approx_note": "No maker CAD or layout file exists for this clone board: outline, holes, lens size and part set follow the common module; component positions, pin order along the header (VCC/OUT/GND as silk-printed here), traces and the lenslet count are illustrative. The PIR element under the opaque lens is not modelled.",
+    "anchors_note": "VCC/OUT/GND = tip of each straight header pin (pointing -Y, on the mat), ray-cast 0.0 mm to the gold pin",
+    "anchors": {
+      "VCC": [
+        0.00254,
+        -0.0,
+        0.0096
+      ],
+      "OUT": [
+        0.0,
+        -0.0,
+        0.0096
+      ],
+      "GND": [
+        -0.00254,
+        -0.0,
+        0.0096
+      ]
+    },
+    "source_bytes": 2272248,
+    "optimization": "Meshopt compressed, WebP textures max 512px, simplified for interactive preview"
+  },
+  {
+    "id": "led-5mm",
+    "name": "5 mm red LED (through-hole, T-1 3/4)",
+    "aliases": [
+      "led",
+      "led-red"
+    ],
+    "category": "component",
+    "units": "m",
+    "frame": "bob",
+    "version": 1,
+    "dims_mm": [
+      35.47,
+      5.98,
+      5.45
+    ],
+    "file": "parts/led-5mm.glb",
+    "bytes": 141820,
+    "tris": 76193,
+    "source_url": "build123d model library/src/build_led_5mm.py to the standard 5 mm LED outline (Kingbright L-53 / Cree C503 datasheets: 5.0 mm lens, 5.8 x 1.0 mm flange with the cathode flat, 8.6 mm tall, 0.5 mm square leads on 2.54 mm, anode lead the longer)",
+    "license": "original model, same license as this repo",
+    "frame_note": "GLB metres, Y up, origin bottom-centre; lying on its side as put down: lens axis along +X (dome at +X, legs toward -X), legs side by side in the XZ plane, resting on the flange rim and the anode tip",
+    "approx_note": "lead-frame shape inside the epoxy (anvil, cup, post, bond wire) is the typical layout, not one maker's drawing; bond wire drawn 44 um thick so it reads",
+    "anchors_note": "anode / cathode = top of each leg 0.3 mm from its tip (anode is the longer leg; cathode is on the flat side of the flange)",
+    "anchors": {
+      "anode": [
+        -0.017434,
+        0.000527,
+        -0.001095
+      ],
+      "cathode": [
+        -0.015842,
+        0.000683,
+        0.001445
+      ]
+    },
+    "source_bytes": 944368,
+    "optimization": "Meshopt compressed, WebP textures max 512px, simplified for interactive preview"
+  },
+  {
+    "id": "potentiometer",
+    "name": "10k rotary potentiometer (9 mm, knurled shaft)",
+    "aliases": [
+      "pot",
+      "potentiometer-10k"
+    ],
+    "category": "component",
+    "units": "m",
+    "frame": "bob",
+    "version": 1,
+    "dims_mm": [
+      9.7,
+      23.5,
+      11.8
+    ],
+    "file": "parts/potentiometer.glb",
+    "bytes": 63344,
+    "tris": 29384,
+    "source_url": "build123d model library/src/build_potentiometer.py to the Bourns PTV09A-4 (vertical, knurled shaft) datasheet outline: 9.7 x 11.0 mm body, 6.8 mm to the top of the collar, 6.0 mm shaft 20 mm above the seating plane, 18-tooth knurl with slot, pins on 2.5 mm, frame lugs 3.5 mm long",
+    "license": "original model, same license as this repo",
+    "frame_note": "GLB metres, Y up, origin bottom-centre (pin and lug tips at y=0, seating plane at y=0.0035); standing upright on its pins, shaft up (+Y); the three pins are in a row on the +Z side",
+    "approx_note": "housing detail, lug shape and knurl tooth form are typical of 9 mm pots, not one maker's drawing; no resistance marking drawn",
+    "anchors_note": "1 / wiper / 3 = pin tips, left to right seen from the pin side (-X to +X); wiper is the centre pin (pin 2)",
+    "anchors": {
+      "1": [
+        -0.0025,
+        0.0,
+        0.0057
+      ],
+      "wiper": [
+        0.0,
+        0.0,
+        0.0057
+      ],
+      "3": [
+        0.0025,
+        0.0,
+        0.0057
+      ]
+    },
+    "source_bytes": 388528,
+    "optimization": "Meshopt compressed, WebP textures max 512px, simplified for interactive preview"
+  },
+  {
+    "id": "relay-module",
+    "name": "1-channel 5 V relay module (Songle SRD-05VDC-SL-C, opto-isolated, blue 50 x 26 mm board)",
+    "aliases": [
+      "relay",
+      "relay-1ch"
+    ],
+    "category": "driver",
+    "units": "m",
+    "frame": "bob",
+    "version": 1,
+    "dims_mm": [
+      50.0,
+      20.3,
+      26.0
+    ],
+    "file": "parts/relay-module.glb",
+    "bytes": 218424,
+    "tris": 24386,
+    "source_url": "Assembled by library/src/build_relay_module.py: original build123d geometry (library/src/relay_module_custom.py: PCB with 3 mm holes, Songle SRD relay shell 19 x 15.5 x 15.3 mm with vent nib and blades, KF301-style 5.0 mm 3-way screw terminal with rising-clamp cages and combi screws, PC817 DIP-4, solder fillets) placed by library/src/relay_module_layout.py + KiCad 3D library https://gitlab.com/kicad/libraries/kicad-packages3D (PinHeader_1x01_P2.54mm_Vertical x3, SOT-23, R_0805, LED_0805, D_SMA; cached tessellations) + original maps from library/src/relay_module_tex.py (4K board top: blue mask, copper under mask, HASL pads, silkscreen NO/COM/NC, VCC/GND/IN; relay pad print; PC817 marking). The step.parts 'relay_module_1ch' entry is only an envelope and was not used. Board layout is a representative generic module, not a traced copy of one maker's board.",
+    "license": "KiCad 3D models: CC-BY-SA 4.0 with the KiCad library exception; custom geometry, textures and build scripts: original, same license as this repo. Part names (SONGLE SRD-05VDC-SL-C, PC817) appear only as plain marking text; no logos or approval marks drawn.",
+    "frame_note": "GLB metres, Y up, origin bottom-centre of the bbox (pin tails under the board); board top at y=0.00390 m; screw terminal at the -X end with wire entries facing -X (NC at -Z, COM, NO at +Z); relay in the middle; 3-pin header at the +X end (VCC at -Z, GND, IN at +Z)",
+    "anchors_note": "VCC/GND/IN = top of each 0.64 mm square header pin, 8.54 mm above the board (check_anchors ray-cast down: 0.0 mm to gold); NO/COM/NC = centre of each wire-entry opening on the terminal face, 3.6 mm above the board, the wire goes in along +X (ray-cast along +X: 6.4 mm free depth into the clamp)",
+    "anchors": {
+      "VCC": [
+        0.0215,
+        0.01244,
+        -0.00254
+      ],
+      "GND": [
+        0.0215,
+        0.01244,
+        0.0
+      ],
+      "IN": [
+        0.0215,
+        0.01244,
+        0.00254
+      ],
+      "NC": [
+        -0.0243,
+        0.0075,
+        -0.005
+      ],
+      "COM": [
+        -0.0243,
+        0.0075,
+        0.0
+      ],
+      "NO": [
+        -0.0243,
+        0.0075,
+        0.005
+      ]
+    },
+    "source_bytes": 1845480,
+    "optimization": "Meshopt compressed, WebP textures max 512px, simplified for interactive preview"
+  },
+  {
+    "id": "resistor",
+    "name": "220 ohm 1/4 W axial resistor (red red brown gold)",
+    "aliases": [
+      "resistor-220",
+      "resistor-axial"
+    ],
+    "category": "component",
+    "units": "m",
+    "frame": "bob",
+    "version": 1,
+    "dims_mm": [
+      62.32,
+      2.3,
+      2.3
+    ],
+    "file": "parts/resistor.glb",
+    "bytes": 145964,
+    "tris": 79104,
+    "source_url": "numpy lathe model library/src/build_resistor.py to the common 1/4 W carbon-film outline (Yageo CFR-25 / Stackpole CF14 datasheets: body 6.3 x 2.3 mm, 0.55 mm leads 28 mm each side); KiCad Resistor_THT R_Axial_DIN0207 is the same body with the leads bent for the board, so it was not used",
+    "license": "original model, same license as this repo",
+    "frame_note": "GLB metres, Y up, origin bottom-centre; lying on the mat as put down, body axis along X, first band (red) toward -X, gold tolerance band toward +X; the body touches the mat, the leads sit 0.9 mm above it",
+    "approx_note": "dog-bone profile and band positions are typical, band widths 0.6 mm; leads bowed 0.55 mm sideways",
+    "anchors_note": "1 / 2 = top of each lead 0.3 mm from its cut end (1 is the lead at the first-band end, -X; a resistor has no polarity)",
+    "anchors": {
+      "1": [
+        -0.03085,
+        0.001425,
+        0.000538
+      ],
+      "2": [
+        0.03085,
+        0.001425,
+        -0.000538
+      ]
+    },
+    "source_bytes": 1415504,
+    "optimization": "Meshopt compressed, WebP textures max 512px, simplified for interactive preview"
+  },
+  {
+    "id": "tactile-button",
+    "name": "6 x 6 mm tactile push button (through-hole, 5 mm)",
+    "aliases": [
+      "button",
+      "push-button",
+      "tact-switch"
+    ],
+    "category": "component",
+    "units": "m",
+    "frame": "bob",
+    "version": 1,
+    "dims_mm": [
+      7.2,
+      8.5,
+      6.0
+    ],
+    "file": "parts/tactile-button.glb",
+    "bytes": 134088,
+    "tris": 65764,
+    "source_url": "build123d model library/src/build_tactile_button.py to the Omron B3F-1000 / generic TS-1109 6 x 6 mm tact switch datasheet outline (6.0 x 6.0 x 3.4 mm body, 3.5 mm round plunger to 5.0 mm, legs on 6.5 x 4.5 mm, 3.5 mm long)",
+    "license": "original model, same license as this repo",
+    "frame_note": "GLB metres, Y up, origin bottom-centre (leg tips at y=0, seating plane at y=0.0035); standing on its four legs, plunger up (+Y); legs leave the +-X sides",
+    "approx_note": "cover emboss, side tabs and stake heads are typical of the part family, not one maker's drawing",
+    "anchors_note": "1..4 = leg tips. B3F numbering seen from above: 1 (-X,-Z) and 2 (+X,-Z) are one contact, 3 (-X,+Z) and 4 (+X,+Z) the other; pressing joins 1/2 to 3/4",
+    "anchors": {
+      "1": [
+        -0.00325,
+        0.0,
+        -0.00225
+      ],
+      "2": [
+        0.00325,
+        0.0,
+        -0.00225
+      ],
+      "3": [
+        -0.00325,
+        0.0,
+        0.00225
+      ],
+      "4": [
+        0.00325,
+        0.0,
+        0.00225
+      ]
+    },
+    "source_bytes": 879552,
+    "optimization": "Meshopt compressed, WebP textures max 512px, simplified for interactive preview"
+  }
+]

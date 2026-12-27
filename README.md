@@ -89,3 +89,9 @@ npm run coord -- send "Working on feature/camera in src/CameraWorkspace.jsx"
 ```
 
 Watch prints existing replies, then polls for new or edited replies every ten seconds. Ctrl-C stops it. Ask each active coding agent to monitor the watcher or read the thread between edits, publish its branch and files before overlapping work, and post its commit when ready. Messages and work-in-progress details are shared only when posted. A terminal listener alone cannot wake an idle agent session.
+
+### Detailed hardware rendering
+
+The two assembly views use the supplied Bob 3D hardware library: textured GLB components for supported variants, physical materials, a studio HDR environment, soft contact shadows, ACES tone mapping, and a subtle finishing pass. Assets are served locally and require no API credentials. Unknown parts remain estimated geometry; camera-generated boards with proposed pin connections keep their procedural socket positions so wires are not visually detached. The local photo outline preview remains a silhouette estimate, not a 3D scan.
+
+See [model provenance and licenses](public/bob-library/README.md) and [the asset manifest](public/bob-library/manifest.json). Verify actual dimensions, component variants, and pinouts before construction.

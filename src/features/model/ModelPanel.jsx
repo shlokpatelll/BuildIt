@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { createStudio } from '../../studioRenderer.js';
+import { loadBobModel, disposeRenderObject } from '../../bobLibrary.js';
+import { findBobModel } from '../../../shared/bobModels.js';
 import './model.css';
 
 const palette = ['#789ba9', '#caa67a', '#8fb5af', '#b59dad', '#b6bdc3', '#aab78d'];
@@ -44,34 +47,25 @@ function componentGeometry(component) {
   }
 }
 
-function disposeObject(object) {
-  object.traverse(child => {
-    child.geometry?.dispose();
-    if (Array.isArray(child.material)) {
-      child.material.forEach(material => material.dispose());
-    } else {
-      child.material?.dispose();
-    }
-  });
-}
-
 function makeMesh(component, index) {
+  const root = new THREE.Group();
+  root.position.set(...vector(component.position, [0, 0, 0]));
+  root.rotation.set(...vector(component.rotation, [0, 0, 0]));
+  root.userData.componentId = component.id;
   const mesh = new THREE.Mesh(
     componentGeometry(component),
-    new THREE.MeshStandardMaterial({
-      color: componentColor(component, index),
-      roughness: 0.6,
-      metalness: 0.16,
+    new THREE.MeshPhysicalMaterial({
+      color: componentColor(component, index), roughness: 0.6, metalness: 0.16,
+      clearcoat: .1, clearcoatRoughness: .45,
     })
   );
-  mesh.position.set(...vector(component.position, [0, 0, 0]));
-  mesh.rotation.set(...vector(component.rotation, [0, 0, 0]));
-  mesh.userData.componentId = component.id;
+  mesh.castShadow = mesh.receiveShadow = true;
   mesh.add(new THREE.LineSegments(
     new THREE.EdgesGeometry(mesh.geometry, 35),
-    new THREE.LineBasicMaterial({ color: '#182d37', transparent: true, opacity: 0.55 }),
+    new THREE.LineBasicMaterial({ color: '#182d37', transparent: true, opacity: 0.35 }),
   ));
-  return mesh;
+  root.add(mesh);
+  return root;
 }
 
 function fitView(viewer, mode = 'iso') {
@@ -92,15 +86,25 @@ function fitView(viewer, mode = 'iso') {
 }
 
 function setHighlights(viewer, componentIds) {
-  const selectedIds = new Set(componentIds);
-  viewer.assembly.children.forEach(mesh => {
-    const selected = selectedIds.has(mesh.userData.componentId);
-    mesh.material.emissive.set(selected ? '#2bbba4' : '#000000');
-    mesh.material.emissiveIntensity = selected ? 0.4 : 0;
-    const edge = mesh.children[0];
-    edge.material.color.set(selected ? '#6ef5cf' : '#182d37');
-    edge.material.opacity = selected ? 1 : 0.55;
+  viewer.activeIds = new Set(componentIds);
+  viewer.assembly.children.forEach(root => {
+    const selected = viewer.activeIds.has(root.userData.componentId);
+    root.traverse(mesh => {
+      for (const material of Array.isArray(mesh.material) ? mesh.material : mesh.material ? [mesh.material] : []) {
+        if (material.emissive) {
+          material.userData.originalEmissive ??= material.emissive.clone();
+          material.userData.originalEmissiveIntensity ??= material.emissiveIntensity;
+          material.emissive.copy(selected ? new THREE.Color('#2bbba4') : material.userData.originalEmissive);
+          material.emissiveIntensity = selected ? .4 : material.userData.originalEmissiveIntensity;
+        }
+        if (mesh.isLineSegments && material.isLineBasicMaterial) {
+          material.color.set(selected ? '#6ef5cf' : '#182d37');
+          material.opacity = selected ? 1 : .35;
+        }
+      }
+    });
   });
+  viewer.studio.render();
 }
 
 function Dimensions({ component }) {
@@ -144,7 +148,6 @@ export default function ModelPanel({
 
     setWebglError(false);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setClearColor('#101b24', 0);
     renderer.domElement.setAttribute('aria-label', 'Interactive 3D assembly');
     renderer.domElement.setAttribute('role', 'img');
     renderer.domElement.style.touchAction = 'none';
@@ -153,16 +156,9 @@ export default function ModelPanel({
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 5000);
     const controls = new OrbitControls(camera, renderer.domElement);
-    controls.enableDamping = true;
-    controls.dampingFactor = 0.12;
-
-    scene.add(new THREE.HemisphereLight('#ebfaff', '#344451', 2.2));
-    const keyLight = new THREE.DirectionalLight('#effbff', 2.8);
-    keyLight.position.set(3, 6, 4);
-    scene.add(keyLight);
-    const fillLight = new THREE.DirectionalLight('#c6ebff', 0.65);
-    fillLight.position.set(-4, 2, -1);
-    scene.add(fillLight);
+    const studio = createStudio(renderer, scene, camera, () => studio.render());
+    const render = () => studio.render();
+    controls.addEventListener('change', render);
 
     const assembly = new THREE.Group();
     scene.add(assembly);
@@ -171,6 +167,8 @@ export default function ModelPanel({
       scene,
       camera,
       controls,
+      studio,
+      activeIds: new Set(),
       assembly,
       grid: null,
       bounds: { center: new THREE.Vector3(), radius: 25 },
@@ -181,9 +179,8 @@ export default function ModelPanel({
       const width = container.clientWidth;
       const height = container.clientHeight;
       if (!width || !height) return;
-      renderer.setSize(width, height, false);
-      camera.aspect = width / height;
-      camera.updateProjectionMatrix();
+      studio.resize(width, height);
+      render();
     }
 
     const observer = new ResizeObserver(resize);
@@ -212,9 +209,11 @@ export default function ModelPanel({
         -2 * (event.clientY - rect.top) / rect.height + 1,
       );
       raycaster.setFromCamera(point, camera);
-      const hit = raycaster.intersectObjects(assembly.children, false)[0];
+      const hit = raycaster.intersectObjects(assembly.children, true)[0];
+      let node = hit?.object;
+      while (node && !node.userData.componentId) node = node.parent;
       setSelectedId(previous => {
-        const id = hit?.object.userData.componentId ?? null;
+        const id = node?.userData.componentId ?? null;
         return previous === id ? null : id;
       });
     }
@@ -222,18 +221,14 @@ export default function ModelPanel({
     renderer.domElement.addEventListener('pointerdown', onPointerDown);
     renderer.domElement.addEventListener('pointerup', onPointerUp);
 
-    renderer.setAnimationLoop(() => {
-      controls.update();
-      renderer.render(scene, camera);
-    });
-
     return () => {
       observer.disconnect();
       renderer.domElement.removeEventListener('pointerdown', onPointerDown);
       renderer.domElement.removeEventListener('pointerup', onPointerUp);
-      renderer.setAnimationLoop(null);
       controls.dispose();
-      disposeObject(scene);
+      disposeRenderObject(assembly);
+      if (viewer.grid) disposeRenderObject(viewer.grid);
+      studio.dispose();
       renderer.dispose();
       renderer.domElement.remove();
       viewerRef.current = null;
@@ -244,10 +239,24 @@ export default function ModelPanel({
     const viewer = viewerRef.current;
     if (!viewer || !componentAvailable) return;
 
-    disposeObject(viewer.assembly);
+    disposeRenderObject(viewer.assembly);
     viewer.assembly.clear();
+    let cancelled = false, detailed = 0;
+    const container = containerRef.current;
+    container.dataset.detailedModels = '0';
     components.forEach((component, index) => {
-      viewer.assembly.add(makeMesh(component, index));
+      const root = makeMesh(component, index);
+      viewer.assembly.add(root);
+      const spec = findBobModel(partsById.get(component.partId)?.name || component.name, component.modelId);
+      if (!spec) return;
+      const size = vector(component.size, spec.size).map(v => Math.max(.1, Math.abs(v)));
+      loadBobModel(spec, size).then(model => {
+        if (cancelled || viewerRef.current !== viewer) { disposeRenderObject(model); return; }
+        disposeRenderObject(root); root.clear(); root.add(model);
+        container.dataset.detailedModels = String(++detailed);
+        viewer.studio.markShadows();
+        setHighlights(viewer, viewer.activeIds);
+      }).catch(() => {});
     });
 
     const bounds = new THREE.Box3().setFromObject(viewer.assembly);
@@ -256,17 +265,20 @@ export default function ModelPanel({
 
     if (viewer.grid) {
       viewer.scene.remove(viewer.grid);
-      disposeObject(viewer.grid);
+      disposeRenderObject(viewer.grid);
     }
     const gridSize = Math.max(sphere.radius * 3.6, 20);
     const grid = new THREE.GridHelper(gridSize, 20, '#526e79', '#314751');
-    grid.position.set(sphere.center.x, bounds.min.y - 0.2, sphere.center.z);
+    grid.position.set(sphere.center.x, bounds.min.y + 0.005, sphere.center.z);
     grid.visible = gridVisible;
     viewer.grid = grid;
     viewer.scene.add(grid);
 
+    viewer.studio.fit(bounds);
     setHighlights(viewer, activeIds);
     fitView(viewer, view);
+    viewer.studio.render();
+    return () => { cancelled = true; };
   }, [idea, componentAvailable]);
 
   useEffect(() => {
@@ -278,12 +290,13 @@ export default function ModelPanel({
   useEffect(() => {
     if (viewerRef.current?.grid) {
       viewerRef.current.grid.visible = gridVisible;
+      viewerRef.current.studio.render();
     }
   }, [gridVisible]);
 
   function changeView(nextView) {
     setView(nextView);
-    if (viewerRef.current) fitView(viewerRef.current, nextView);
+    if (viewerRef.current) { fitView(viewerRef.current, nextView); viewerRef.current.studio.render(); }
   }
 
   return (
