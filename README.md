@@ -46,6 +46,14 @@ Open [http://localhost:3001](http://localhost:3001). Start the desk camera or op
 
 Copy `.env.example` to `.env`, set `ANTHROPIC_API_KEY` to a key from the Claude organization you want billed, and restart the server. Each press of **Design project** sends one JPEG frame to Anthropic's `claude-opus-5-6` model. Claude identifies the inventory, proposes a project, and specifies its assembled geometry, material finishes and markings. The viewer shows the result with contact shadows and estimated dimensions.
 
+### Work without API keys
+
+- **Estimate outline** makes a local, interactive silhouette extrusion from a camera frame or uploaded photo. It does not identify parts or measure real depth.
+- **Manual workspace** lets you add, edit, and remove hardware, generate two approximate layouts, select a design, and inspect its step-by-step assembly plan. Local commands can resize, move, or remove named components. Use the microphone where Web Speech Recognition is supported, or type the command.
+- After a successful Claude design, **Plan this inventory** imports the reported part names and quantities into the editable manual workspace. Confirm the inferred inventory and enter real dimensions before building; the manual layouts are generated separately from the Claude geometry.
+
+The local tools use estimated geometry, not verified mechanical fits or electrical connections. Automated visual identification and open-ended AI design through the manual workspace still require the optional OpenAI API key. The camera design button still uses the configured Anthropic API.
+
 ## Development
 
 Run `npm run server` and `npm run dev` in separate terminals for the backend and live-reloading frontend. The [implementation contract](docs/implementation-contract.md) describes the shared data formats used by the independently developed features.
@@ -66,4 +74,4 @@ npx playwright install chromium
 npm run test:browser
 ```
 
-The browser test starts isolated local servers, verifies the missing-key error, uploads a synthetic part image, checks rendering and orbit controls using a mocked Claude response, and captures a frame from a simulated camera. It makes no real Anthropic API calls. Set `CHROMIUM_EXECUTABLE` to an existing compatible browser executable if needed. Real hardware and live Claude output must still be verified separately with your own camera and account.
+The browser test starts isolated local servers, verifies the missing-key error and local outline, tests manual inventory editing, local layouts, assembly progress and typed/simulated voice revisions, then checks rendering, orbit controls, camera capture and inventory import using a mocked Claude response. It makes no real Anthropic API calls. Set `CHROMIUM_EXECUTABLE` to an existing compatible browser executable if needed. Real hardware and live Claude output must still be verified separately with your own camera and account.

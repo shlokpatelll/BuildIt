@@ -36,7 +36,7 @@ async function startServer(t, mockProvider) {
   throw new Error('Server did not start');
 }
 
-test('photo, camera, reconstruction, and WebGL orbit workflow', { timeout: 60000 }, async t => {
+test('camera, outline, manual planning, voice revisions, and Claude project workflow', { timeout: 60000 }, async t => {
   const browser = await chromium.launch({
     executablePath: process.env.CHROMIUM_EXECUTABLE || undefined,
     args: [
@@ -51,6 +51,19 @@ test('photo, camera, reconstruction, and WebGL orbit workflow', { timeout: 60000
   });
   t.after(() => browser.close());
   const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, permissions: ['camera'] });
+  // Simulate the browser's speech recognition result; no microphone or speech service is contacted.
+  await page.addInitScript(() => {
+    window.SpeechRecognition = class {
+      start() {
+        setTimeout(() => {
+          this.onresult?.({ results: [{ 0: { transcript: 'move motor right' }, isFinal: true }] });
+          this.onend?.();
+        }, 30);
+      }
+      stop() { this.onend?.(); }
+      abort() {}
+    };
+  });
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   const upload = async () => {
@@ -72,10 +85,46 @@ test('photo, camera, reconstruction, and WebGL orbit workflow', { timeout: 60000
   await page.locator('[role=alert]').waitFor();
   assert.match(await page.locator('[role=alert]').innerText(), /ANTHROPIC_API_KEY/);
 
+  await page.getByRole('button', { name: 'Estimate outline' }).click();
+  await page.getByRole('heading', { name: /Local outline/ }).waitFor();
+  await page.locator('.canvas canvas').waitFor();
+  assert.equal(await page.locator('[role=alert]').count(), 0);
+  await page.getByRole('button', { name: 'Manual workspace' }).click();
+  await page.getByRole('button', { name: 'Load example hardware' }).click();
+  await page.getByRole('button', { name: 'Add part', exact: true }).click();
+  await page.getByLabel('Name', { exact: true }).fill('Test washer');
+  await page.locator('form.desk-part-form').getByRole('button', { name: 'Add part' }).click();
+  await page.getByRole('heading', { name: 'Test washer' }).waitFor();
+  await page.getByRole('button', { name: 'Edit Test washer' }).click();
+  await page.getByLabel('Quantity', { exact: true }).fill('2');
+  await page.getByRole('button', { name: 'Save changes' }).click();
+  await page.getByRole('heading', { name: 'Test washer' }).waitFor();
+  await page.getByRole('button', { name: 'Remove Test washer' }).click();
+  await page.getByRole('button', { name: 'Generate ideas' }).click();
+  await page.locator('.idea-card.active').waitFor();
+  await page.locator('.hw-model__canvas canvas').waitFor();
+  await page.getByRole('button', { name: 'Complete & next' }).click();
+  assert.equal(await page.getByRole('progressbar', { name: 'Assembly progress' }).getAttribute('aria-valuenow'), '1');
+  await page.getByPlaceholder('Ask or change something…').fill('make base wider');
+  const revision = page.waitForResponse(resp => resp.url().endsWith('/api/revise'));
+  await page.getByRole('button', { name: 'Send command' }).click();
+  assert.equal((await revision).status(), 200);
+  await page.getByText('Revised layout: make base wider.', { exact: false }).waitFor();
+  const voiceRevision = page.waitForResponse(resp => resp.url().endsWith('/api/revise'));
+  await page.getByRole('button', { name: 'Speak a command' }).click();
+  assert.equal((await voiceRevision).status(), 200);
+  await page.getByText('Revised layout: move motor right.', { exact: false }).waitFor();
+  await page.getByRole('button', { name: 'Camera design' }).click();
+  await page.getByRole('button', { name: 'Manual workspace' }).click();
+  await page.getByText('Revised layout: move motor right.', { exact: false }).waitFor();
+
   const configured = await startServer(t, true);
   await page.goto(configured);
   await upload();
   assert.equal((await reconstruct()).status(), 200);
+  const connections = page.getByLabel('Proposed pin connections');
+  await connections.waitFor();
+  assert.match(await connections.innerText(), /Verify module pinout/);
   const canvas = page.locator('.canvas canvas');
   await canvas.waitFor();
   await page.waitForFunction(() => document.querySelector('.canvas canvas')?.width > 100);
@@ -96,5 +145,10 @@ test('photo, camera, reconstruction, and WebGL orbit workflow', { timeout: 60000
   await page.getByRole('button', { name: 'Design project', exact: true }).waitFor();
   await page.getByRole('button', { name: 'Stop camera' }).click();
   assert.ok(await page.getByRole('button', { name: 'Start camera' }).isVisible());
+  await page.getByRole('button', { name: 'Plan this inventory' }).click();
+  await page.getByRole('heading', { name: 'Kit' }).waitFor();
+  await page.getByRole('button', { name: 'Generate ideas' }).click();
+  await page.locator('.idea-card.active').waitFor();
+  await page.locator('.hw-model__canvas canvas').waitFor();
   assert.deepEqual(errors, []);
 });
