@@ -3,7 +3,7 @@
 </p>
 
 <h1 align="center">BuildIt</h1>
-<p align="center"><b>ur desktop hardware planner</b></p>
+<p align="center"><b>your desktop hardware planner</b></p>
 
 Turn the hardware on your desk into a project you can build. BuildIt identifies components from a camera or photo, proposes a design, renders an interactive 3D assembly, and walks you through the build.
 
