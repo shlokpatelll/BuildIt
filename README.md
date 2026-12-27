@@ -1,0 +1,33 @@
+# Hardware Project Builder
+
+An interactive assistant for building physical projects with the hardware you already have on your desk.
+
+Point a live camera at your parts, explore what you could build, and turn an idea into a 3D model. Talk to the assistant to change the design, then follow a step-by-step plan to assemble it in the real world.
+
+## Core capabilities
+
+| Capability | Purpose |
+| --- | --- |
+| [Live desk feed](docs/capabilities/live-desk-feed.md) | Observe the workspace and track changes as parts are added, moved, or removed. |
+| [Part identification and reasoning](docs/capabilities/part-identification.md) | Understand the available parts, their properties, and how they might work together. |
+| [Project ideas](docs/capabilities/project-ideas.md) | Suggest things the builder could make using the available hardware. |
+| [3D model generation](docs/capabilities/3d-model-generation.md) | Construct a visual, editable 3D model of the proposed build. |
+| [Voice interaction](docs/capabilities/voice-interaction.md) | Let the builder describe ideas, change a design, and ask questions naturally. |
+| [Build planning](docs/capabilities/build-planning.md) | Translate the selected design into actionable assembly steps. |
+
+## How the experience fits together
+
+1. The builder points a camera at the workspace.
+2. The assistant identifies the parts and creates an inventory of the available hardware.
+3. The builder describes a goal or asks for ideas based on the inventory.
+4. The assistant proposes a project and constructs a 3D model showing how it would fit together.
+5. The builder talks through changes and sees the model update.
+6. The assistant produces a step-by-step build plan based on the accepted design.
+
+The inventory, current project design, and assembly plan should stay connected throughout the experience.
+
+## First end-to-end prototype
+
+The first prototype should demonstrate one complete build with a small set of recognizable parts. It should identify the parts from a camera feed, propose a suitable project, generate and display a 3D model, revise it through a voice request, and generate an updated assembly plan.
+
+The capability documents describe the intended product behavior. The choice of camera hardware, AI models, 3D representation, and application stack is open.
