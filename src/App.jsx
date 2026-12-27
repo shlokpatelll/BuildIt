@@ -10,7 +10,7 @@ export default function App() {
   const [live, setLive] = useState(false);
   const [starting, setStarting] = useState(false);
   const [image, setImage] = useState('');
-  const [parts, setParts] = useState(null);
+  const [project, setProject] = useState(null);
   const [error, setError] = useState('');
   useEffect(() => () => stream.current?.getTracks().forEach(track => track.stop()), []);
   useEffect(() => () => { if (image) URL.revokeObjectURL(image); }, [image]);
@@ -48,25 +48,25 @@ export default function App() {
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error);
-      setParts(result.parts);
+      setProject(result);
     } catch (e) { setError(e.message); } finally { setBusy(false); }
   }
   return <main>
-    <header><strong>Hardware Project Builder</strong><span>Reconstruction</span></header>
+    <header><strong>Hardware Project Builder</strong><span>Project design</span></header>
     <section className="panes">
       <article><h2>Camera feed <small>{live ? 'Live' : image ? 'Photo' : 'Offline'}</small></h2>
         <div className="stage input"><video hidden={!live} ref={video} muted playsInline />
           {image && <img src={image} ref={photo} alt="Source for reconstruction" onError={() => setError('Choose a readable image file.')} />}
-          {!image && !live && <div className="placeholder"><b>Frame your part</b><p>Use a plain, contrasting background.</p></div>}
+          {!image && !live && <div className="placeholder"><b>Show your available parts</b><p>Use a plain, contrasting background.</p></div>}
         </div>
         <footer><button onClick={camera} disabled={starting || busy}>{starting ? 'Starting…' : live ? 'Stop camera' : 'Start camera'}</button>
           <button disabled={starting || busy} onClick={() => file.current.click()}>Open photo</button>
-          <input hidden type="file" accept="image/*" ref={file} onChange={e => { const f = e.target.files[0]; if (f) { stop(); setImage(URL.createObjectURL(f)); setParts(null); setError(''); } e.target.value = ''; }} /></footer>
+          <input hidden type="file" accept="image/*" ref={file} onChange={e => { const f = e.target.files[0]; if (f) { stop(); setImage(URL.createObjectURL(f)); setProject(null); setError(''); } e.target.value = ''; }} /></footer>
       </article>
-      <article><h2>3D model <small>Claude Opus 5.6</small></h2><div className="stage output">
-        <Preview parts={parts} onError={setError} />
-        {!parts && <div className="placeholder"><b>Model preview</b><p>Reconstruct a frame to inspect its shape.</p></div>}
-      </div><footer><button className="primary" disabled={busy || starting || (!live && !image)} onClick={capture}>{busy ? 'Modeling…' : 'Reconstruct'}</button>{parts && <small>Drag to rotate</small>}</footer></article>
+      <article className="design"><h2>{project?.title || 'Assembled project'} <small>Claude Opus 5.6</small></h2><div className="stage output">
+        <Preview parts={project?.parts} onError={setError} />
+        {!project && <div className="placeholder"><b>Model preview</b><p>Generate a project to see how your parts fit together.</p></div>}
+      </div>{project && <div className="brief"><p>{project.summary}</p><small>{project.inventory.map(i => i.quantity + ' × ' + i.name).join(' · ')}</small></div>}<footer><button className="primary" disabled={busy || starting || (!live && !image)} onClick={capture}>{busy ? 'Modeling…' : 'Design project'}</button>{project && <small>Drag to rotate</small>}</footer></article>
     </section>{error && <div role="alert">{error}</div>}
   </main>;
 }

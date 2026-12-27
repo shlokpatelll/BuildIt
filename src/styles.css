@@ -25,3 +25,7 @@ button:disabled{opacity:.5;cursor:default}
 [role=alert]{padding:6px 14px;font-size:13px;color:#813726}
 @media(max-width:600px) and (orientation:portrait){.panes{grid-template-columns:1fr;grid-template-rows:1fr 1fr}article+article{border-left:0;border-top:1px solid #c7cfc7}header{padding:9px 12px}h2{margin-bottom:5px}footer{padding-top:5px}}
 @media(max-height:420px){header{padding:5px 12px}article{padding:6px}h2{margin-bottom:4px}footer{padding-top:4px}button{padding:5px 10px}}
+.design{grid-template-rows:auto minmax(0,1fr) auto auto}
+.design .stage{grid-row:2}
+.design footer{grid-row:4}
+.brief{padding-top:6px}.brief p{font-size:13px;margin:0 0 2px}.brief small{font-size:11px}
