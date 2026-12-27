@@ -13,6 +13,24 @@ export function surface(part) {
     ctx.fillStyle = i % 2 ? 'rgba(255,255,255,.085)' : 'rgba(0,0,0,.09)';
     ctx.fillRect(noise() * 256, noise() * 256, grain ? 8 + noise() * 80 : 2, 1);
   }
+  if (part.finish === 'wood') {
+    ctx.strokeStyle = 'rgba(77,38,12,.16)';
+    for (let y=0; y<256; y+=4) {
+      ctx.beginPath(); ctx.moveTo(0,y);
+      ctx.bezierCurveTo(90,y+14*Math.sin(y*.04),150,y-12,256,y+3);
+      ctx.stroke();
+    }
+  } else if (part.finish === 'rubber' || part.finish === 'plastic') {
+    // Fine molded stipple; rubber scatters more light than a plastic shell.
+    for (let i=0;i<4500;i++) {
+      ctx.fillStyle = 'rgba(0,0,0,' + (part.finish === 'rubber' ? '.12' : '.045') + ')';
+      ctx.fillRect(noise()*256,noise()*256,1,2);
+    }
+  } else if (part.finish === 'pcb') {
+    // Subtle woven laminate beneath the solder mask.
+    ctx.fillStyle='rgba(214,223,171,.045)';
+    for(let i=0;i<256;i+=5) { ctx.fillRect(i,0,1,256); ctx.fillRect(0,i,256,1); }
+  }
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
   return new THREE.MeshStandardMaterial({ map: texture, bumpMap: texture, bumpScale: 0.025,

@@ -48,7 +48,7 @@ test('invalid image is rejected before sending it to the provider', async t => {
 test('valid provider geometry is returned and request uses JPEG and configured model', async t => {
   const mock = provider(t, Response.json({ content: [{ type: 'text', text: JSON.stringify({ ...project, parts: [part] }) }] }));
   const result = await call({ image });
-  assert.deepEqual(result, { status: 200, body: { ...project, parts: [part] } });
+  assert.deepEqual(result, { status: 200, body: { ...project, parts: [part], wires: [] } });
   const [url, options] = mock.mock.calls[0].arguments;
   assert.equal(url, 'https://api.anthropic.com/v1/messages');
   const sent = JSON.parse(options.body);

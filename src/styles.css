@@ -29,3 +29,4 @@ button:disabled{opacity:.5;cursor:default}
 .design .stage{grid-row:2}
 .design footer{grid-row:4}
 .brief{padding-top:6px}.brief p{font-size:13px;margin:0 0 2px}.brief small{font-size:11px}
+.brief select{max-width:100%;display:block;margin-top:4px;color:inherit}

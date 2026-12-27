@@ -15,5 +15,5 @@ globalThis.fetch = async (url, options) => {
   assert.equal(body.model, 'claude-opus-5-6');
   assert.equal(image.source.media_type, 'image/jpeg');
   assert.ok(image.source.data.length > 100);
-  return Response.json({ content: [{ type: 'text', text: JSON.stringify({ title: 'Controller mount', summary: 'A compact assembly.', inventory: [{name:'Kit', quantity:1}], parts: geometry.map(p => ({...p, source:'Kit', finish:'metal', label:'CTRL', labelFace:'top'})) }) }] });
+  return Response.json({ content: [{ type: 'text', text: JSON.stringify({ title: 'Controller mount', summary: 'A compact assembly.', inventory: [{name:'Kit', quantity:1}], parts: geometry.map((p,i) => ({...p, shape: ['breadboard','headerBoard','profile'][i], outline:[[-.5,-.5],[.5,-.4],[.4,.5],[-.5,.45]], id:'b'+i, rows:15, rails:true, source:'Kit', finish:'pcb', label:'', labelFace:'top'})), wires:[{from:'b1:L1',to:'b0:E12',color:'#ff3010',note:'Verify module pinout'}] }) }] });
 };

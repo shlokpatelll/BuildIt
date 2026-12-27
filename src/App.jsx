@@ -38,18 +38,24 @@ export default function App() {
       const h = source.videoHeight || source.naturalHeight;
       if (!w || !h) throw new Error('Wait for the image to load.');
       const canvas = document.createElement('canvas');
-      const scale = Math.min(1, 1280 / Math.max(w, h));
+      const scale = Math.min(1, 2048 / Math.max(w, h));
       canvas.width = Math.max(1, Math.round(w * scale)); canvas.height = Math.max(1, Math.round(h * scale));
       const ctx = canvas.getContext('2d');
       ctx.drawImage(source, 0, 0, canvas.width, canvas.height);
       const response = await fetch('/api/reconstruct', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ image: canvas.toDataURL('image/jpeg', 0.88) }),
+        body: JSON.stringify({ image: canvas.toDataURL('image/jpeg', 0.94) }),
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error);
       setProject(result);
     } catch (e) { setError(e.message); } finally { setBusy(false); }
+  }
+  function describeContact(endpoint) {
+    const [id, key] = endpoint.split(':');
+    const board = project.parts.find(p => p.id === id);
+    const marking = board?.pinLabels?.[key];
+    return [board?.source || id, key, marking].filter(Boolean).join(' ');
   }
   return <main>
     <header><strong>Hardware Project Builder</strong><span>Project design</span></header>
@@ -64,9 +70,9 @@ export default function App() {
           <input hidden type="file" accept="image/*" ref={file} onChange={e => { const f = e.target.files[0]; if (f) { stop(); setImage(URL.createObjectURL(f)); setProject(null); setError(''); } e.target.value = ''; }} /></footer>
       </article>
       <article className="design"><h2>{project?.title || 'Assembled project'} <small>Claude Opus 5.6</small></h2><div className="stage output">
-        <Preview parts={project?.parts} onError={setError} />
+        <Preview parts={project?.parts} wires={project?.wires} onError={setError} />
         {!project && <div className="placeholder"><b>Model preview</b><p>Generate a project to see how your parts fit together.</p></div>}
-      </div>{project && <div className="brief"><p>{project.summary}</p><small>{project.inventory.map(i => i.quantity + ' × ' + i.name).join(' · ')}</small></div>}<footer><button className="primary" disabled={busy || starting || (!live && !image)} onClick={capture}>{busy ? 'Modeling…' : 'Design project'}</button>{project && <small>Drag to rotate</small>}</footer></article>
+      </div>{project && <div className="brief"><p>{project.summary}</p><small>{project.inventory.map(i => i.quantity + ' × ' + i.name).join(' · ')}</small>{project.wires?.length > 0 && <select aria-label="Proposed pin connections" defaultValue=""><option value="">Inspect pin connections ({project.wires.length})</option>{project.wires.map((w,i) => <option key={i} value={i}>{describeContact(w.from)} → {describeContact(w.to)} · {w.note}</option>)}</select>}</div>}<footer><button className="primary" disabled={busy || starting || (!live && !image)} onClick={capture}>{busy ? 'Modeling…' : 'Design project'}</button>{project && <small>Drag to rotate</small>}</footer></article>
     </section>{error && <div role="alert">{error}</div>}
   </main>;
 }

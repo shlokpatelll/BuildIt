@@ -1,9 +1,12 @@
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { surface, marking } from './surfaces.js';
+import { boardDetails } from './boardDetails.js';
+import { contacts } from '../shared/boards.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
-export default function Preview({ parts, onError }) {
+export default function Preview({ parts, wires, onError }) {
   const host = useRef(null);
   useEffect(() => {
     if (!parts) return;
@@ -18,9 +21,18 @@ export default function Preview({ parts, onError }) {
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     const scene = new THREE.Scene();
     const group = new THREE.Group();
+    const terminals = new Map();
     for (const part of parts) {
       let geometry;
       switch (part.shape) {
+        case 'profile': {
+          const outline = new THREE.Shape(part.outline.map(([x,z]) => new THREE.Vector2(x,-z)));
+          geometry = new THREE.ExtrudeGeometry(outline,{depth:1,bevelEnabled:true,bevelSize:.008,bevelThickness:.015,bevelSegments:3});
+          geometry.translate(0,0,-.5); geometry.rotateX(-Math.PI/2); break;
+        }
+        case 'roundedBox': case 'headerBoard': case 'breadboard':
+          geometry = new RoundedBoxGeometry(...part.size, 3, Math.min(...part.size)*.14);
+          geometry.scale(...part.size.map(n => 1/n)); break;
         case 'sphere': geometry = new THREE.SphereGeometry(0.5, 64, 48); break;
         case 'cylinder': geometry = new THREE.CylinderGeometry(0.5, 0.5, 1, 96); break;
         case 'ring':
@@ -36,7 +48,26 @@ export default function Preview({ parts, onError }) {
       component.add(mesh);
       const decal = marking(part);
       if (decal) component.add(decal);
+      if (part.shape === 'breadboard' || part.shape === 'headerBoard') {
+        boardDetails(part, component);
+        component.updateMatrixWorld();
+        for (const [key, pos] of contacts(part)) {
+          terminals.set(part.id + ':' + key, component.localToWorld(new THREE.Vector3(...pos)));
+        }
+      }
       group.add(component);
+    }
+    for (const wire of wires || []) {
+      const start = terminals.get(wire.from), end = terminals.get(wire.to);
+      const distance = start.distanceTo(end);
+      if (distance < .001) continue;
+      const rise = Math.max(1, distance*.3);
+      const via = wire.via?.length ? wire.via.map(v => new THREE.Vector3(...v)) :
+        [.2,.8].map(t => start.clone().lerp(end,t).add(new THREE.Vector3(0,rise,0)));
+      const path = new THREE.CatmullRomCurve3([start,...via,end]);
+      const lead = new THREE.Mesh(new THREE.TubeGeometry(path,64,Math.min(.45, distance*.03),12,false),
+        new THREE.MeshStandardMaterial({color:wire.color,roughness:.54}));
+      lead.castShadow = true; group.add(lead);
     }
     const bounds = new THREE.Box3().setFromObject(group);
     group.position.sub(bounds.getCenter(new THREE.Vector3()));
@@ -73,6 +104,6 @@ export default function Preview({ parts, onError }) {
       light.shadow.dispose();
       renderer.dispose(); renderer.domElement.remove();
     };
-  }, [parts, onError]);
+  }, [parts, wires, onError]);
   return <div className="canvas" ref={host} aria-label="Interactive reconstructed model" />;
 }
