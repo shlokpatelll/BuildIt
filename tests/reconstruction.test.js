@@ -195,3 +195,53 @@ test('on-demand catalog downloads are restricted to a pinned KiCad source', asyn
   assert.throws(()=>measureVRML('<html>not a model</html>'));
   assert.equal(mock.mock.callCount(),1);
 });
+
+test('jumpers use exposed, unique sockets and enter along the rotated board normal', async () => {
+  const {routeWires} = await import('../shared/wireRouting.js');
+  const {contacts} = await import('../shared/boards.js');
+  const {Vector3, Euler} = await import('three');
+  const board = {shape:'catalog',modelId:'breadboard',id:'bb',size:[84,9.3,55],position:[8,5,3],rotation:[0,0,.2]};
+  const header = {shape:'headerBoard',id:'mcu',size:[15,2,34],rows:12,position:[90,5,3],rotation:[0,0,0]};
+  const wire = {from:'mcu:R2',to:'bb:a1',via:[[0,-100,0]]};
+  const [route] = routeWires([board,header], [wire]);
+  const hole = new Vector3(...contacts(board).get('a1')).applyEuler(new Euler(...board.rotation)).add(new Vector3(...board.position));
+  const normal = new Vector3(0,1,0).applyEuler(new Euler(...board.rotation));
+  const inserted = route.points.at(-1).clone().sub(hole);
+  assert.ok(inserted.dot(normal)<0);
+  assert.ok(inserted.clone().cross(normal).length()<1e-8);
+  assert.ok(route.points.at(-2).clone().sub(hole).normalize().dot(normal)>.99999);
+  assert.throws(()=>routeWires([board,header],[wire,{from:'mcu:L4',to:'bb:a1'}]),/occupy bb:a1/);
+  assert.throws(()=>routeWires([board,header],[{from:'mcu:R1',to:'mcu:R2'}]),/breadboard hole/);
+  const obstruction = {...part,size:[4,4,4],position:hole.toArray()};
+  assert.throws(()=>routeWires([board,header,obstruction],[wire]),/No clear cable path/);
+});
+
+test('a blocked breadboard design gets one layout correction before display', async t => {
+  useKey(t, 'test-placeholder');
+  const board = {...part, shape:'breadboard', size:[40,4,60], rows:20, id:'bb'};
+  const header = {...part, shape:'headerBoard', position:[50,0,0], rows:8, id:'mcu'};
+  const cover = {...part, position:[0,5,0], size:[40,5,60]};
+  const wire = {from:'mcu:R1',to:'bb:A1',note:'Signal',color:'#224466'};
+  let designs = 0;
+  t.mock.method(globalThis,'fetch', async (_, options) => {
+    const request = JSON.parse(options.body);
+    if (request.max_tokens === 4096) return asResponse({inventory:identified});
+    if (++designs === 2) assert.match(request.messages[0].content[1].text,/No clear cable path/);
+    return asResponse({...project,parts:designs===1?[board,header,cover]:[board,header],wires:[wire]});
+  });
+  const result = await call({image});
+  assert.equal(result.status,200);
+  assert.equal(designs,2);
+  assert.deepEqual(result.body.wires,[wire]);
+});
+
+test('build instructions reach design planning and stay out of parts identification', async t => {
+  const mock = provider(t, asResponse({...project, parts:[part]}));
+  const instruction = 'Build a stand for a humidity sensor.';
+  assert.equal((await call({image, instruction})).status, 200);
+  const prompts = mock.mock.calls.map(c => JSON.parse(c.arguments[1].body).messages[0].content);
+  assert.ok(!JSON.stringify(prompts[0]).includes(instruction));
+  assert.ok(prompts[1].some(block => block.text?.includes(instruction)));
+  assert.equal((await call({image, instruction:{}})).status, 400);
+  assert.equal(mock.mock.callCount(), 2);
+});

@@ -4,7 +4,7 @@ import { promisify } from 'node:util';
 import { setTimeout as sleep } from 'node:timers/promises';
 
 const gh = promisify(execFile);
-const repo = 'shlokpatelll/hardware-project-builder';
+const repo = 'shlokpatelll/BuildIt';
 const issue = 1;
 const thread = `https://github.com/${repo}/issues/${issue}`;
 const [mode = 'read', ...words] = process.argv.slice(2);

@@ -107,3 +107,7 @@ button:enabled { cursor:pointer; }
 #inventory-list select{width:100%;margin:8px 0}
 @keyframes arrive{from{opacity:.3;transform:translateY(4px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.action-copy{animation:none}}
+
+.build-goal {display:grid;gap:4px;font-size:14px;font-weight:600}
+.build-goal small {font-weight:400}
+.build-goal input {min-width:0;width:100%;border:2px solid var(--border);border-radius:5px;padding:6px 10px;font:inherit;font-weight:400;background:var(--secondary-background)}

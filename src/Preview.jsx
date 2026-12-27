@@ -6,7 +6,8 @@ import { renderSpec } from '../shared/catalog.js';
 import { loadCatalogModel, disposeRenderObject } from './bobLibrary.js';
 import { surface, marking } from './surfaces.js';
 import { boardDetails } from './boardDetails.js';
-import { contacts } from '../shared/boards.js';
+import { routeWires } from '../shared/wireRouting.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
@@ -30,7 +31,7 @@ export default function Preview({ parts, wires, onError, steps, stepIndex, repla
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     const scene = new THREE.Scene();
     const group = new THREE.Group();
-    const terminals = new Map();
+
     const candidates = [];
     const sourceCounts = new Map();
     for (const p of parts) sourceCounts.set(p.source, (sourceCounts.get(p.source) || 0) + 1);
@@ -68,10 +69,7 @@ export default function Preview({ parts, wires, onError, steps, stepIndex, repla
       if (decal) component.add(decal);
       if (part.shape === 'breadboard' || part.shape === 'headerBoard' || part.shape === 'catalog') {
         if(part.shape!=='catalog')boardDetails(part, component);
-        component.updateMatrixWorld();
-        for (const [key, pos] of contacts(part)) {
-          terminals.set(part.id + ':' + key, component.localToWorld(new THREE.Vector3(...pos)));
-        }
+
       }
       actors.push({ object: component, y:component.position.y });
       group.add(component);
@@ -80,17 +78,24 @@ export default function Preview({ parts, wires, onError, steps, stepIndex, repla
       if (spec && (part.modelId === spec.id || sourceCounts.get(part.source) === 1) &&
           part.shape !== 'breadboard' && !(isBoard && wired.has(part.id))) candidates.push({ part, spec, component });
     }
-    for (const wire of wires || []) {
-      const start = terminals.get(wire.from), end = terminals.get(wire.to);
-      if (!start || !end) { leads.push(null); continue; }
-      const distance = start.distanceTo(end);
-      if (distance < .001) { leads.push(null); continue; }
-      const rise = Math.max(1, distance*.3);
-      const via = wire.via?.length ? wire.via.map(v => new THREE.Vector3(...v)) :
-        [.2,.8].map(t => start.clone().lerp(end,t).add(new THREE.Vector3(0,rise,0)));
-      const path = new THREE.CatmullRomCurve3([start,...via,end]);
-      const lead = new THREE.Mesh(new THREE.TubeGeometry(path,64,Math.min(.45, distance*.03),12,false),
-        new THREE.MeshStandardMaterial({color:wire.color,roughness:.54}));
+    const routes = routeWires(parts, wires || []);
+    for (const [i, { points, radius }] of routes.entries()) {
+      const segments = [];
+      for (let j = 1; j < points.length; j++) {
+        const start = points[j-1], end = points[j];
+        if (start.distanceToSquared(end) < 1e-12) continue;
+        const metal = j === 1 || j === points.length-1;
+        const r = metal ? radius*.66 : radius;
+        const tube = new THREE.TubeGeometry(new THREE.LineCurve3(start,end), 8, r, 12, false);
+        segments.push(tube);
+        if (j < points.length-1) segments.push(new THREE.SphereGeometry(radius,12,8).translate(end.x,end.y,end.z));
+      }
+      const geometry = mergeGeometries(segments,true);
+      const insulation = new THREE.MeshStandardMaterial({color:wires[i].color,roughness:.54});
+      const pin = new THREE.MeshStandardMaterial({color:'#c6c9ca',metalness:.72,roughness:.3});
+      geometry.groups.forEach((g,k) => { g.materialIndex = k === 0 || k === segments.length-1 ? 1 : 0; });
+      segments.forEach(segment => segment.dispose());
+      const lead = new THREE.Mesh(geometry,[insulation,pin]);
       leads.push(lead); lead.castShadow = true; group.add(lead);
     }
     const bounds = new THREE.Box3().setFromObject(group);

@@ -39,6 +39,8 @@ export default function CameraWorkspace({ onManual, onImportInventory }) {
   const [image, setImage] = useState('');
   const [project, setProject] = useState(null);
   const [outline, setOutline] = useState(null);
+  const [buildGoal, setBuildGoal] = useState('');
+  const submittedGoal = useRef('');
   const [editing, setEditing] = useState(false);
   const [command, setCommand] = useState('');
   const [stepIndex, setStepIndex] = useState(null);
@@ -125,12 +127,14 @@ export default function CameraWorkspace({ onManual, onImportInventory }) {
     setBusy(true); setError('');
     try {
       const jpeg = revise ? sourceFrame.current : captureJpeg(live ? video.current : photo.current);
+      const instruction = revise ? submittedGoal.current : buildGoal.trim();
       const response = await fetch('/api/reconstruct', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ image: jpeg, ...(revise && { revision: { command, project } }) }),
+        body: JSON.stringify({ image: jpeg, ...(instruction && { instruction }), ...(revise && { revision: { command, project } }) }),
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error);
+      submittedGoal.current = instruction;
       sourceFrame.current = jpeg; setProject(result); setOutline(null); setEditing(false); setCommand('');
     } catch (e) { setError(e.message); } finally { setBusy(false); }
   }
@@ -148,6 +152,11 @@ export default function CameraWorkspace({ onManual, onImportInventory }) {
           {image && <img src={image} ref={photo} alt="Source for reconstruction" onError={() => setError('Choose a readable image file.')} />}
           {!image && !live && <div className="placeholder"><b>Add your hardware</b><p>Start the camera or open a photo of your parts.</p></div>}
         </div>
+        <label className="build-goal">
+          <span>What do you want to build? <small>(optional)</small></span>
+          <input value={buildGoal} onChange={e => setBuildGoal(e.target.value)} maxLength={2000}
+            disabled={busy} placeholder="E.g. a distance meter with a push button" />
+        </label>
         <footer>{cameras.length > 0 && <select aria-label="Camera source" value={cameraId} disabled={starting || busy} onChange={e=>{
           const id=e.target.value;
           if(live) camera(id,true); else setCameraId(id);

@@ -8,10 +8,11 @@
     "server": "node server/index.js",
     "build": "vite build",
     "start": "node server/index.js",
-    "test": "node --test tests/reconstruction.test.js",
+    "test": "node --test tests/reconstruction.test.js tests/workflow.test.js",
     "test:browser": "npm run build && node --test tests/browser.test.js",
     "coord": "node scripts/coordination.mjs",
-    "test:render": "npm run build && node --test tests/pathtracing.test.js"
+    "test:render": "npm run build && node --test tests/pathtracing.test.js",
+    "test:all": "npm test && npm run test:browser && npm run test:render"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
