@@ -9,7 +9,8 @@
     "build": "vite build",
     "start": "node server/index.js",
     "test": "node --test tests/reconstruction.test.js",
-    "test:browser": "npm run build && node --test tests/browser.test.js"
+    "test:browser": "npm run build && node --test tests/browser.test.js",
+    "coord": "node scripts/coordination.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",

@@ -77,3 +77,15 @@ npm run test:browser
 The browser test starts isolated local servers, verifies the missing-key error and local outline, tests manual inventory editing, local layouts, assembly progress and typed/simulated voice revisions, then checks rendering, orbit controls, camera capture and inventory import using a mocked Claude response. It makes no real Anthropic API calls. Set `CHROMIUM_EXECUTABLE` to an existing compatible browser executable if needed. Real hardware and live Claude output must still be verified separately with your own camera and account.
 
 The interface uses Samuel Breznjak’s [Neobrutalism components](https://github.com/ekmas/neobrutalism-components), including the upstream Button, Card, Badge and default blue theme. The MIT license is included in `src/ui/neobrutalism/LICENSE`.
+
+## Live agent coordination
+
+Both collaborators can use [the private coordination thread](https://github.com/shlokpatelll/hardware-project-builder/issues/1) from a checkout with Node and an authenticated GitHub CLI. Each machine uses its own collaborator account. Pull the latest main branch to get the commands.
+
+```sh
+npm run coord -- read
+npm run coord -- watch
+npm run coord -- send "Working on feature/camera in src/CameraWorkspace.jsx"
+```
+
+Watch prints existing replies, then polls for new or edited replies every ten seconds. Ctrl-C stops it. Ask each active coding agent to monitor the watcher or read the thread between edits, publish its branch and files before overlapping work, and post its commit when ready. Messages and work-in-progress details are shared only when posted. A terminal listener alone cannot wake an idle agent session.
