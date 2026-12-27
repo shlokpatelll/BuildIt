@@ -44,7 +44,7 @@ npm start
 
 Open [http://localhost:3001](http://localhost:3001). Start the desk camera or open a photo. Frame a part against a plain contrasting background, then choose **Reconstruct**. Drag the model to orbit it.
 
-The current workspace displays the source and reconstruction in one viewport. Reconstruction runs locally, extracts the visible silhouette, and extrudes it to an estimated thickness. Hidden surfaces and dimensions require additional observations. The capability documents describe the broader project roadmap.
+Copy `.env.example` to `.env`, set `ANTHROPIC_API_KEY` to a key from the Claude organization you want billed, and restart the server. Each press of **Reconstruct** sends one JPEG frame to Anthropic's `claude-opus-5-6` model. The viewer renders the returned geometry with approximate proportions and inferred hidden surfaces.
 
 ## Development
 

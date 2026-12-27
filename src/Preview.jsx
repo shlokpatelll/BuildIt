@@ -2,10 +2,10 @@ import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
-export default function Preview({ pixels, onError }) {
+export default function Preview({ parts, onError }) {
   const host = useRef(null);
   useEffect(() => {
-    if (!pixels) return;
+    if (!parts) return;
     const element = host.current;
     let renderer;
     try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); }
@@ -13,25 +13,29 @@ export default function Preview({ pixels, onError }) {
     element.appendChild(renderer.domElement);
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     const scene = new THREE.Scene();
-    const geometry = new THREE.BoxGeometry(1, 1, 1);
-    const material = new THREE.MeshStandardMaterial({ roughness: 0.85 });
-    const mesh = new THREE.InstancedMesh(geometry, material, pixels.length);
-    const bounds = new THREE.Box3();
-    pixels.forEach(({ x, y }) => bounds.expandByPoint(new THREE.Vector3(x, y, 0)));
-    const center = bounds.getCenter(new THREE.Vector3());
+    const group = new THREE.Group();
+    for (const part of parts) {
+      let geometry;
+      switch (part.shape) {
+        case 'sphere': geometry = new THREE.SphereGeometry(0.5, 32, 24); break;
+        case 'cylinder': geometry = new THREE.CylinderGeometry(0.5, 0.5, 1, 48); break;
+        case 'ring':
+          geometry = new THREE.TorusGeometry(0.4, 0.1, 16, 48);
+          geometry.rotateX(Math.PI / 2); geometry.scale(1, 5, 1); break;
+        default: geometry = new THREE.BoxGeometry();
+      }
+      const mesh = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({ color: part.color }));
+      mesh.position.set(...part.position); mesh.scale.set(...part.size); mesh.rotation.set(...part.rotation);
+      group.add(mesh);
+    }
+    const bounds = new THREE.Box3().setFromObject(group);
+    group.position.sub(bounds.getCenter(new THREE.Vector3()));
     const size = bounds.getSize(new THREE.Vector3());
-    const thickness = Math.max(1, Math.min(size.x, size.y) * 0.14);
-    const transform = new THREE.Matrix4();
-    pixels.forEach(({ x, y, rgb }, i) => {
-      transform.makeScale(1, 1, thickness).setPosition(x - center.x, y - center.y, 0);
-      mesh.setMatrixAt(i, transform);
-      mesh.setColorAt(i, new THREE.Color().setRGB(...rgb.map(v => v / 255), THREE.SRGBColorSpace));
-    });
-    scene.add(mesh, new THREE.HemisphereLight(0xffffff, 0x9da9b6, 2));
+    scene.add(group, new THREE.HemisphereLight(0xffffff, 0x9da9b6, 2));
     const light = new THREE.DirectionalLight(0xffffff, 2);
     light.position.set(3, 5, 6); scene.add(light);
     const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 4000);
-    camera.position.set(0.38, 0.18, 1).normalize().multiplyScalar(Math.max(size.x, size.y, 4) * 2);
+    camera.position.set(0.38, 0.18, 1).normalize().multiplyScalar(Math.max(size.x, size.y, size.z, 4) * 2);
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.update();
     const render = () => renderer.render(scene, camera);
@@ -43,9 +47,9 @@ export default function Preview({ pixels, onError }) {
     });
     resize.observe(element);
     return () => {
-      resize.disconnect(); controls.dispose(); mesh.dispose(); geometry.dispose(); material.dispose();
+      resize.disconnect(); controls.dispose(); group.children.forEach(mesh => { mesh.geometry.dispose(); mesh.material.dispose(); });
       renderer.dispose(); renderer.domElement.remove();
     };
-  }, [pixels, onError]);
+  }, [parts, onError]);
   return <div className="canvas" ref={host} aria-label="Interactive reconstructed model" />;
 }

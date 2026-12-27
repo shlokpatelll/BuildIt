@@ -1,3 +1,4 @@
+import { reconstructFrame } from './reconstruction.js';
 import express from 'express';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -7,6 +8,7 @@ if (existsSync('.env')) process.loadEnvFile('.env');
 
 const app = express();
 app.use(express.json({ limit: '15mb' }));
+app.post('/api/reconstruct', reconstructFrame);
 const key = process.env.OPENAI_API_KEY;
 const model = process.env.OPENAI_MODEL || 'gpt-4.1-mini';
 
