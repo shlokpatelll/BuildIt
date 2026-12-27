@@ -61,7 +61,7 @@ test('nonpositive dimensions returned by the provider are rejected', async t => 
   provider(t, Response.json({ content: [{ type: 'text', text: JSON.stringify({ ...project, parts: [{ ...part, size: [0, 10, 20] }] }) }] }));
   const result = await call({ image });
   assert.equal(result.status, 502);
-  assert.match(result.body.error, /valid model/);
+  assert.match(result.body.error, /record 1: invalid dimensions/);
 });
 
 test('unexpected provider JSON is handled as a gateway failure', async t => {
@@ -86,4 +86,19 @@ test('legacy local reconstruction picks out a contrasting silhouette', () => {
     }
   }
   assert.equal(reconstruct({ width, height, data }).length, 320);
+});
+
+
+test('reports truncation before attempting to parse partial JSON', async t => {
+  provider(t, Response.json({ stop_reason:'max_tokens', content:[{type:'text', text:'{"parts":'}] }));
+  assert.match((await call({image})).body.error, /output limit/);
+});
+
+test('accepts fenced project output and omitted optional markings and rotation', async t => {
+  const data = JSON.stringify({...project,parts:[{...part,label:undefined,rotation:undefined}]});
+  provider(t, Response.json({content:[{type:'text',text:'Model follows\n```json\n'+data+'\n```'}]}));
+  const result = await call({image});
+  assert.equal(result.status,200);
+  assert.deepEqual(result.body.parts[0].rotation,[0,0,0]);
+  assert.equal(result.body.parts[0].label,'');
 });
