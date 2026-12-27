@@ -75,3 +75,5 @@ npm run test:browser
 ```
 
 The browser test starts isolated local servers, verifies the missing-key error and local outline, tests manual inventory editing, local layouts, assembly progress and typed/simulated voice revisions, then checks rendering, orbit controls, camera capture and inventory import using a mocked Claude response. It makes no real Anthropic API calls. Set `CHROMIUM_EXECUTABLE` to an existing compatible browser executable if needed. Real hardware and live Claude output must still be verified separately with your own camera and account.
+
+The interface uses Samuel Breznjak’s [Neobrutalism components](https://github.com/ekmas/neobrutalism-components), including the upstream Button, Card, Badge and default blue theme. The MIT license is included in `src/ui/neobrutalism/LICENSE`.

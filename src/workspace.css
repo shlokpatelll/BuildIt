@@ -56,3 +56,11 @@
 /* Long inventory and connection labels must fit the model pane. */
 .camera-workspace .design { grid-template-columns: minmax(0, 1fr); }
 .camera-workspace .brief { min-width: 0; overflow-wrap: anywhere; }
+
+/* Apply the Neobrutalism tokens to existing manual-workspace feature panels. */
+.app-shell{background:var(--background);color:var(--foreground);--panel:white;--text:black;--muted:#3d3d3d;--border:black;--accent:var(--main);--accent-text:black;--surface:white}
+.app-shell :is(.project-controls,.desk-panel-section,.hb-plan,.hb-voice,.design-details,.hw-model){background:white;color:black;border:2px solid var(--border);border-radius:var(--border-radius);box-shadow:var(--shadow);padding:16px}
+.app-shell :is(.goal-input input,input,textarea,select,.idea-card,.hb-plan-current,.desk-inventory-item){background:white;color:black;border:2px solid black;border-radius:var(--border-radius)}
+.app-shell button:not([data-slot]):not(.hb-plan-step-button){background:white;color:black;border:2px solid black;border-radius:var(--border-radius);font-family:inherit}
+.app-shell :is(.goal-input button,.demo-button,.idea-card.active,.hb-plan-primary){background:var(--main)!important;box-shadow:var(--shadow)}
+.app-shell .title-row h1{font-weight:700}.manual-status{color:black;font-size:12px}
