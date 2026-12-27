@@ -42,11 +42,9 @@ npm run build
 npm start
 ```
 
-Open [http://localhost:3001](http://localhost:3001). Load the example hardware or add your own components, generate ideas, inspect the 3D model, enter a design command, and follow the assembly plan.
+Open [http://localhost:3001](http://localhost:3001). Start the desk camera or open a photo. Frame a part against a plain contrasting background, then choose **Reconstruct**. Drag the model to orbit it.
 
-For camera-based hardware recognition and open-ended AI design, copy `.env.example` to `.env` and set `OPENAI_API_KEY`. The API key is used by the local server and is excluded from Git. Camera and microphone features also require browser permission on localhost. For browsers without speech recognition, use the text command field.
-
-Without an API key, the prototype supports manual inventory, the camera preview, rule-based sample project layouts and simple design revisions. The models are conceptual geometry and require physical confirmation.
+The current workspace displays the source and reconstruction in one viewport. Reconstruction runs locally, extracts the visible silhouette, and extrudes it to an estimated thickness. Hidden surfaces and dimensions require additional observations. The capability documents describe the broader project roadmap.
 
 ## Development
 
