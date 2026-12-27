@@ -52,3 +52,7 @@
 .app-shell .header-info{flex-wrap:wrap;justify-content:flex-end;gap:10px}
 .app-shell .workspace-switch{color:white}
 @media(max-width:560px){.app-shell .app-header{flex-wrap:wrap}.app-shell .header-info{justify-content:flex-start}.app-shell .connection{font-size:11px}}
+
+/* Long inventory and connection labels must fit the model pane. */
+.camera-workspace .design { grid-template-columns: minmax(0, 1fr); }
+.camera-workspace .brief { min-width: 0; overflow-wrap: anywhere; }
