@@ -49,3 +49,21 @@ Copy `.env.example` to `.env`, set `ANTHROPIC_API_KEY` to a key from the Claude 
 ## Development
 
 Run `npm run server` and `npm run dev` in separate terminals for the backend and live-reloading frontend. The [implementation contract](docs/implementation-contract.md) describes the shared data formats used by the independently developed features.
+
+## Verification
+
+Run the reconstruction regression tests without an API key:
+
+```sh
+npm ci
+npm test
+```
+
+For the full browser smoke test, install the Playwright Chromium browser once:
+
+```sh
+npx playwright install chromium
+npm run test:browser
+```
+
+The browser test starts isolated local servers, verifies the missing-key error, uploads a synthetic part image, checks rendering and orbit controls using a mocked Claude response, and captures a frame from a simulated camera. It makes no real Anthropic API calls. Set `CHROMIUM_EXECUTABLE` to an existing compatible browser executable if needed. Real hardware and live Claude output must still be verified separately with your own camera and account.
